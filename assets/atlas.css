@@ -12,3 +12,17 @@ aside{position:sticky;top:12px;max-height:93vh;overflow:auto}.row{display:flex;f
 .text{font:20px/1.9 var(--serif);letter-spacing:.04em}.scroller{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;background:#fffefa}td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);background:#ecece2}td:first-child{white-space:nowrap;font-family:monospace}.src{display:grid;grid-template-columns:68px 1fr;gap:12px;border-top:1px solid var(--line);padding:16px 0}.src p{margin:3px 0}.sep{margin:20px 0;border:0;border-bottom:1px solid var(--line)}.vert{display:flex;flex-direction:row-reverse;overflow:auto;gap:2px;align-items:flex-start;max-height:74vh}.vert .col{display:flex;flex-direction:column;gap:2px;flex:1}.vert .cell{min-width:43px}.vert .glyph{--s:38px}.col>.mono{text-align:center;position:sticky;top:0;background:var(--paper);padding:3px;z-index:3}.col .gap{height:210px}.jump{margin:5px 0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.jump a{font-size:13px;padding:3px 7px;background:#e9eee7;border-radius:3px}
 @media(max-width:900px){.book,.gallery{grid-template-columns:1fr}aside{position:static;max-height:none;grid-row:1}.hero{float:right}.hero .glyph{--s:94px}.fac .glyph{--s:36px}nav{gap:23px}.book{gap:8px}}
 @media(max-width:650px){.fac,header small{display:none}header,footer,.hint{font-size:13px}.brand{letter-spacing:0}.lead{padding:22px 0;margin:0}nav{gap:20px;font-size:15px}.cell{min-width:44px}.glyph{--s:40px}.bar{gap:5px}input{width:100%}.bar form{display:flex;width:100%;gap:5px}.card,aside,.doc{padding:14px}.card p,.doc p{font-size:15px}button,select,input{padding:5px 8px;font-size:14px}.src{grid-template-columns:44px 1fr}footer{display:block}h2{font-size:23px}}
+
+nav{gap:22px;flex-wrap:wrap;row-gap:0}
+.glyph.updated{background-image:url(revised.png);background-size:3200% 3200%}
+.trio{display:flex;justify-content:center;text-align:center;gap:6px;margin:8px auto}
+.trio div{display:flex;flex-direction:column;align-items:center}
+.trio .glyph{--s:min(21vw,78px)}
+.trio small{font-size:12px;color:var(--muted)}
+.focus{padding:12px;background:#edf1ea;border-left:2px solid var(--teal)}
+.study{font-size:15px}.study details{margin:12px 0}.study summary{cursor:pointer;color:var(--teal)}
+#results .card{min-width:0;overflow-wrap:anywhere}
+#results .glyph{vertical-align:middle}
+#results .card[hidden]{display:none}
+#filter{width:min(56vw,300px)}
+@media(max-width:640px){nav{gap:0 17px}nav a{padding:6px 0;font-size:14px}}
