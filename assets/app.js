@@ -3,7 +3,7 @@ const D=edition, $=q=>document.querySelector(q), ids=new Map()
 const pad=n=>String(n).padStart(2,'0')
 const all=[...D.khitan,...D.cover_cells]
 all.forEach((r,i)=>ids.set(r[0],i))
-const tabs={K:'志石 · 契丹大字',H:'志盖 · 汉文',third:'三校新证',reading:'连读',focus3:'待考与单见',review3:'复核 148',proof3:'五志对勘',findings:'二校',unnoted:'未注 300',frames:'图框 217',parallels:'三碑互校',cases:'汉契对勘',diff:'版本与勘误',dates:'纪年',runs:'重文',src:'资料'}
+const tabs={K:'志石 · 契丹大字',H:'志盖 · 汉文',fourth:'四校新证',reading:'连读',pending4:'待考 43',frames4:'复核 71',proof4:'异碑互校',third:'三校',focus3:'待考与单见',review3:'复核 148',proof3:'五志对勘',findings:'二校',unnoted:'未注 300',frames:'图框 217',parallels:'三碑互校',cases:'汉契对勘',diff:'版本与勘误',dates:'纪年',runs:'重文',src:'资料'}
 const tag=l=>l.substring(0,3), seq=l=>+l.slice(4), lookup=l=>all[ids.get(l)]
 const hist=l=>history.replaceState(null,'','#'+l)
 function range(s){
@@ -23,7 +23,57 @@ const U=new Map(audit.unnoted.map(r=>[r[0],r]))
 const at=(spec,l)=>spec.split(' ').some(z=>range(z).includes(l))
 const trio=l=>'<div class="trio">'+[original(l),second(l),second(l,true)].map((img,j)=>'<div>'+img+'<small>'+['首版','阎刊新框','提案图'][j]+'</small></div>').join('')+'</div>'
 const T=critical, cases3=new Map(T.focus.map(r=>[r[0],r])), ff=new Map(T.third_frames.map(r=>[r[0],r]))
-const isOpen=l=>{const r=ff.get(l);return !!r&&!!r[1]&&r[1]!=='可分'}
+const Q=fourth, notes4=new Map(Q.cases4.map(r=>[r[0],r])),rev4=new Map(Q.review4.map((r,i)=>[r[0],i]))
+const isOpen=k=>rev4.has(k)&&Q.review4[rev4.get(k)][1]!=='暂取'
+function band4(k){
+ const i=rev4.get(k),r=Q.marks4[i]
+ if(!r)return ''
+ return '<div class="pair4">'+['阎刊','提案图'].map((name,s)=>{
+  const n=i*2+s
+  let ticks=[1+s*2,2+s*2].map(j=>'<i style="top:'+r[j]/1.92+'%"></i>').join('')
+  const alt=Q.cuts4.find(v=>v[0]===(s?'N25':'Y57')&&(v[1]===k||v[2]===k))
+  if(alt){
+   const z=s?audit.frames[ids.get(k)].slice(14,17):ff.get(k).slice(6,9)
+   const y=+r[1+2*s]+(alt[5]-z[0])*(r[2+2*s]-r[1+2*s])/(z[2]-z[0])
+   ticks+='<i class="trial" style="top:'+y/1.92+'%"></i>'
+  }
+  return '<div><span class="strip4" role="img" aria-label="'+k+' '+name+'上下界" style="background-position:'+(n%12)*100/11+'% '+Math.floor(n/12)*100/11+'%">'+ticks+'</span>'+name+(alt?' · 试 '+alt[5]:'')+'</div>'
+ }).join('')+'</div>'
+}
+function detail4(k){
+ const r=notes4.get(k),f=Q.review4[rev4.get(k)],loc=Q.reading4.find(t=>at(t[0],k)),c=Q.witness4.filter(t=>at(t[1],k))
+ return '<div class="study"><h3>四校 · '+link('reading.'+(+k.slice(1,3)),loc[0])+'</h3><p>'+loc[2]+'</p>'+
+  (r?'<p><b>'+r[3]+'</b>　'+r[5]+'</p><p class="hint">'+refs3(r[4])+'</p>':'')+
+  (f?band4(k)+'<p class="mini"><b>'+f[1]+'</b>　'+f[2]+'</p><p class="hint">红标旧界，青线试切。'+link('frames4','图框四校')+'</p>':'')+
+  (c.length?'<details><summary>四校依据 · '+c.length+' 条</summary>'+c.map(evidence).join('')+'</details>':'')+'</div>'
+}
+function grid4(p){
+ const F=p==='frames4',U=p==='pending4',data=F?Q.review4:U?Q.cases4:Q.witness4
+ const filters=F?['暂取','试切','残缺','相连','未决']:U?['原悬置','替换段','释候','句位','形校','未定','歧分']:['準','永宁','留隐','陈哥','肯特','排行','孩子','N5319']
+ const info=F?'红色短线标出三校阎刊、二校提案图的上下界。青色虚线是试切位置，数字为相应图上的纵坐标。26格暂取，仍有45格未决。':U?'前版待考43位。用“原悬置”查七位，用“替换段”查两组各两位。释候包括词组与功能，不能按字位数折算译字。':'Z 表示《耶律準》排本的私用字形次，详见凡例。留隐、萧陈哥别胥据新刊转引。另含肯特刻石、提案字表及引文校勘。'
+ return '<h2>'+(F?'七十一处存疑图框':U?'四十三位逐字校记':'异碑与文献对勘')+'</h2><p>'+info+'　<a href="data/'+(F?'review4':U?'cases4':'witness4')+'.tsv">下载全表</a>　<a href="data/fourth.md">四校凡例</a></p><div class="bar"><div><select id="basis" aria-label="限定范围">'+['全部',...filters].map(s=>'<option>'+s+'</option>').join('')+'</select> <input id="filter" type="search" aria-label="查找校记" placeholder="字位、书名或关键词"></div><b id="count"></b></div><div id="results" class="gallery">'+data.map(r=>{
+  const k=r[0],g=F?r[1]+(r[1]==='暂取'?'':' 未决'):U?r[3]+(r[2]==='悬置'?' 原悬置':'')+(['K04.10','K04.11','K07.28','K07.29'].includes(k)?' 替换段':''):r.slice(2,5).join(' ')
+  return '<div class="card" data-basis="'+g.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+(F?'<b>'+link(k)+'　'+ff.get(k)[1]+' → '+r[1]+'</b>'+band4(k)+'<p>'+r[2]+'</p>':U?'<b>'+link(k,glyph(k)+' '+k)+'　'+r[1]+'</b><p class="mini">'+r[6]+'　'+r[2]+' → '+r[3]+'</p><p>'+r[5]+'</p><p class="hint">'+refs3(r[4])+'</p>':'<b>'+anchors(r[1])+'</b>'+evidence(r))+'</div>'
+ }).join('')+'</div>'
+}
+function fourthPage(){
+ const story=(s,label)=>'<p class="cap4">'+label+'　'+anchors(s)+'</p>'+strip(s.split(' ').flatMap(range))
+ return '<h2>从名字倒读“诸男孩”</h2><p>万彬　第四版　·　<a href="paper/xiao-xiaozhong.pdf#page=23">论文第23页起 ↗</a></p>'+
+ '<div class="newbar">'+link('reading.12','连读家系')+link('pending4','待考43位')+link('frames4','图框71处')+link('proof4','对勘42条')+'</div>'+
+ '<section class="doc"><h3>一　郑哥、何乃两家的孩子</h3><p>先读每行头四位。爱氏系谱把其后各自的名字分成三组。吴英喆等所释《耶律準墓志》第四行有一串近形，释为诸男孩子。第六行改说女儿，末两形仍在。萧志前两处可按“诸男孩”试读，末一处缺少相同的前文。</p>'+
+ story('K12.28-32 K13.01-07','郑哥支')+story('K13.24-33','何乃支')+story('K15.28-30','短式待考')+
+ '<p>《準》排本的佗样两见，两次后面都是丙样。丙样九见，仅两处前面有佗样。不能把丙样单独释作孩子。参 W11–19、W42。</p></section>'+
+ '<section class="doc"><h3>二　第三妻与第三日</h3>'+story('K07.01-06','第三妻与名字')+story('K13.08-14','第二妻与名字')+story('K14.30-33 K15.01-05','第四妻候选')+
+ '<p>《準》第二十六行“第三日”的前两形也作卒样、札样，后面直接接日。故排行可以单独切出。何乃一支的半之与“第四”相似，却位于三个姓名之首。参 W14、W35。</p></section>'+
+ '<section class="doc"><h3>三　西有里数，北无里数</h3>'+story('K05.18-26','西廿八里')+story('K06.04-10','在北候选')+
+ '<p>永宁志两处上京之后有於、列样、北和里数。吴等另举“在北”双形，和第二排第三、四格的排本相合。此例未明出处。第六行可试读北方语，不填距离。参 W01、W22、W41。</p></section>'+
+ '<section class="doc"><h3>四　十一位的中间两形</h3>'+story('K04.07-17','第四行')+story('K07.25-30 K08.01-05','第七行接第八行')+
+ '<p>遮住第四、五位，另外九位能否自行把对段找出来？对每个方向遍查不重叠窗口。结果显示排本比两幅刊图整齐得多。表中为甲找乙与乙找甲的名次，首位为1。</p>'+
+ table('所查 阎刊三校 提案图',Q.blind4.filter((r,i)=>i%2===0&&[0,2,6,10,12,14,16,24,32].includes(i)).map(r=>{const t=Q.blind4[Q.blind4.indexOf(r)+1];return [r[0],r[9]+' / '+t[9],r[12]+' / '+t[12]]}))+
+ '<p>八位和后七位都能互相排第一。双形甲、乙指单取其中两形分别和第十六行比，两个方向都落后。保留完整串和词尾假说，双形的独立词界仍待定。</p></section>'+
+ '<p class="hint"><a href="data/blind4.tsv">逐项名次</a>　<a href="data/masks4.tsv">十种遮位</a>　<a href="data/zhun4.tsv">準志检索</a>　<a href="data/fourth.md">四校凡例</a></p>'+
+ Q.sources4.map(r=>'<p class="mini"><b>'+r[0]+'</b>　'+r[1]+'　'+r[2]+'　'+ext(r[8],r[3])+'　'+r[5]+'</p>').join('')
+}
 function glyph(l,other=false){
  if(other||l[0]!=='K')return second(l,other)
  const n=ids.get(l)
@@ -41,15 +91,15 @@ function detail3(k){
  let h='<div class="study"><h3>三校 · '+(f[9]||'爱录无对应格')+'</h3>'
  if(f[1]||Number(f[3])||Number(f[4]))h+=scan3(k)+'<p class="mini"><b>'+(f[1]||'邻界随调')+'</b>　'+f[2]+'</p>'
  if(r)h+='<div class="focus">'+note3(r)+'</div>'
- h+='<p class="mini">'+link('reading',loc[0]+'　'+loc[1])+'<br>'+loc[2]+'</p>'
+ h+='<p class="mini">'+'<a href="data/reading.tsv">'+loc[0]+'　'+loc[1]+'</a>'+'<br>'+loc[2]+'</p>'
  if(v.length)h+='<details><summary>本次比勘 · '+v.length+' 条</summary>'+v.map(evidence).join('')+'</details>'
  for(const s of T.lexicon)if(at(s[1],k))h+='<p class="mini"><b>'+s[0]+'　'+s[3]+'</b>　'+s[4]+'。'+s[5]+'。<br>刘、王表 '+s[2]+'</p>'
  return h+'</div><hr class="sep"><b>第二版记录</b>'
 }
 function text3(){
- return '<h2>十八行分段连读</h2><p>按刘本字位从上而下读，遇行末接读下一行。〔　〕内为组义候选、异说或未译说明，□ 是一处未定读位。括号外沿用旧注，原字可点击。全文分成93段，段长与汉译字数无须相等。</p>'+
- '<p class="hint">'+Array.from({length:18},(_,i)=>'<a href="#reading.'+(i+1)+'">第'+(i+1)+'行</a>').join('　')+'　<a href="data/reading.tsv">下载连读稿</a></p>'+
- Array.from({length:18},(_,i)=>'<section class="line" id="rl'+(i+1)+'"><h3>第 '+(i+1)+' 行</h3>'+T.reading.filter(r=>r[0].startsWith('K'+pad(i+1)+'.')).map(([s,label,t,v])=>'<div class="rs"><div><b>'+label+'</b>　'+anchors(s)+'<p class="hint">'+v+'</p></div><div>'+strip(range(s))+'<p>'+t+'</p></div></div>').join('')+'</section>').join('')
+ return '<h2>十八行分段连读</h2><p>按刘本字位从上而下读，遇行末接读下一行。〔　〕内为组义候选、异说或未译说明，□ 是一处未定读位。括号外沿用旧注，原字可点击。四校分为99段，段长与汉译字数无须相等。</p>'+
+ '<p class="hint">'+Array.from({length:18},(_,i)=>'<a href="#reading.'+(i+1)+'">第'+(i+1)+'行</a>').join('　')+'　<a href="data/reading4.tsv">下载连读稿</a></p>'+
+ Array.from({length:18},(_,i)=>'<section class="line" id="rl'+(i+1)+'"><h3>第 '+(i+1)+' 行</h3>'+Q.reading4.filter(r=>r[0].startsWith('K'+pad(i+1)+'.')).map(([s,label,t,v])=>'<div class="rs"><div><b>'+label+'</b>　'+anchors(s)+'<p class="hint">'+v+'</p></div><div>'+strip(range(s))+'<p>'+t+'</p></div></div>').join('')+'</section>').join('')
 }
 function grid3(p){
  const F=p==='review3',U=p==='focus3'
@@ -156,7 +206,7 @@ function detail(l){
  '<p>'+(r[3]||'')+'</p><p class="hint">'+r[1]+' · 首版框'+r[4]+(r[9]?'<br>比较形 '+r[9]+'　'+r[12]+'　'+r[11]+'<br>'+r[13]:'')+'</p><p class="hint">'+v[10]+'</p>'
  const remarks=D.claims.filter(a=>byLoc(l,a)).map(a=>'<p class="mini"><b>'+a[4]+'</b>　'+a[7]+'<br><span class="hint">'+a[5]+'</span></p>').join('')
  const cs=D.cases.map((c,i)=>c[2].split(' ').flatMap(range).includes(l)?link('cases.'+i,c[0]):'').filter(Boolean).join('　')
- return '<div class="label">'+l+'　'+(h?'汉文志盖':'契丹大字志石')+'</div><div class="hero">'+glyph(l)+'</div><h3>'+label+'</h3>'+(h?'':detail3(l)+extra(l))+notes+
+ return '<div class="label">'+l+'　'+(h?'汉文志盖':'契丹大字志石')+'</div><div class="hero">'+glyph(l)+'</div><h3>'+label+'</h3>'+(h?'':detail4(l)+detail3(l)+extra(l))+notes+
  (same.length?'<b class="mini">'+(h?'同字再见':'同组候选')+'</b>'+jumps(same):'')+remarks+(cs?'<p class="mini">'+cs+'</p>':'')+
  '<hr class="sep"><div class="mono">阎刊图框　'+xy.join(' · ')+'</div><div class="mini">'+source('Y57',9,'原刊图版')+'　'+(h?source('Y13',40,'吉本录文'):source('L98',+sn.slice(1)>=15?14:13,'刘本摹文'))+'</div>'
 }
@@ -165,7 +215,7 @@ function normal(s){return [...s.toUpperCase()].map(c=>map.indexOf(c)>=0&&map.ind
 function book(l){
  const h=l[0]==='H',q=normal(query),rows=h?D.cover_cells:D.khitan,ls=[...new Set(rows.map(a=>tag(a[0])))]
  let html='<div class="bar"><div><select id="chooser" aria-label="选择行">'+ls.map(x=>'<option '+(x===tag(l)?'selected':'')+'>'+x+'</option>').join('')+'</select><button id="flip">'+(orient?'横向逐行':'直排全碑')+'</button><button id="reset">全部'+rows.length+'位</button></div><form><input id="q" placeholder="字位、旁注、姓名或比形组" aria-label="检索"><button>检索</button></form></div>'
- const hint=h?'据阎刊图版壹 · 1。逐字宽式隶定，点号标 B、C 级。行尾接读，保留刻本用字。':'据阎刊图版壹 · 2 分格，依刘本编号。201 位有旁注，余 300 位在该本无注。第三版分列新旧校记。红点标仍存疑的71框。'
+ const hint=h?'据阎刊图版壹 · 1。逐字宽式隶定，点号标 B、C 级。行尾接读，保留刻本用字。':'据阎刊图版壹 · 2 分格，依刘本编号。201 位有旁注，余 300 位在该本无注。四校点字可见分段及新证。红点标仍存疑的45框。'
  html+='<p class="hint">'+hint+'　点击任一字形可看位置、释注与异说。</p>'
  let rr=rows, blocks=''
  if(q){
@@ -236,7 +286,7 @@ function go(x,focus=false){
   }
  }else{
   const j=parts.length>1?Number(parts[1]):null
-  $('#screen').innerHTML=p==='cases'?studies(Number.isInteger(j)&&D.cases[j]?j:null):({diff:diffs,dates,runs,src,findings,frames:review,unnoted:review,parallels:review,reading:text3,third,review3:grid3,focus3:grid3,proof3:grid3})[p](p)
+  $('#screen').innerHTML=p==='cases'?studies(Number.isInteger(j)&&D.cases[j]?j:null):({diff:diffs,dates,runs,src,findings,frames:review,unnoted:review,parallels:review,reading:text3,fourth:fourthPage,proof4:grid4,frames4:grid4,pending4:grid4,third,review3:grid3,focus3:grid3,proof3:grid3})[p](p)
   bindFilters(p)
   if(p==='reading'&&j>=1&&j<=18)document.getElementById('rl'+j)?.scrollIntoView()
   else if(focus)$('#tabs').scrollIntoView({block:'start'})

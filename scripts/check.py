@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==22 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==29 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -149,4 +149,53 @@ for i,r in enumerate(frames3):
     assert tile.getextrema()==(0,255),r[0]
     if r[0] not in shifted:
         assert tile.tobytes()==sp2.crop(box).tobytes(),r[0]
-print('OK | H230 K501 | 93 segments | 43+77-27 positions | 148 frames | 43 comparisons | 22 pages')
+
+# Fourth collation. Rejoin the samples and the evidence using the previous ids.
+four=json.loads((A/'fourth.js').read_text(encoding='utf8').split('=',1)[1].strip().removesuffix(';'))
+assert set(four)==set('witness4 sources4 review4 marks4 cuts4 reading4 cases4 masks4 zhun4 blind4'.split())
+assert all(read(t+'.tsv')==rs for t,rs in four.items())
+assert len(four['reading4'])==99
+assert [i for r in four['reading4'] for i in grouping(r[0])]==list(range(501))
+cases4=four['cases4']
+assert len(cases4)==43 and {r[0] for r in cases4}==pending
+assert Counter(r[3] for r in cases4)=={'形校':17,'句位':15,'释候':6,'未定':4,'歧分':1}
+assert {r[0] for r in cases4 if r[2]=='悬置'}=={r[0] for r in focus if r[2] and r[5]=='悬置'}
+assert Counter(r[3] for r in cases4 if r[2]=='悬置')=={'释候':1,'句位':2,'未定':4}
+orig4=[r[0] for r in frames3 if r[1] and r[1]!='可分']
+for name in ['review4','marks4']:
+    assert [r[0] for r in four[name]]==orig4
+assert len(orig4)==71
+assert Counter(r[1] for r in four['review4'])=={'暂取':26,'相连':15,'残缺':25,'试切':5}
+edges=four['cuts4']
+assert Counter(r[0] for r in edges)=={'Y57':3,'N25':3}
+assert set(orig4)&{k4 for r in edges for k4 in r[1:3]}=={r[0] for r in four['review4'] if r[1]=='试切'}
+sp4=Image.open(A/'strips.png')
+assert sp4.size==(1536,2304)
+for i,r in enumerate(four['marks4']):
+    for j in range(2):
+        high,low=map(int,r[1+2*j:3+2*j])
+        assert 0<high<low<192
+        n=2*i+j
+        x,y=n%12*128,n//12*192
+        assert sp4.crop((x,y+high,x+128,y+low)).getextrema()==(0,255)
+assert [r[0] for r in four['witness4']]==[f'W{i:02}' for i in range(1,43)]
+for r in four['witness4']:
+    assert grouping(r[1]) and all(url.startswith('https://') for url in r[-1].split()) and r[-1]
+assert len(four['sources4'])==6
+for r in four['sources4']:
+    assert r[8].startswith('https://') and (re.fullmatch('[a-f0-9]{64}',r[9]) or (r[0]=='P3' and not r[9]))
+assert len(four['masks4'])==40
+assert {r[0]:int(r[5]) for r in four['masks4'] if r[1]=='4'}=={'Y2':8,'Y3':4,'N2':7,'A06':1}
+assert len(four['blind4'])==36
+for r in four['blind4']:
+    if r[0] in ('八位','后七','两处排行'):
+        assert r[6]==r[9]==r[12]=='1'
+    if r[0]=='八位':
+        assert r[5]=='0.4524' and r[11]=='0.5235'
+assert len(four['zhun4'])==22
+for r in four['zhun4']:
+    assert int(r[3])==len(r[4].split())
+assert [r[3] for r in four['zhun4'][:5]]==['1','1','2','2','9']
+assert [r[4] for r in four['zhun4'] if r[1]=='佗样丙样']==['Z04.07 Z06.24']
+assert all(k4 in ''.join(pdf.pages[n-1].extract_text().split()) for k4,n in [('诸男孩',23),('第三日',24),('在北',25),('0.346',26),('K16.01',27),('K13.07',28),('1394',29)])
+print('OK | 29 pages | H230 K501 | 99 segments | 43 cases | 71 frames | 42 comparisons | 22 Zhun queries')
