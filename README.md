@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,18 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三版 · 跨行重文与五志互证
+
+[图文考释](https://mangooding.github.io/khitan-atlas/#third) · [十八行连读](https://mangooding.github.io/khitan-atlas/#reading) · [93位逐字校记](https://mangooding.github.io/khitan-atlas/#focus3) · [148框对读](https://mangooding.github.io/khitan-atlas/#review3) · [五志对勘](https://mangooding.github.io/khitan-atlas/#proof3) · [凡例和复算](data/third.md)
+
+第七行末字接上第八行头五字，才看得出与第四行相应。把两段向前各推五位，便得到十一位的平行句。前三位和末六位相合，中间两位换形。在爱新觉罗乌拉熙春的排本中，按五档相似度检索，81,735 对不重叠的可比窗口中，符合这一次序的始终只有这一对。五次检索共用一份排本。句式可比，替换的两形所指仍待考。[逐格比对](data/alignment.tsv) · [全部五档结果](data/eleven.tsv)
+
+本版增核北大王、耶律祺、多罗里本郎君、耶律昌允、永宁郡公主五志，考察排行、妻称、里数、纪日和姓名。八位重文的第二、三位在第十六行另见，首位是否相同，两种比法有分歧。山於和西之间的 K05.21 另占一位，可以与永宁志中北前的一形比较。[43条对勘与校记](data/witness3.tsv) · [22项音义辨析](data/lexicon.tsv) · [增核文献](data/sources3.tsv)
+
+- 前版待考43位与未注单见77位重合27位，合计93位。待考中有4位可提出三项试释，21位以形校为主，10位可缩小句中范围，1位歧分，7位悬置。77位中有23位在排本另有近形，保留原组。[逐条依据](data/focus.tsv)
+- 148框逐一重核，77处可暂取分界，46处残损，14处连笔，11处异录。调整38条切线，连同邻位共涉及67格。[逐框判语](data/review148.tsv) · [调整记录](data/shifts.tsv)
+- [十八行连读表](data/reading.tsv)按93段覆盖501位。段数与上文校记位数偶同。〔　〕标出试释或存疑处，未能贯通全篇。论文共22页，第三版增订见[第16–22页](paper/xiao-xiaozhong.pdf#page=16)。下列早期结果保留原有口径。
 
 ## 第二版续考
 
@@ -51,6 +63,7 @@ python scripts/compare.py
 python scripts/sensitivity.py
 python scripts/build.py
 python scripts/revisit.py
+python scripts/third.py
 python scripts/check.py
 ```
 
@@ -60,12 +73,15 @@ python scripts/check.py
 python scripts/build.py --pdf local/Y57.pdf
 python scripts/witnesses.py local/Y57.pdf local/N25.pdf
 python scripts/revisit.py --y57 local/Y57.pdf --n25 local/N25.pdf
+python scripts/third.py --a06 local/A06.pdf --y57 local/Y57.pdf
 ```
+
+第三版的两项参数可分别使用。提供爱氏排本 A06 可重算排印形分值，提供阎刊 Y57 可重建第三版 K 面图集。默认读取仓库中的对照表和图集。
 
 `data/segmentation.json` 保存逐行的纵向分界与比形组。K 面工作网格为旋正全页上 (4403,2995) 起的 2347 × 2605 区域，折至 1190 × 1320。横向中心和列宽、K17 留白处理见 `scripts/build.py`。图集按 K 后 H 顺序，每行 32 格，每格 96 像素。论文源文件在 [paper/index.html](paper/index.html)，用浏览器按 A4、原比例、无页边距、打印背景导出。静态论文表格有固定数字，更新数据后需复核。
 
 ## 引用与许可
 
-万彬，2026，《〈萧孝忠墓志〉的分字与纪日考辨》，契丹文校录第一卷，v2.0.0。研究稿，未经同行评审。
+万彬，2026，《〈萧孝忠墓志〉的分字与纪日考辨》，契丹文校录第一卷，v3.0.0。研究稿，未经同行评审。
 
 代码采用 [MIT](LICENSE)。作者原创论文、注记、比形分组和坐标数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。古代文本、既刊释读、第三方图源和字体各依原有权利状态。程序生成的取形图仅作校勘引证，开放许可不延及所据第三方材料。仓库不分发整本扫描件、整版拓影或第三方字库。

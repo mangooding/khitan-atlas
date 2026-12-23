@@ -3,7 +3,7 @@ const D=edition, $=q=>document.querySelector(q), ids=new Map()
 const pad=n=>String(n).padStart(2,'0')
 const all=[...D.khitan,...D.cover_cells]
 all.forEach((r,i)=>ids.set(r[0],i))
-const tabs={K:'志石 · 契丹大字',H:'志盖 · 汉文',findings:'续考',unnoted:'未注 300',frames:'图框 217',parallels:'三碑互校',cases:'汉契对勘',diff:'版本与勘误',dates:'纪年',runs:'重文',src:'资料'}
+const tabs={K:'志石 · 契丹大字',H:'志盖 · 汉文',third:'三校新证',reading:'连读',focus3:'待考与单见',review3:'复核 148',proof3:'五志对勘',findings:'二校',unnoted:'未注 300',frames:'图框 217',parallels:'三碑互校',cases:'汉契对勘',diff:'版本与勘误',dates:'纪年',runs:'重文',src:'资料'}
 const tag=l=>l.substring(0,3), seq=l=>+l.slice(4), lookup=l=>all[ids.get(l)]
 const hist=l=>history.replaceState(null,'','#'+l)
 function range(s){
@@ -14,14 +14,67 @@ function original(l){
  const n=ids.get(l)
  return '<span role="img" aria-label="'+l+' 拓影取形" class="glyph" style="background-position:'+((n%32)*100/31)+'% '+(Math.floor(n/32)*100/22)+'%"></span>'
 }
-function glyph(l,other=false){
+function second(l,other=false){
  if(l[0]==='H')return original(l)
  const n=ids.get(l)+(other?501:0)
  return '<span role="img" aria-label="'+l+(other?' N25':' Y57')+'" class="glyph updated" style="background-position:'+(n%32*100/31)+'% '+(Math.floor(n/32)*100/31)+'%"></span>'
 }
 const U=new Map(audit.unnoted.map(r=>[r[0],r]))
 const at=(spec,l)=>spec.split(' ').some(z=>range(z).includes(l))
-const trio=l=>'<div class="trio">'+[original(l),glyph(l),glyph(l,true)].map((img,j)=>'<div>'+img+'<small>'+['首版','阎刊新框','提案图'][j]+'</small></div>').join('')+'</div>'
+const trio=l=>'<div class="trio">'+[original(l),second(l),second(l,true)].map((img,j)=>'<div>'+img+'<small>'+['首版','阎刊新框','提案图'][j]+'</small></div>').join('')+'</div>'
+const T=critical, cases3=new Map(T.focus.map(r=>[r[0],r])), ff=new Map(T.third_frames.map(r=>[r[0],r]))
+const isOpen=l=>{const r=ff.get(l);return !!r&&!!r[1]&&r[1]!=='可分'}
+function glyph(l,other=false){
+ if(other||l[0]!=='K')return second(l,other)
+ const n=ids.get(l)
+ return '<span role="img" aria-label="'+l+' 第三版" class="glyph third" style="background-position:'+(n%32*100/31)+'% '+(Math.floor(n/32)*100/15)+'%"></span>'
+}
+function scan3(k){
+ return '<div class="trio">'+[second(k),glyph(k),second(k,true)].map((s,i)=>'<div>'+s+'<small>'+['阎刊二版','阎刊三版','提案图'][i]+'</small></div>').join('')+'</div>'
+}
+const refs3=s=>s.split(' ').map(z=>ids.has(z)?link(z):z).join('　')
+function note3(r){
+ return '<p class="mini"><b>'+r[5]+'　'+r[6]+'</b></p><p>'+r[8]+'</p><p class="hint">'+refs3(r[7])+'</p>'+(r[9]?'<p class="mini">爱录近形　'+refs3(r[9])+'</p>':'')
+}
+function detail3(k){
+ const r=cases3.get(k),f=ff.get(k),v=T.witness3.filter(t=>at(t[1],k)),loc=T.reading.find(t=>at(t[0],k))
+ let h='<div class="study"><h3>三校 · '+(f[9]||'爱录无对应格')+'</h3>'
+ if(f[1]||Number(f[3])||Number(f[4]))h+=scan3(k)+'<p class="mini"><b>'+(f[1]||'邻界随调')+'</b>　'+f[2]+'</p>'
+ if(r)h+='<div class="focus">'+note3(r)+'</div>'
+ h+='<p class="mini">'+link('reading',loc[0]+'　'+loc[1])+'<br>'+loc[2]+'</p>'
+ if(v.length)h+='<details><summary>本次比勘 · '+v.length+' 条</summary>'+v.map(evidence).join('')+'</details>'
+ for(const s of T.lexicon)if(at(s[1],k))h+='<p class="mini"><b>'+s[0]+'　'+s[3]+'</b>　'+s[4]+'。'+s[5]+'。<br>刘、王表 '+s[2]+'</p>'
+ return h+'</div><hr class="sep"><b>第二版记录</b>'
+}
+function text3(){
+ return '<h2>十八行分段连读</h2><p>按刘本字位从上而下读，遇行末接读下一行。〔　〕内为组义候选、异说或未译说明，□ 是一处未定读位。括号外沿用旧注，原字可点击。全文分成93段，段长与汉译字数无须相等。</p>'+
+ '<p class="hint">'+Array.from({length:18},(_,i)=>'<a href="#reading.'+(i+1)+'">第'+(i+1)+'行</a>').join('　')+'　<a href="data/reading.tsv">下载连读稿</a></p>'+
+ Array.from({length:18},(_,i)=>'<section class="line" id="rl'+(i+1)+'"><h3>第 '+(i+1)+' 行</h3>'+T.reading.filter(r=>r[0].startsWith('K'+pad(i+1)+'.')).map(([s,label,t,v])=>'<div class="rs"><div><b>'+label+'</b>　'+anchors(s)+'<p class="hint">'+v+'</p></div><div>'+strip(range(s))+'<p>'+t+'</p></div></div>').join('')+'</section>').join('')
+}
+function grid3(p){
+ const F=p==='review3',U=p==='focus3'
+ const title=F?'存疑框三校':U?'待考与单见字位':'五志对勘与转引校记'
+ const info=F?'上版存疑148处。77处可暂定分界，另有残损46、连笔14、异录11。左右两版同据阎刊，提案图供对读。':U?'43处待考和77处单见重合27处，去重后逐一列出。释候指词组或语法功能有候选，句位只涉及分段，形校记录比形，歧分保留切分分歧。爱录近形按0.90检出，尚未改动刘本组号。':'V01–12以北大王、耶律祺、多罗里本志为主，V13–23核永宁郡公主志，V24–43核耶律昌允志。含异说、近形反证及引录分歧。'
+ const filters=F?['可分','连笔','残损','异录','改界']:U?['待考','单见','交集','三重','释候','形校','句位','悬置','歧分']:['北大王','耶律祺','多罗里本','永宁','昌允','转引']
+ const data=F?T.third_frames.filter(r=>r[1]):U?T.focus:T.witness3
+ return '<h2>'+title+'</h2><p>'+info+'　<a href="data/'+(F?'third_frames':U?'focus':'witness3')+'.tsv">下载全表</a></p><div class="bar"><div><select id="basis" aria-label="限定范围">'+['全部',...filters].map(s=>'<option>'+s+'</option>').join('')+'</select> <input id="filter" type="search" aria-label="关键词" placeholder="字位、书名或关键词"></div><b id="count"></b></div><div id="results" class="gallery">'+data.map(r=>{
+  const k=r[0],both=U&&r[2]&&r[3],change=F&&(Number(r[3])||Number(r[4]))
+  const group=F?r[1]+(change?' 改界':''):U?r.slice(2,6).join(' ')+(both?' 交集'+(r[4]?' 三重':''):''):r.slice(2,5).join(' ')+(['V21','V22','V23','V37','V42','V43'].includes(k)?' 转引':'')
+  return '<div class="card" data-basis="'+group.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+(F?'<b>'+link(k)+'　'+r[1]+'</b>'+scan3(k)+'<p>'+r[2]+'</p><p class="hint">'+r[9]+'　上、下界变化 '+r[3]+' / '+r[4]+' 像素</p>':U?'<b>'+link(k,glyph(k)+' '+k)+'　'+r.slice(1,5).join(' ')+'</b>'+note3(r):'<b>'+anchors(r[1])+'</b>'+evidence(r))+'</div>'
+ }).join('')+'</div>'
+}
+function third(){
+ const two=['K04.07-17','K07.25-30 K08.01-05'].map(s=>'<div class="eleven">'+s.split(' ').flatMap(range).map((k,i)=>'<div class="'+([3,4].includes(i)?'contrast':'')+'">'+cell(k,null,true)+'<small>'+k+'</small></div>').join('')+'</div>').join('')
+ return '<h2>由两段重文读回家属与病卒</h2><p>万彬　第三版续考　·　<a href="paper/xiao-xiaozhong.pdf#page=16">第16页起 ↗</a></p><div class="newbar">'+link('reading','十八行连读')+link('focus3','待考与单见')+link('review3','逐框复核')+link('proof3','五志对勘')+'</div>'+
+ '<h3>两段十一位，共首三形，换两形，再同六形</h3><div class="scroller">'+two+'</div><p>第二排从第7行读到第8行。着色的两位是两段相异之处，匹配据爱氏排本，上图供回看阎刊。放开行界，在81,735对不重叠窗口中只见这一对。这个格式由观察所得，不能据此宣布独立验证。</p>'+
+ '<p class="hint"><a href="data/eleven.tsv">五档门槛</a>　<a href="data/alignment.tsv">逐位比较</a>　<a href="data/type_runs.tsv">行内与跨行检索</a></p>'+
+ '<div class="gallery"><div class="card"><h3>排行后面可换名</h3>'+pair('K07.01-06')+pair('K13.08-14')+pair('K14.02-07')+'北大王志的第二妻、第三妻支持分段。耶律祺志的第二后另有下文。'+link('K10.23','回看另一处第二')+'。</div>'+
+ '<div class="card"><h3>八位中的第二、三位</h3>'+pair('K06.14-21')+pair('K08.19-26')+pair('K16.01-03')+'两种判据下，只有这一对相邻字在两处重文之外复见。<a href="data/eight.tsv">全部子串检索</a></div>'+
+ '<div class="card"><h3>卒语还是年号</h3>'+pair('K04.30-32')+pair('K05.01-02')+pair('K10.15-19')+pair('K11.01-05')+'首两排连读可与末两排比五形。爱氏排本相合，刘录第四形有别。清宁说仍存。</div>'+
+ '<div class="card"><h3>时刻、地点与方位</h3>'+pair('K05.15-17')+pair('K05.18-26')+pair('K12.01-03')+'子时后的奔样有昌允、永宁例可校。地名后於与西之间还有一个连接形。时后也有另写寺样的例子。</div></div>'+
+ '<h3>对音和构件核查</h3><p>下表引刘凤翥、王云龙2004年附录一。编号只在该表内通用，按名称或用法查核，未获旁证的读音不写回原注。</p>'+table('号 萧志 刘王表 对音或查核点 依据 限制',T.lexicon.map(([n,s,...r])=>[n,anchors(s),...r]))+
+ '<h3>增核文献</h3>'+T.sources3.map(r=>'<div class="src"><b>'+r[0]+'</b><div>'+ext(r[8],r[3])+'　'+r[1]+'　'+r[2]+'<p class="hint">'+r[5]+'　PDF '+r[6]+'</p>'+r[7]+'</div></div>').join('')
+}
 function evidence(r){
  return '<p class="mini"><b>'+r[0]+'　'+r[2]+'</b></p><p>'+r[3]+'</p><p>'+r[4]+'</p><p class="hint">'+r[5]+'　'+r[6].split(/\s+/).map((u,j)=>ext(u,'原文'+(j+1))).join('　')+'</p>'
 }
@@ -81,7 +134,7 @@ function bindFilters(p){
  search()
 }
 function cell(l,selected,short=false){
- const r=lookup(l),h=l[0]==='H',g=h?r[3]:r[2],need=h?r[5]!=='A':audit.frames[ids.get(l)][3]==='存疑'
+ const r=lookup(l),h=l[0]==='H',g=h?r[3]:r[2],need=h?r[5]!=='A':isOpen(l)
  return '<button class="cell '+(need?'maybe ':'')+(l===selected?'chosen':'')+'" title="'+l+' '+(g||'未注')+'" data-id="'+l+'" aria-label="'+l+' '+(g||'未注')+'"><b>'+l.slice(-2)+'</b>'+glyph(l)+(short?'':'<i class="'+(g.length>3?'long':'')+'">'+(g||'·')+'</i>')+'</button>'
 }
 const link=(l,t=l)=>'<a href="#'+l+'">'+t+'</a>'
@@ -94,7 +147,7 @@ const byLoc=(l,r)=>r[1]===tag(l)&&+r[2]<=seq(l)&&+r[3]>=seq(l)
 const jumps=ls=>'<div class="jump">'+ls.map(l=>link(l)).join('')+'</div>'
 let orient=false,query='', side='K'
 function detail(l){
- const r=lookup(l),h=l[0]==='H',sn=tag(l),xy=h?r.slice(6,10):audit.frames[ids.get(l)].slice(9,13)
+ const r=lookup(l),h=l[0]==='H',sn=tag(l),xy=h?r.slice(6,10):ff.get(l).slice(5,9)
  const cp=h?D.cover_notes.find(v=>v[0]===l):null
  const v=h?D.cover.find(x=>x[0]===sn):D.a06.find(x=>x[0]===sn)
  const same=(h?D.cover_cells:D.khitan).filter(a=>a[0]!==l&&(h?a[3]===r[3]:a[1]===r[1])).map(a=>a[0])
@@ -103,7 +156,7 @@ function detail(l){
  '<p>'+(r[3]||'')+'</p><p class="hint">'+r[1]+' · 首版框'+r[4]+(r[9]?'<br>比较形 '+r[9]+'　'+r[12]+'　'+r[11]+'<br>'+r[13]:'')+'</p><p class="hint">'+v[10]+'</p>'
  const remarks=D.claims.filter(a=>byLoc(l,a)).map(a=>'<p class="mini"><b>'+a[4]+'</b>　'+a[7]+'<br><span class="hint">'+a[5]+'</span></p>').join('')
  const cs=D.cases.map((c,i)=>c[2].split(' ').flatMap(range).includes(l)?link('cases.'+i,c[0]):'').filter(Boolean).join('　')
- return '<div class="label">'+l+'　'+(h?'汉文志盖':'契丹大字志石')+'</div><div class="hero">'+glyph(l)+'</div><h3>'+label+'</h3>'+(h?'':extra(l))+notes+
+ return '<div class="label">'+l+'　'+(h?'汉文志盖':'契丹大字志石')+'</div><div class="hero">'+glyph(l)+'</div><h3>'+label+'</h3>'+(h?'':detail3(l)+extra(l))+notes+
  (same.length?'<b class="mini">'+(h?'同字再见':'同组候选')+'</b>'+jumps(same):'')+remarks+(cs?'<p class="mini">'+cs+'</p>':'')+
  '<hr class="sep"><div class="mono">阎刊图框　'+xy.join(' · ')+'</div><div class="mini">'+source('Y57',9,'原刊图版')+'　'+(h?source('Y13',40,'吉本录文'):source('L98',+sn.slice(1)>=15?14:13,'刘本摹文'))+'</div>'
 }
@@ -112,7 +165,7 @@ function normal(s){return [...s.toUpperCase()].map(c=>map.indexOf(c)>=0&&map.ind
 function book(l){
  const h=l[0]==='H',q=normal(query),rows=h?D.cover_cells:D.khitan,ls=[...new Set(rows.map(a=>tag(a[0])))]
  let html='<div class="bar"><div><select id="chooser" aria-label="选择行">'+ls.map(x=>'<option '+(x===tag(l)?'selected':'')+'>'+x+'</option>').join('')+'</select><button id="flip">'+(orient?'横向逐行':'直排全碑')+'</button><button id="reset">全部'+rows.length+'位</button></div><form><input id="q" placeholder="字位、旁注、姓名或比形组" aria-label="检索"><button>检索</button></form></div>'
- const hint=h?'据阎刊图版壹 · 1。逐字宽式隶定，点号标 B、C 级。行尾接读，保留刻本用字。':'据阎刊图版壹 · 2 分格，依刘本编号。201 位有旁注，余 300 位在该本无注。第二版逐位附考。红点标仍存疑的148框。'
+ const hint=h?'据阎刊图版壹 · 1。逐字宽式隶定，点号标 B、C 级。行尾接读，保留刻本用字。':'据阎刊图版壹 · 2 分格，依刘本编号。201 位有旁注，余 300 位在该本无注。第三版分列新旧校记。红点标仍存疑的71框。'
  html+='<p class="hint">'+hint+'　点击任一字形可看位置、释注与异说。</p>'
  let rr=rows, blocks=''
  if(q){
@@ -121,7 +174,7 @@ function book(l){
    const text=normal(rows.map(r=>r[3]).join(''))
    for(let j=text.indexOf(q);j!==-1;j=text.indexOf(q,j+1))for(let k=0;k<q.length;k++)hit.add(rows[j+k][0])
   }else if(q.length>1)for(const a of cats) if(normal(a[4]).includes(q))for(const r of rows)if(byLoc(r[0],a))hit.add(r[0])
-  rr=rows.filter(r=>normal(h?[r[0],r[3],r[4]].join(' '):[r[0],r[1],r[2],r[9],...(U.get(r[0])||[]).slice(5,9)].join(' ')).includes(q)||hit.has(r[0]))
+  rr=rows.filter(r=>normal(h?[r[0],r[3],r[4]].join(' '):[r[0],r[1],r[2],r[9],...(U.get(r[0])||[]).slice(5,9),...(cases3.get(r[0])||[]).slice(5,9)].join(' ')).includes(q)||hit.has(r[0]))
  }
  for(const s of ls){
   let a=rr.filter(r=>tag(r[0])===s)
@@ -156,7 +209,7 @@ function dates(){
 }
 function claims(c){return table('起位 条目 前说 刘本复读 判断',D.claims.filter(r=>r[0][0]===c).map(r=>[link(r[1]+'.'+pad(r[2])),...r.slice(4)]))}
 function runs(){
- return '<h2>重复出现的字串</h2><p>由人工比形组检出 25 对行内连续重文。图形复查把每个候选串与同长字串逐一比较。双向均居首的首版有 6 对，新框 5 对，提案图 4 对，三次都通过的有 2 对。分数仅衡量黑白图形，不能直接决定读音、字义或亲属关系。</p><div class="gallery">'+D.runs.map(([n,a,b,c,d],i)=>{
+ return '<h2>重复出现的字串</h2><p>由人工比形组检出 25 对行内连续重文。表中名次沿用前两版，图形按三校框显示。双向均居首的首版有 6 对，新框 5 对，提案图 4 对，三次都通过的有 2 对。分数仅衡量黑白图形，不能直接决定读音、字义或亲属关系。</p><div class="gallery">'+D.runs.map(([n,a,b,c,d],i)=>{
  const u=audit.retest[2*i],v=audit.retest[2*i+1]
  return '<div class="card"><span class="pill">'+n+' 位</span>'+(u[9]==1&&v[9]==1&&u[13]==1&&v[13]==1?'两图双向首位':'候选')+pair(a+'-'+b.slice(4))+pair(c+'-'+d.slice(4))+'<p class="hint">首版相似度 '+u[3]+'　正向 '+u[4]+'/'+u[5]+'　反向 '+v[4]+'/'+v[5]+'<br>新框 '+u[8]+'　正反名次 '+u[9]+' / '+v[9]+'<br>提案图 '+u[12]+'　正反名次 '+u[13]+' / '+v[13]+'</p></div>'
  }).join('')+'</div>'
@@ -183,11 +236,12 @@ function go(x,focus=false){
   }
  }else{
   const j=parts.length>1?Number(parts[1]):null
-  $('#screen').innerHTML=p==='cases'?studies(Number.isInteger(j)&&D.cases[j]?j:null):({diff:diffs,dates,runs,src,findings,frames:review,unnoted:review,parallels:review})[p](p)
+  $('#screen').innerHTML=p==='cases'?studies(Number.isInteger(j)&&D.cases[j]?j:null):({diff:diffs,dates,runs,src,findings,frames:review,unnoted:review,parallels:review,reading:text3,third,review3:grid3,focus3:grid3,proof3:grid3})[p](p)
   bindFilters(p)
-  if(focus)$('#tabs').scrollIntoView({block:'start'})
+  if(p==='reading'&&j>=1&&j<=18)document.getElementById('rl'+j)?.scrollIntoView()
+  else if(focus)$('#tabs').scrollIntoView({block:'start'})
  }
- hist(l||((p==='cases'&&parts.length>1)?'cases.'+Number(parts[1]):p))
+ hist(l||(((p==='cases'||p==='reading')&&parts.length>1)?p+'.'+Number(parts[1]):p))
 }
 $('#fac').innerHTML=range('K17.06-11').map(l=>glyph(l)).join('')
 document.addEventListener('click',e=>{

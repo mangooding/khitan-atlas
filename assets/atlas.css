@@ -26,3 +26,12 @@ nav{gap:22px;flex-wrap:wrap;row-gap:0}
 #results .card[hidden]{display:none}
 #filter{width:min(56vw,300px)}
 @media(max-width:640px){nav{gap:0 17px}nav a{padding:6px 0;font-size:14px}}
+
+nav{column-gap:19px}nav a{font-size:15px;padding:6px 0}
+.glyph.third{background-image:url(third.png);background-size:3200% 1600%}
+.rs{display:grid;grid-template-columns:minmax(190px,25%) minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.rs p{margin:6px 0}.newbar,.eleven{display:flex;gap:6px;align-items:center}
+.newbar{flex-wrap:wrap;gap:10px 21px;margin:15px auto 30px}.newbar a{border-bottom:1px solid var(--teal)}
+.eleven{padding:3px 0;min-width:672px}.eleven>div{background:#edf0ea;padding:4px;text-align:center;display:grid;gap:3px}
+.eleven .contrast{background:#f5d9bf}.eleven small{font:12px Consolas,monospace}
+@media(max-width:720px){.rs{grid-template-columns:1fr;gap:0}nav a{font-size:14px;padding:4px 0}nav{column-gap:14px}}

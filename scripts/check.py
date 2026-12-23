@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==15 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==22 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -99,4 +99,54 @@ for src in ['Y57','N25']:
 assert {r[0] for r in review['before045'] if r[2]!='G130' and r[2]!=r[5] and r[2]!=r[8]}=={'K08.10','K15.12'}
 assert [r[2:6] for r in read('regroup.tsv')]==[['25',n,'4','2'] for n in ['8','7','9','8']]
 assert '四种排法' in pdf.pages[12].extract_text().replace(' ','').replace('\n','')
-print('OK | H230 K501 | 300 positions, 217 frames | 72 comparisons | 25 pairs | 15 pages')
+
+# Third edition. Keep the previous edition's sets independent of new judgements.
+critical=json.loads((A/'critical.js').read_text(encoding='utf8').split('=',1)[1].strip().removesuffix(';'))
+assert set(critical)==set('third_frames focus witness3 sources3 lexicon reading eleven alignment'.split())
+assert all(read(t+'.tsv')==rs for t,rs in critical.items())
+assert len(critical['reading'])==93
+assert [i for r in critical['reading'] for i in grouping(r[0])]==list(range(501))
+pending={r[0] for r in review['unnoted'] if r[5]=='待考'}
+once={r[0] for r in review['unnoted'] if r[9]=='0'}
+doubt={r[0] for r in review['frames'] if r[3]=='存疑'}
+assert [len(t) for t in (pending,once,pending&once,pending&once&doubt,pending|once|doubt)]==[43,77,27,12,214]
+focus=critical['focus']
+assert len(focus)==len(pending|once)==93 and {r[0] for r in focus}==pending|once
+for i,t in enumerate((pending,once,doubt),2):
+    assert {r[0] for r in focus if r[i]}==t&(pending|once)
+for t,counts in [(pending,[4,21,10,1,7]),(once,[12,26,15,2,22]),(pending|once,[14,36,19,2,22])]:
+    assert Counter(r[5] for r in focus if r[0] in t)==dict(zip('释候 形校 句位 歧分 悬置'.split(),counts))
+assert sum(bool(r[9]) for r in focus if r[3])==23
+assert {r[0] for r in focus if r[2] and r[5]=='释候'}=={'K03.12','K05.21','K08.07','K08.08'}
+notes=read('review148.tsv')
+assert len(notes)==len(doubt)==148 and {r[0] for r in notes}==doubt
+assert Counter(r[1] for r in notes)=={'可分':77,'残损':46,'连笔':14,'异录':11}
+frames3=critical['third_frames']
+assert [r[0] for r in frames3]==[r[0] for r in k]
+assert {tuple(r[:3]) for r in frames3 if r[1]}==set(map(tuple,notes))
+shifted={r[0] for r in frames3 if r[3:5]!=['0','0']}
+assert len(read('shifts.tsv'))==38 and len(shifted)==67 and len(shifted&doubt)==40
+assert len(critical['witness3'])==43 and len(critical['lexicon'])==22
+for r in critical['witness3']+critical['lexicon']:
+    assert grouping(r[1]),r[0]
+for r in critical['witness3']:
+    assert r[6] and all(u.startswith('https://') for u in r[6].split()),r[0]
+assert len(critical['sources3'])==9
+for r in critical['sources3']:
+    assert r[8].startswith('https://') and re.fullmatch('[a-f0-9]{64}',r[9]),r[0]
+assert Counter(r[1] for r in read('type_runs.tsv') if r[0]=='0.90')=={'行内':25,'连行':27}
+assert [r[1:] for r in critical['eleven']]==[['414','81735','1','K04.07~K07.25']]*5
+eight=read('eight.tsv')
+assert len(eight)==112
+again=[r for r in eight if 'K16.01' in r[-1]]
+assert len(again)==4 and all(r[1:3]==['2','2'] for r in again)
+sp3=Image.open(A/'third.png')
+assert sp3.size==(3072,1536)
+for i,r in enumerate(frames3):
+    x,y=i%32*96,i//32*96
+    box=(x,y,x+96,y+96)
+    tile=sp3.crop(box)
+    assert tile.getextrema()==(0,255),r[0]
+    if r[0] not in shifted:
+        assert tile.tobytes()==sp2.crop(box).tobytes(),r[0]
+print('OK | H230 K501 | 93 segments | 43+77-27 positions | 148 frames | 43 comparisons | 22 pages')
