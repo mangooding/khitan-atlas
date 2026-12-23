@@ -1,0 +1,57 @@
+# 契丹文校录 · 萧孝忠墓志
+
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第一版
+
+[逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
+
+志盖内面是十二行汉文，志石是十八行契丹大字。两篇叙事有交集，不能照着汉文逐字填译契丹文。这个项目给两面分别编号，把每个位置、相近字形、前人释读和不同意见放回原行。
+
+![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
+
+从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 校本读法
+
+- [H 面](data/cover.tsv)据阎万章 1957 年图版壹·1 宽式隶定，计 230 位。另列[逐字框](data/cover_cells.tsv)、[31 条校记](data/cover_notes.tsv)与[凡例](data/cover.md)。
+- [K 面](data/khitan.tsv)据图版壹·2 取形，依刘凤翥 1998 年第 325–326 页摹文定序，计 501 位。每个字位都有图框和临时比形组号。刘本 192 条旁注涉及 201 位，尚有 300 位在该本没有旁注。全幅分格、前人注释与通篇译读是三件工作，本版完成前两项。没有用汉字形近字或猜读填空。
+- [爱氏附录与刘本对照](data/a06.tsv)给出 18 行全部位置关系。爱氏附录实排 505 格，含两方框，正文报 506。第 4 行报数与排本相差一格。四处合写分排，另有两处增减相抵。书内异数不能等同于原石漏刻。
+- H03.07 是志盖第三行第七位。K17.06 是志石第十七行长空白下第一位。点开任一图形可复查上下文。直排显示保留行序，字框统一缩放，不能据页面推断石面行距。网页无需契丹字体，下载仓库后直接打开 `index.html` 也能读。
+- 比形组从刘本摹形和阎刊字形人工归并，只作检索。201 个临时组包括单例，不等于证实本碑有 201 种不同文字。与“旁注涉及 201 位”数值相同纯属巧合。图框“复核”标出边界、残损或笔形不易判断的 217 位，常规框也可修订。另有 [165 位字表比较](data/pua.tsv)，私用区编号只在指定字体中有意义。[读注和历法说明](data/indexes.md)
+
+## 可复核的结果
+
+1. [葬日长短两式](https://mangooding.github.io/khitan-atlas/#cases.0)　把 K17.08–15 当作查询，检索本碑其余各行的十四位窗口，略去三对相邻位。265 × 165 种方案仅 K11.19 全合。查询时已知长短格式，组号参照了前人摹本。结果限于这一模型。[全分布](data/date_histogram.tsv) · [相合六位及以上](data/date_candidates.tsv) · [改行界、分格及逐位遮蔽](data/sensitivity.tsv)
+2. [纪年](data/calendar.tsv)　H12 所记葬日合儒略历 1090 年 1 月 28 日。K05 乙巳与己巳之争已有前人论述，K10 的两组拟系年继续并存。日期推算不能径改碑文。
+3. [重文](data/runs.tsv)　25 对候选中 6 对取形互列第一。K06.14–21 与 K08.19–26、K07.01–06 与 K14.02–07 值得优先查别志。郑家女夫人一例得分很低，应同时看[双向排名](data/visual.tsv)。
+4. [45 组释读](data/claims.tsv)分别标明纪年、人物、官称及旧说。[著录与勘误](data/errata.tsv)另列可订、待考、分层保留几种情况。参[出土年与字种](data/transmission.tsv)、[豊田用例](data/toyoda93.tsv)。欢迎按字位提交异读，附版本、页码、行序及理由。
+
+## 图源和复算
+
+主图为阎万章《锦西西孤山出土契丹文墓志研究》所附图版壹，第 9 个 PDF 页面。两面的矩形共用该页第一幅内嵌图逆时针旋转 90° 后的 8600 × 6082 图面，以左上为原点，右下不含。第二图源为 [N5319 第 6 页图 I](https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf#page=6)，对读六处取原图 1267 × 1425 像素。两幅图的传拓关系待查。原石馆藏档案、首代拓本与刘谦 1956 年原刊尚未核见。图框供检字，连笔可跨框。取样图经反相、抑制印刷网点和二值化，细画请对印本。
+
+在仓库根目录使用 Python 3.12。用现成取样和位置表复算无需下载图源。
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/dates.py
+python scripts/build.py
+python scripts/compare.py
+python scripts/sensitivity.py
+python scripts/build.py
+python scripts/check.py
+```
+
+要从原图重建取样，依 [来源表](data/sources.tsv) 取得 Y57 与 N25 两个 PDF 并核对 SHA-256。以第一条命令替换上面首次 build 步骤，执行第二条重建六组对照。文件名可用自选路径。
+
+```sh
+python scripts/build.py --pdf local/Y57.pdf
+python scripts/witnesses.py local/Y57.pdf local/N25.pdf
+```
+
+`data/segmentation.json` 保存逐行的纵向分界与比形组。K 面工作网格为旋正全页上 (4403,2995) 起的 2347 × 2605 区域，折至 1190 × 1320。横向中心和列宽、K17 留白处理见 `scripts/build.py`。图集按 K 后 H 顺序，每行 32 格，每格 96 像素。论文源文件在 [paper/index.html](paper/index.html)，用浏览器按 A4、原比例、无页边距、打印背景导出。静态论文表格有固定数字，更新数据后需复核。
+
+## 引用与许可
+
+万彬，2026，《〈萧孝忠墓志〉的分字与纪日考辨》，契丹文校录第一卷，v1.0.0。研究稿，未经同行评审。
+
+代码采用 [MIT](LICENSE)。作者原创论文、注记、比形分组和坐标数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。古代文本、既刊释读、第三方图源和字体各依原有权利状态。程序生成的取形图仅作校勘引证，开放许可不延及所据第三方材料。仓库不分发整本扫描件、整版拓影或第三方字库。
