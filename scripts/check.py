@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==36 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==42 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -238,4 +238,53 @@ for r in fifth['codes5']:
         assert ('N4725R-'+no.zfill(3)) in next(t[4]for t in sm if t[0]==code)
 for n,word in enumerate(['四个男孩','次妻','诸事','可以读','木牍','四十五格','构形回推'],29):
     assert word in ''.join(pdf.pages[n].extract_text().split()),(n+1,word)
-print('OK | 36 pages | H230 K501 | 99 segments | 32 comparisons | 45 frames | 47 trial cuts | atlas 2209+1469+501+477')
+from collections import Counter
+from seams6 import tests
+six=js5('sixth')
+for tab,arr in six.items():
+    assert read(tab+'.tsv')==arr,tab
+assert [r[0] for r in six['review6']]==[r[0] for r in fifth['review5'] if r[1]in ('石缘','缺笔','粘连','分侧看')]
+assert Counter(r[1] for r in six['review6'])=={'暂界':4,'缺笔':10,'石缘':13,'相接':13,'分侧':1}
+assert [[str(x)for x in row]for row in tests()]==six['seams6']
+assert len(six['seams6'])==284
+for r in six['seams6']:
+    path=list(map(int,r[12].split(',')))
+    assert len(path)==96 and max(map(abs,path))<=int(r[5])
+    assert all(abs(a-b)<=1 for a,b in zip(path,path[1:]))
+assert [i for r in six['reading6'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in six['reading6'])==11
+assert sum('未译'in r[2] for r in six['reading6'])==7
+assert [r[0]for r in six['cases6']if r[1]=='原悬置']==['K09.17','K09.18','K11.12','K16.16']
+assert len(six['witness6'])==len(set(r[0]for r in six['witness6']))==30
+for r in six['witness6']:
+    assert grouping(r[1]) and r[-1] and all(u.startswith('https://')for u in r[-1].split())
+for r in six['sources6']:
+    assert re.fullmatch('[a-f0-9]{64}',r[-1]) and r[-2].startswith('https://')
+for n,x,_ in six['links6']:
+    assert 1<=int(n)<=2209 and 0xe000<=int(x,16)<=0xe5bc
+assert len(six['links6'])==139
+assert len(six['kane6'])==151
+for j,n,page,sound in six['kane6']:
+    assert 1<=int(j)<=189 and 177<=int(page)<=182 and sound
+labels=idx|{'N'+r[0] for r in pr}|{f'{x:04X}'for x in range(0xe000,0xe5bd)}
+assert all(r[0]in labels for r in six['gloss6'])
+assert len(six['gloss6'])==len(set(r[0]for r in six['gloss6']))==170
+assert sum(r[0].startswith('K') and bool(r[2]) for r in six['gloss6'])==71
+assert sum(r[0].startswith('N') and bool(r[1]) and not pr[int(r[0][1:])-1][5] for r in six['gloss6'])==23
+added={r[0]:r for r in six['suppsmall']}
+assert len(six['suppsmall'])==len(added)==280 and added.keys()<={r[0]for r in sm}
+for c,count,more in [(1,311,2),(2,102,24)]:
+    assert sum(bool(r[c+4])for r in sm)+more==count
+    assert sum(not r[c+4] and bool(added.get(r[0],['']*3)[c]) for r in sm)==more
+ct=read('contexts6.tsv')
+for query in set(r[1]for r in ct):
+    matches=[r for r in ct if r[1]==query]
+    assert all(int(r[2])==sum(t[3]!='—' for t in matches)for r in matches)
+for query,count in [('E49C E153',2),('E49C E846',0),('E49C E5FE E238 E157',0),('E157',8),('G053 G021 G045',4),('G052 G069 G068 G070',2)]:
+    assert [int(r[2])for r in ct if r[1]==query]==[count]*max(1,count)
+bitmap=read('print6.tsv')
+assert len(bitmap)==2209 and len({r[2]for r in bitmap})==2208
+assert bitmap[237][2]==bitmap[2068][2] and bitmap[237][3]!=bitmap[2068][3]
+for i,word in enumerate(['诸年','父','永清','十七日','E157','二十四列'],36):
+    assert word in ''.join(pdf.pages[i].extract_text().split()),i+1
+print('OK | 42 pages | H230 K501 | 99 segments | 30 new comparisons | 41 frames | 284 paths | 4656 atlas entries')

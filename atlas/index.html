@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>契丹大小字谱 · 万彬</title>
 <meta name="description" content="按字形、释义、拟音、提案号或 Unicode 查契丹大字和小字，核对萧孝忠墓志。">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=6" rel="stylesheet">
 </head>
 <body>
 <header><a href="../">‹ 萧孝忠墓志</a><span>万彬　编校</span><a href="../paper/xiao-xiaozhong.pdf#page=30">论文 ↗</a></header>
@@ -21,16 +21,18 @@
 <div><b>按轮廓找近形</b><p>在格中写一个字，笔画尽量舒展。可以先选字库，也可以跨库比形。笔迹只在本机处理。</p>
 <button id="undo">撤一笔</button> <button id="erase">重写</button> <button id="match" class="accent">比形</button>
 <p id="inkNote" role="status"></p></div></div>
-<div id="bar"><select id="limit" aria-label="按内容筛选"><option value="">全部条目</option><option value="sound">附拟音或转写</option><option value="meaning">附释义或旁注</option><option value="study">附萧志关联</option></select><select id="stroke" aria-label="按提案笔画或小字部次"></select><button id="reset">清除条件</button></div>
+<div id="bar"><select id="limit" aria-label="按内容筛选"><option value="">全部条目</option><option value="sound">附拟音或转写</option><option value="meaning">附释义或旁注</option><option value="study">附萧志关联</option><option value="added">仅看六校增补</option><option value="candidate">附候选音义</option><option value="paired">附提案与异形比对</option></select><select id="stroke" aria-label="按提案笔画或小字部次"></select><button id="reset">清除条件</button></div>
 </section>
 <div class="status"><b id="count" role="status"></b><span id="note"></span></div>
 <div id="grid"></div><div id="pages" aria-label="翻页"></div>
 <details id="guide"><summary>字谱凡例及数据下载</summary>
 <p>大字依<a href="https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf">2025年 N5319 初步提案</a>第17至124页排序。N 表示条次，FC 开头的是原表内码。两者均非正式大字 Unicode 编码。异形栏按<a href="https://www.babelstone.co.uk/Fonts/KhitanLarge.html">魏安字库</a>私用区排，E 号只在该字体中有效。字形检索不依赖本机字体。</p>
 <p>《萧孝忠墓志》按字位收录，同形重复计次。分段释文仅供定位。小字栏据 Unicode 18.0，含五个暂归女真小字的字符、缺字及填充标记。契丹小字按单个原字索引，多个原字的检索按输入顺序列出，未模拟合写。</p>
+<p>第六版以朱色短线标出有校补的条目。可查各家所拟音值、单字功能及词例。小字拟音与检字转写分列，词例只释整词。大字提案与魏安异形可以双向查形，音义不随链接转录。刘、王表与 Kane 的对读属同一来源，查大字同条可输入 LW1 或大字Kane1。</p>
+<p><a href="../#sixth">六校校记</a>　<a href="../#frames6">图框复核</a>　<a href="../data/suppsmall.tsv">小字补校表</a>　<a href="https://github.com/mangooding/khitan-atlas/blob/main/data/suppsmall.md">小字补校记及出处</a></p>
 <p>近形以24格见方的点阵计算双向笔迹距离，无论同库、跨库都只用作查找线索。图形数量不能相加当作字种数。空栏意味着本索引尚未收读法或释义。</p>
 <p><a href="../data/proposal.tsv">提案索引</a>　<a href="../data/liuwang.tsv">刘王拟音索引</a>　<a href="../data/khitan.tsv">萧志字位</a>　<a href="../data/small.tsv">小字索引</a>　<a href="../data/codes5.tsv">小字词组</a>　<a href="https://github.com/mangooding/khitan-atlas/blob/main/data/fifth.md">来源、授权与方法</a></p></details>
-</main><footer>契丹文校录　·　第五版　　<a href="https://github.com/mangooding/khitan-atlas">GitHub ↗</a></footer>
+</main><footer>契丹文校录　·　第六版　　<a href="https://github.com/mangooding/khitan-atlas">GitHub ↗</a></footer>
 <dialog id="entry" aria-labelledby="entryTitle"><div class="dialogBar"><button id="prev">‹ 上一条</button><button id="next">下一条 ›</button><button id="close">关闭 ×</button></div><div id="card"></div></dialog>
-<script src="../assets/largeData.js"></script><script src="../assets/small.js"></script><script src="app.js"></script>
+<script src="../assets/largeData.js"></script><script src="../assets/small.js"></script><script src="../assets/sixth.js"></script><script src="app.js?v=6"></script>
 </body></html>

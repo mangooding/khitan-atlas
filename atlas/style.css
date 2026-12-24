@@ -30,3 +30,11 @@ dialog::backdrop{background:#13221fc2}body:has(dialog[open]){overflow:hidden}.di
 @media(max-width:680px){header{font-size:13px;gap:5px}.mast{padding:20px 0;font-size:14px}.mast #mark{display:none}#sets{display:grid;grid-template-columns:repeat(5,1fr)}#sets button{font-size:14px;padding:8px 0}#sets em{display:block;margin:6px 0 0}form,#bar{gap:6px}form button,select{font-size:14px;padding:9px 8px}#q{padding:6px 8px;min-width:90px}.links{gap:6px 12px}#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile .g{width:60px}.tile span{font-size:12px}#card{padding:16px}.titleRow{gap:18px}.titleRow>.g{width:90px}.titleRow h2{font-size:24px}.dialogBar{gap:6px;padding:10px}#pad{justify-content:center}#pad div{text-align:center}#pages{gap:5px}#pages button{padding:5px 8px}}
 
 .attested{padding:10px 0 4px;border-bottom:1px dotted var(--rule);font-size:14px}.attested .g{width:36px}.attested button{padding:3px;border:0}
+.tile.added{position:relative}
+.tile.added::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:2px;background:var(--red)}
+#card .supplement{margin:16px 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--paper)}
+#card .supplement h3{margin:0;padding:0;border:0;color:var(--red)}
+#card .supplement p:last-child{margin-bottom:0}
+#card .pair{display:flex;gap:10px;align-items:center}
+#card .pair p{margin:0;font-size:14px}
+#card .pair .rel{flex-shrink:0}

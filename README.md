@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第五版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第六版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,24 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第六版 · “诸事”以后的此样和同一行的两个数词
+
+**[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)**　[六校研究](https://mangooding.github.io/khitan-atlas/#sixth) · [41格双图试线](https://mangooding.github.io/khitan-atlas/#frames6) · [30条对勘](https://mangooding.github.io/khitan-atlas/#proof6) · [连读稿](https://mangooding.github.io/khitan-atlas/#reading) · [论文第37–42页](paper/xiao-xiaozhong.pdf#page=37) · [六校凡例与复算](data/sixth.md)
+
+《耶律準墓志》第三十行一见“诸事”，一见“事於”。对照另两处，事后既能直接接寺样，也能在此样前多出一个己样。诸年和诸代又有近似的己样而无此样。只凭汉译中的“诸”，还不能推定此样专表复数。[查排本形号和邻字](data/contexts6.tsv)
+
+《永清》十四行上段写女三，近中段另有男四。两条旧引各有位置。对照同一父称分别带旧254和205的写法，可把数尾和格尾分开检验。[查 U+18C34 两组对读](https://mangooding.github.io/khitan-atlas/atlas/#U+18C34) · [核小字附校](data/suppsmall.md)
+
+|复核项目|六校结果|
+|---|---|
+|[四个悬字](data/cases6.tsv)|K09.17、K09.18、K11.12、K16.16 有比形、句位及反例，尚无可靠定读|
+|[四十一格](data/review6.tsv)|4格暂取外界，37格存疑。另存[284条试线](data/seams6.tsv)，含对照组|
+|[十八行](data/reading6.tsv)|501位分99段。另有8段共11个空框，7段明记未译。仍是校读稿|
+|[大字校记](data/gloss6.tsv)|萧志87位、提案51条、魏安形32条。另附[139项双向比形](data/links6.tsv)及[151条同源对读](data/kane6.tsv)|
+|[小字附校](data/suppsmall.tsv)|280条增补。合计311码有拟音记录，102码有单字义或语法用法，含疑读与异说|
+
+[六校书目和文件校验值](data/sources6.tsv) · [对勘原表](data/witness6.tsv) · [提案2209条图像校核](data/print6.tsv)
 
 ## 第五版 · 查字谱与四处悬字
 
@@ -20,7 +38,7 @@
 
 各栏有重叠。大字提案号和字体私用号各有适用范围。小字栏含五个暂归女真小字的字符及缺字、填充标记。[字谱凡例、来源与复算](data/fifth.md)
 
-[论文第30–36页](paper/xiao-xiaozhong.pdf#page=30) · [五校图文](https://mangooding.github.io/khitan-atlas/#fifth) · [32条对勘](https://mangooding.github.io/khitan-atlas/#proof5) · [45格复核](https://mangooding.github.io/khitan-atlas/#frames5) · [十八行连读](https://mangooding.github.io/khitan-atlas/#reading)
+[论文第30–36页](paper/xiao-xiaozhong.pdf#page=30) · [五校图文](https://mangooding.github.io/khitan-atlas/#fifth) · [32条对勘](https://mangooding.github.io/khitan-atlas/#proof5) · [45格复核](https://mangooding.github.io/khitan-atlas/#frames5) · [十八行连读](https://mangooding.github.io/khitan-atlas/#reading5)
 
 吴英喆与 Janhunen 已指出，小字《耶律详稳墓志》两次写四个男孩，前两块次序相反。这给萧志两处长式按“诸男｜孩子”切分提供了对照。《耶律準墓志》排本的男后“此样”又两见于“诸事”之后。能否以它标复数，尚缺单复对举。[原字对照](data/codes5.tsv) · [準志检索](data/zhun5.tsv)
 
