@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第六版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第七版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,9 +10,25 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第七版 · “以诸号”的断读和蒲速里的人名位置
+
+[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[七校研究](https://mangooding.github.io/khitan-atlas/#seventh)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[论文第43–51页](paper/xiao-xiaozhong.pdf#page=43)　[校例与复算](data/seventh.md)
+
+第七行中段，比《耶律昌允墓志》《耶律準墓志》及小字的四种词形，试读“以诸号”。小字《耶律奴墓志铭》“诸事”之后尚有原字341，详[卷页和摹录对校](data/small7.md)。第十四行撤回旧拟名的定位，改在第26至29位试配“蒲速里”，并存“蒲速斡”。[读第十四行](https://mangooding.github.io/khitan-atlas/#reading.14)
+
+|核查范围|第七版所见|
+|---|---|
+|[49个重点字位](data/cases7.tsv)|四个悬字均存疑。十一个空框补形描并保留缺读符号。七段中一段试译，六段未通。|
+|[37个图框](https://mangooding.github.io/khitan-atlas/#frames7)|K04.31、K04.32、K17.05暂定外界，34框留疑。可切换历次试线，查[原坐标](data/limits7.tsv)。|
+|[44条对勘](https://mangooding.github.io/khitan-atlas/#proof7)|大小字墓志、木牍与本志复核。见[书目](data/sources7.tsv)、[五组纪日](data/dates7.tsv)、[逐位遮字](data/masks7.tsv)。|
+|[大字增订](data/gloss7.tsv)|本志20位、提案7项。[旧表53幅样图](data/trace7.tsv)回查原行，[1227项新旧样图线索](data/sample7.tsv)供比形。|
+|[小字增订](data/small7.tsv)|补校87项。477个原字中334项有读法，133项有释义或用法，含异说和疑读。|
+
+本版保留各次校记，旧说有改动处请以七校为准。字位、形号、提案条目和原字按各表分别统计。全志仍有缺读。
+
 ## 第六版 · “诸事”以后的此样和同一行的两个数词
 
-**[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)**　[六校研究](https://mangooding.github.io/khitan-atlas/#sixth) · [41格双图试线](https://mangooding.github.io/khitan-atlas/#frames6) · [30条对勘](https://mangooding.github.io/khitan-atlas/#proof6) · [连读稿](https://mangooding.github.io/khitan-atlas/#reading) · [论文第37–42页](paper/xiao-xiaozhong.pdf#page=37) · [六校凡例与复算](data/sixth.md)
+**[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)**　[六校研究](https://mangooding.github.io/khitan-atlas/#sixth) · [41格双图试线](https://mangooding.github.io/khitan-atlas/#frames6) · [30条对勘](https://mangooding.github.io/khitan-atlas/#proof6) · [连读稿](https://mangooding.github.io/khitan-atlas/#reading6) · [论文第37–42页](paper/xiao-xiaozhong.pdf#page=37) · [六校凡例与复算](data/sixth.md)
 
 《耶律準墓志》第三十行一见“诸事”，一见“事於”。对照另两处，事后既能直接接寺样，也能在此样前多出一个己样。诸年和诸代又有近似的己样而无此样。只凭汉译中的“诸”，还不能推定此样专表复数。[查排本形号和邻字](data/contexts6.tsv)
 

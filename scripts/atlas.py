@@ -30,6 +30,7 @@ def features():
     return base64.b64encode(np.packbits(bits).tobytes()).decode('ascii')
 
 if __name__=='__main__':
+    dump('seventh','cases7 review7 reading7 witness7 sources7 small7 gloss7 zones7 sample7 trace7 limits7')
     dump('sixth','review6 cases6 reading6 witness6 sources6 seams6 suppsmall links6 kane6 gloss6')
     dump('fifth','review5 cases5 witness5 sources5 reading5 edges5 codes5')
     dump('largeData','proposal liuwang khitan reading5 cases5 codes5',{'bits':features()})

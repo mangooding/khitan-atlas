@@ -38,3 +38,11 @@ dialog::backdrop{background:#13221fc2}body:has(dialog[open]){overflow:hidden}.di
 #card .pair{display:flex;gap:10px;align-items:center}
 #card .pair p{margin:0;font-size:14px}
 #card .pair .rel{flex-shrink:0}
+.tile.updated{position:relative}
+.tile.updated::after{content:"";position:absolute;top:7px;right:8px;width:13px;height:2px;border-block:2px solid var(--green)}
+#card .latest .supplement{border-left-color:var(--green);background:#edf4ef}
+#card .latest h3{color:var(--green)}
+#card .warning{color:var(--red);font-weight:bold}
+#card .comparison{border-top:1px solid var(--rule);margin:10px 0}
+#card .old{font-size:14px}
+#card .old summary{color:var(--red)}

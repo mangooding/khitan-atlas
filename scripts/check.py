@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==42 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==51 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -287,4 +287,78 @@ assert len(bitmap)==2209 and len({r[2]for r in bitmap})==2208
 assert bitmap[237][2]==bitmap[2068][2] and bitmap[237][3]!=bitmap[2068][3]
 for i,word in enumerate(['诸年','父','永清','十七日','E157','二十四列'],36):
     assert word in ''.join(pdf.pages[i].extract_text().split()),i+1
-print('OK | 42 pages | H230 K501 | 99 segments | 30 new comparisons | 41 frames | 284 paths | 4656 atlas entries')
+from patterns7 import tests7
+seven=js5('seventh')
+for field,records in seven.items():
+    assert read(field+'.tsv')==records,field
+for field,(_,records) in tests7().items():
+    assert read(field+'.tsv')==[list(map(str,r))for r in records],field
+masked=read('masks7.tsv')
+a1=[r for r in masked if r[1]=='1']
+unique=[r for r in a1 if len(set(r[4].split()))==1]
+assert (len(a1),sum(r[-1]=='是'for r in a1),len(unique),sum(r[-1]=='否'for r in unique))==(99,69,82,21)
+assert Counter(r[1]for r in masked)=={'1':99,'2':20,'3':4}
+assert Counter(sum(v!='—'for v in r[8:])for r in read('forks7.tsv'))=={0:46,1:36,2:24}
+dt=read('dates7.tsv')
+vals=[r[-1]for r in dt]
+assert vals[:3]==vals[3:6]==['五年','十二月','廿五日']
+assert vals[6:9]==['三年','三月','廿六日'] and vals[9:12]==['三年','正月','廿六日']
+assert len(seven['reading7'])==99
+assert [j for r in seven['reading7']for j in grouping(r[0])]==list(range(501))
+assert Counter(r[1] for r in seven['cases7'])=={'原悬置':4,'旧空框':11,'未译段':7}
+focus=[j for r in seven['cases7']for j in grouping(r[0])]
+assert len(set(focus))==len(focus)==49
+assert [r[0]for r in a1 if grouping(r[0])[0]in focus]==['K15.16']
+empties={r[0] for r in seven['cases7']if r[1]=='旧空框'}
+for old,new in zip(six['reading6'],seven['reading7']):
+    assert old[0]==new[0]
+    assert old[2].count('□')==new[2].count('□')==sum(k[j][0]in empties for j in grouping(new[0]))
+    if old[0]=='K14.14-16':assert '蒲速里'not in new[2] and '撤回'in new[2]
+    if old[0]=='K14.25-29':assert all(w in new[2]for w in ('蒲速里','蒲速斡'))
+assert sum('未译'in r[2]for r in seven['reading7'])==6
+assert [r[0]for r in seven['review7']]==[r[0]for r in six['review6']if r[1]!='暂界']
+assert len(seven['review7'])==37
+closed={r[0]for r in seven['review7'] if r[1]=='暂界'}
+assert closed=={'K04.31','K04.32','K17.05'}
+edges={(r[0],r[1],r[2]):r for r in seven['zones7']}
+assert len(edges)==148
+for r in edges.values():
+    seq=list(map(int,r[-1].split(',')))
+    assert len(seq)==2*int(r[5])+1 and min(seq)==sum(map(int,r[10:13]))
+    assert seq[int(r[5])]==sum(map(int,r[7:10]))
+    assert [str(t-int(r[5]))for t,n in enumerate(seq)if not n]==([]if r[13]=='—'else r[13].split())
+for pos,side,y1,y2,which in seven['limits7']:
+    for ver,y in [('Y57',y1),('N25',y2)]:
+        edge=edges[pos,ver,side]
+        assert str(int(y)-int(edge[3]))in edge[13].split()
+    assert (pos in closed)==(which=='暂界')
+assert len(seven['limits7'])==8
+assert len(set(r[0]for r in seven['witness7']))==len(seven['witness7'])==44
+for r in seven['witness7']:
+    assert grouping(r[1]) and r[-1] and all(u.startswith('https://')for u in r[-1].split())
+assert len({r[0]for r in seven['sources7']})==19
+for r in seven['sources7']:
+    assert re.fullmatch('[a-f0-9]{64}',r[-1]) and r[-2].startswith('https://')
+assert len(seven['gloss7'])==len({r[0]for r in seven['gloss7']})==27
+assert all(r[0] in labels for r in seven['gloss7'])
+more7={r[0]:r for r in seven['small7']}
+assert len(more7)==len(seven['small7'])==87 and more7.keys()<={r[0]for r in sm}
+for col,number,subtotal,fill in [(1,334,84,23),(2,133,36,31)]:
+    assert sum(bool(r[col])for r in more7.values())==subtotal
+    known={r[0]for r in sm if r[col+4] or added.get(r[0],['']*3)[col]}
+    newcodes={code for code,r in more7.items()if r[col]}
+    assert (len(newcodes-known),len(known|newcodes))==(fill,number)
+samples=seven['sample7']
+assert len(samples)==len({r[0]for r in samples})==1227
+for n,o,part,page,source,entry,delta in samples:
+    assert abs(int(n)-int(o))<50 and len(entry)==int(pr[int(n)-1][3]) and float(delta)<=3
+assert Counter(r[-1]for r in seven['trace7'])=={'取样相合':42,'行异':1,'待查':10}
+positions=set()
+for r in seven['trace7']:
+    assert r[5] in idx
+    assert r[-1]==('待查'if float(r[6])<.8 else '行异' if int(r[5][1:3])!=int(r[4])else '取样相合')
+    if r[-1]=='取样相合':positions.add(r[5])
+assert len(positions)==35
+for j,w in enumerate(['以诸号','右下','蒲速斡','两个谷样','679','悬字','葬日','0.9482','三百三十四'],42):
+    assert w in ''.join(pdf.pages[j].extract_text().split()),(j+1,w)
+print('OK | 51 pages | K501 H230 | 99 segments | 49 focus positions | 44 comparisons | 37 frames | 148 profiles | 4656 cards')

@@ -10,6 +10,40 @@ const lw=new Map(), tied=new Map(), append=(m,k,v)=>m.set(k,[...(m.get(k)||[]),v
 const F=typeof sixth==='undefined'?{}:sixth
 const byId=rows=>new Map((rows||[]).map(r=>[r[0],r]))
 const suppl=byId(F.suppsmall), cases=byId(F.cases6), oldCases=byId(A.cases5), review=byId(F.review6)
+const V=typeof seventh==='undefined'?{}:seventh
+const smallNow=byId(V.small7),reviewNow=byId(V.review7)
+const canonical=s=>String(s).replace(/^N0+(\d+)$/,'N$1').replace(/^G(\d+)$/,(_,n)=>'G'+n.padStart(3,'0'))
+const instances=new Map(),currentGloss=new Map(),topics=new Map(),traces=new Map(),samples=new Map(),oldHeads=new Map()
+const sampleCodes=new Map(),sampleNos=new Map(),inputCode=v=>norm(v||'')
+for(const [id,g] of A.khitan)append(instances,canonical(g),id)
+for(const r of V.gloss7||[]){
+ const head=canonical(r[0])
+ for(const id of instances.get(head)||[head])append(currentGloss,id,r)
+}
+function positions(text){
+ const ids=[]
+ for(const m of String(text).matchAll(/(K\d\d\.)(\d\d)(?:[-–—](?:K\d\d\.)?(\d\d))?/g)){
+  for(let i=+m[2];i<=+(m[3]||m[2]);i++)ids.push(m[1]+String(i).padStart(2,'0'))
+ }
+ return [...new Set(ids)]
+}
+for(const r of V.cases7||[])for(const id of positions(r[0]))append(topics,id,r)
+for(const row of V.sample7||[]){
+ const id='N'+Number(row[0])
+ append(samples,id,row);append(oldHeads,String(Number(row[1])),id)
+ append(sampleNos,String(Number(row[1])),id)
+ if(row[5])append(sampleCodes,inputCode(row[5]),id)
+}
+for(const r of V.trace7||[]){
+ const heads=oldHeads.get(String(Number(r[0])))||[]
+ append(sampleNos,String(Number(r[0])),r[5])
+ for(const id of new Set([r[5],...heads]))append(traces,id,r)
+}
+const affairs=['U+18C46','U+18C37','U+18C34','U+18C66']
+const titles=['U+18C64','U+18C23','U+18C37','U+18C66']
+const newReading=id=>range(V.reading7,id)
+const replaced=id=>/^K14\.(14|15|16)$/.test(id)
+const trial=id=>/^K14\.2[6-9]$/.test(id)
 const yqIds=['U+18C90','U+18C34'],fatherIds=['U+18C0D','U+18C34']
 const yqNote='《萧大山和永清公主墓志》第14行有两处孩子字组。上段女三，下段男四。吴氏2005年与吴等2017年各引一处，不能据行号相同判为误引。男后为旧254，女后为旧247。'
 const fatherNote='词表中“父”同用旧189、196、222三字。复数接旧254，与位处所格接旧205。两条是词表汇例，未能据此定位于同一碑行。'
@@ -24,13 +58,24 @@ const caseLinks=r=>(r?.[3]||'').split(/[\s、,，]+/).filter(x=>/^N?\d+$/.test(x
 for(const r of A.liuwang)for(const x of r[1].split(' '))append(lw,x,r)
 for(const r of A.khitan)if(r[9])for(const x of [r[9],...r[10].split(' ').filter(Boolean)])append(tied,x,r[0])
 for(const r of [...oldCases.values(),...cases.values()])for(const x of caseLinks(r))append(tied,x,r[0])
+for(const [id,rows] of topics)for(const r of rows)for(const x of caseLinks(r))append(tied,x,id)
 const range=(rows,id)=>rows?.find(r=>id.slice(0,4)===r[0].slice(0,4)&&+id.slice(4)>=+r[0].slice(4,6)&&+id.slice(4)<=+r[0].slice(-2))
-const phrase=id=>range(F.reading6,id)||range(A.reading5,id)||['','','','']
+const phrase=id=>newReading(id)||range(F.reading6,id)||range(A.reading5,id)||['','','','']
 function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
  const s=suppl.get(id), notes=glosses.get(id)||[], pair=pairs.get(id)||[]
  const ks=t==='B'?r.flatMap(v=>kane.get(String(v[0]))||[]):[]
  const added=!!(s||notes.length||pair.length||ks.length||cases.has(id)||review.has(id))
  const extra=[...(s?.slice(1,5)||[]),...notes.flat(),...pair.flat(),...(cases.get(id)||[]),...(review.get(id)||[])]
+ const sn=smallNow.get(id),gn=currentGloss.get(id)||[],tc=topics.get(id)||[],rev=reviewNow.get(id)
+ const trace=traces.get(id)||[],sampleRows=samples.get(id)||[]
+ const updated=!!(sn||gn.length||tc.length||rev||trace.length||t==='K'&&(replaced(id)||trial(id)))
+ extra.push(...(sn?.slice(1,5)||[]),...gn.flat(),...tc.flat(),...(rev||[]))
+ for(const [,num,book,pg,code,entry] of sampleRows)extra.push('旧序'+num,'旧码'+entry,entry,code,'册'+book+'页'+pg)
+ for(const [num,side,,,line,k,,,,,,,,status] of trace)extra.push('旧序'+num,side,line,k,status)
+ if(replaced(id))extra.push('蒲速里 旧拟名撤回')
+ if(trial(id))extra.push('试配')
+ if(affairs.includes(id))extra.push('S01 诸事 ui-s-d-er 耶律奴墓志')
+ if(titles.includes(id))extra.push('S04 诸号 诸名号 以诸号 i-ri-s-er')
  if(yqIds.includes(id))extra.push('R07 永清 女三 男四',yqNote)
  if(fatherIds.includes(id))extra.push('D63:32 a-abu-ñ-d a-abu-ñ-de',fatherNote)
  for(const [no,num,pg,word] of ks)extra.push('大字Kane'+num,'Kane'+num,word,'LW'+no)
@@ -38,9 +83,14 @@ function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
   if(!r[6])title=s[2]||r[5]||s[1]||title
   sound=sound||s[1];meaning=meaning||s[2]
  }
- const candidate=notes.find(n=>n[1]||n[2])
- if(!sound&&!meaning&&candidate)title='候选 · '+(candidate[1]||candidate[2])
- const item={t,i,id,r,title,sound,meaning,links,added,candidate:!!candidate,paired:!!pair.length,
+ if(sn){
+  sound=sn[1]||sound;meaning=sn[2]||meaning
+  title=sn[2]||meaning||sn[1]||title
+ }
+ const candidate=[...gn,...notes].find(n=>n[1]||n[2])
+ if(!sound&&!meaning&&candidate&&t!=='K')title='候选 · '+(candidate[1]||candidate[2])
+ const item={t,i,id,r,title,sound,meaning,links,added,updated,
+  reading:t==='S'?!!(r[5]||s?.[1]||sn?.[1]):!!sound,sampled:!!(sampleRows.length||trace.length),pending:!!(rev&&rev[1]!=='暂界'),candidate:!!candidate,paired:!!pair.length,
   no:db.length,hay:norm([id,title,sound,meaning,...meta,...links,...extra].join('|'))}
  db.push(item);keys.set(id,item)
 }
@@ -52,8 +102,9 @@ for(let i=0;i<1469;i++){
 }
 A.khitan.forEach((r,i)=>{
  const c=oldCases.get(r[0]),p=phrase(r[0]),v=cases.get(r[0])
- const links=[r[9],...r[10].split(' '),...caseLinks(c),...caseLinks(v)].filter(Boolean)
- add('K',i,r[0],r,r[2]||v?.[2]||c?.[2]||p[1],'',r[2],[r[1],r[9],r[10],r[11],...p,...(c||[])],[...new Set(links)])
+ const links=[r[9],...r[10].split(' '),...caseLinks(c),...caseLinks(v),...(topics.get(r[0])||[]).flatMap(caseLinks)].filter(Boolean)
+ const now=topics.get(r[0])?.[0],title=replaced(r[0])?'旧拟名撤回':trial(r[0])?'试配 · '+p[1]:r[2]||now?.[2]||p[1]||v?.[2]||c?.[2]
+ add('K',i,r[0],r,title,'',r[2],[r[1],r[9],r[10],r[11],...p,...(c||[])],[...new Set(links)])
 })
 smallData.forEach((r,i)=>{
  const ex=A.codes5.filter(t=>t[1].split(' ').includes(r[0]))
@@ -109,9 +160,55 @@ function supplement(id){
  }
  return h
 }
+function latest(z){
+ const {id,t}=z, s=smallNow.get(id),v=reviewNow.get(id)
+ let h=''
+ if(s){
+  const [,snd,meaning,note,cite,url]=s
+  h+=panel('七校 · 小字原字',field('读法或拟音',snd)+field('单字义或用法',meaning)+field('校记',note)
+   +field('依据',cite)+'<p>'+ext(esc(url),'核对原页')+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small7.md','转写与校勘说明')+'</p>')
+ }
+ if(affairs.includes(id))h+=panel('七校 · 奴志第十六行的“诸事”',rel(affairs,id)+field('原字次序','262-244-254-341　ui-s-d-er')
+  +'<p>据石、于摹录，末一原字在右下。格尾可与前两尾分开。两尾是否都表复数，尚有异说。'+ext('../#proof7.S01','查看 S01')+'</p>')
+ if(titles.includes(id))h+=panel('七校 · 名号、诸名号与带格形式',rel(titles,id)+field('原字次序','339-235-244-341　i-ri-s-er')
+  +'<p>前两原字为词干，第三形可表复数，第四形表格。只作整词比较。'+ext('../#proof7.S04','查看 S04')+'</p>')
+ for(const [head,word,sound,cite,limit] of currentGloss.get(id)||[]){
+  const refs=(String(limit).match(/N\d+|E[0-9A-F]{3}/g)||[]).map(canonical).filter(n=>n!==id)
+  h+=panel('七校 · '+esc(head)+(word||sound?' 音义候选':' 比形记录'),field('义或功能',word)+field('拟音',sound)+field('出处',cite)+field('限度',limit)+rel(refs))
+ }
+ if(t==='K'){
+  const p=newReading(id), prev=range(F.reading6,id)
+  if(p)h+=panel('七校 · '+esc(p[0])+'　'+esc(p[1]),field('整段试读',p[2])+field('书证',p[3])
+   +(replaced(id)?'<p class="warning">六校“蒲速里”的拟名已撤回，三字仍待考。</p>':trial(id)?'<p class="warning">这四位只作试配，仍须另证。</p>':'')
+   +'<p class="muted">段义不逐字分配。'+ext('../#reading.'+Number(id.slice(1,3)),'本行连读')+'</p>')
+  for(const r of topics.get(id)||[]){
+   const ids=positions(r[0])
+   h+=panel('七校 · '+esc(r[1])+'　'+esc(r[0]),field('证据所及',r[2])+field('比形',r[3])+field('结论',r[4])+field('书证',r[5])
+    +(ids.length>1?rel(ids,id):'')+'<p>'+ext('../#seventh.cases','专题校记')+'</p>')
+  }
+  if(v)h+=panel('七校 · 图框复核',field('判断',v[1])+field('比较',v[2])+field('依据',v[3])+'<p>'+ext('../#frames7.'+id,'查看复核记录')+'</p>')
+  if(p&&prev&&p[2]!==prev[2])h+='<details class="old"><summary>六校旧读'+(replaced(id)?'（已撤回）':'（供对照）')+'</summary>'+field(prev[0],prev[2])+field('旧据',prev[3])+'</details>'
+ }
+ const old=samples.get(id)||[], matches=traces.get(id)||[]
+ if(old.length||matches.length){
+  let lines='<p class="muted">旧样只供比形。相似度和旧输入码均不能证明音义相同。</p>'
+  for(const [,no,book,pg,src,code,error]of old){
+   lines+=field('旧序 '+no,'第 '+book+' 册第 '+pg+' 页 · '+src+' · 旧码 '+(code||'未录')+' · RMSE '+error)
+  }
+  for(const [no,side,book,page,line,k,rate,next,second,x,y,w,height,status]of matches){
+   const refs=(t==='K'?(sampleNos.get(String(Number(no)))||[]).filter(key=>key!==id):[k])
+   lines+='<div class="comparison">'+field('旧序 '+no+' · '+status,'第 '+side+' 侧 · 第 '+book+' 册第 '+page+' 页，原行 '+line)
+    +field('比形',k+' 相关 '+rate+(next?'，次位 '+next+' 相关 '+second:''))
+    +rel(refs,id)+'</div>'
+  }
+  h+=panel('七校 · 旧样对照',lines)
+ }
+ return h?'<section class="latest">'+h+'</section>':''
+}
 function content(z){
  const {t,id,r,links}=z
  let h='<div class="titleRow">'+image(z)+'<div><small>'+source[t]+'</small><h2 id="entryTitle">'+id+'</h2><button data-copy="'+(t==='S'?r[1]:id)+'">'+(t==='S'?'复制原字':'复制编号')+'</button> <button data-copy="'+location.href.split('#')[0]+'#'+id+'">复制链接</button></div></div>'
+ h+=latest(z)
  if(t==='N'){
   h+=para('字表','第 '+r[0]+' 条　'+r[1]+'　'+(r[3]?r[3]+' 画':'未列笔画'))+para('提案拟音',r[4])+para('释义摘记',r[5])
   if(!r[4]&&!r[5])h+='<p>本条提案未列拟音和释义。</p>'
@@ -128,13 +225,15 @@ function content(z){
   h+=r.length?'<p class="muted">按原条合列，同条的多音或词组不能逐个分配。'+ext('https://www.babelstone.co.uk/Khitan/LiuWang2004.html','核对魏安转录')+'</p>':'<p>未关联到刘、王拟音表中的字形。</p>'
  }else if(t==='K'){
   const p=phrase(id),c=oldCases.get(id)
-  h+=para('原位',ext('../#'+id,'回到第 '+Number(id.slice(1,3))+' 行第 '+Number(id.slice(-2))+' 位'))+para('刘本旁注',r[2]||'未注')+para('连读位置',p[0]+'　'+esc(p[1]))+field('整段试读',p[2])+'<p class="muted">段义不逐字分配。依据见 '+esc(p[3])+'。</p>'
+  h+=para('原位',ext('../#'+id,'回到第 '+Number(id.slice(1,3))+' 行第 '+Number(id.slice(-2))+' 位'))+field('刘本旁注',r[2]||'未注')
+  if(!newReading(id))h+=field('旧版连读',p[0]+'　'+p[1])+field('整段试读',p[2])+field('依据',p[3])
   if(c)h+=para('五校 · '+c[2],c[4])
   h+=supplement(id)
   h+='<h3>上下文</h3>'+rel(A.khitan.slice(Math.max(0,z.i-3),z.i+4).map(x=>x[0]),id)
   const group=A.khitan.filter(x=>x[1]===r[1]).map(x=>x[0])
   if(group.length>1)h+='<h3>同组比形　'+r[1]+'</h3>'+rel(group,id)
  }else{
+  if(smallNow.has(id))h+='<h3>底表著录</h3>'
   h+=para('类别',r[3]+'　Unicode '+r[2])+para('对照编号',r[4])+para('拟音',r[5])+para('释义',r[6])+para('说明',r[7].split('词例')[0])
   h+=supplement(id)
   for(const row of A.codes5.filter(t=>t[1].split(' ').includes(id)))h+='<h3>'+row[0]+'　'+row[6]+'</h3>'+rel(row[1].split(' '),id)
@@ -239,8 +338,12 @@ function render(){
  const chars=[...raw].filter(x=>!/[\s\u200d]/u.test(x)).map(x=>keys.get('U+'+x.codePointAt(0).toString(16).toUpperCase()))
  if(raw&&chars.length&&chars.every(Boolean))list=chars.filter(z=>list.includes(z))
  else if(q){
-  const match=keys.get(q.toUpperCase())||keys.get('U+'+q.toUpperCase())||(/^\d+$/.test(q)&&keys.get('N'+Number(q)))
-  if(match)list=list.filter(z=>z===match)
+  const code=sampleCodes.get(q.replace(/^旧码/,'')),oldNum=q.match(/^旧序(\d+)$/),group=instances.get(canonical(q.toUpperCase()))
+  const match=keys.get(canonical(q.toUpperCase()))||keys.get('U+'+q.toUpperCase())||(/^\d+$/.test(q)&&keys.get('N'+Number(q)))
+  if(oldNum)list=list.filter(z=>sampleNos.get(String(+oldNum[1]))?.includes(z.id))
+  else if(group)list=list.filter(z=>group.includes(z.id))
+  else if(code&&(!match||q.startsWith('旧码')))list=list.filter(z=>code.includes(z.id))
+  else if(match)list=list.filter(z=>z===match)
   else if(q==='r07')list=list.filter(z=>yqIds.includes(z.id)||z.t!=='S'&&z.hay.includes(q))
   else if(/^大字kane\d+$/.test(q))list=list.filter(z=>z.t==='B'&&z.r.some(r=>kane.get(String(r[0]))?.some(x=>Number(x[1])===Number(q.slice(6)))))
   else if(/^(fc[0-9a-f]{3}|lw\d+)$/.test(q))list=list.filter(z=>z.t==='N'?norm(z.r[1])===q:z.t==='B'&&z.r.some(r=>'lw'+r[0]===q))
@@ -256,7 +359,7 @@ function paint(){
  const n=Math.ceil(visible.length/pageSize)
  $('#count').textContent=(pattern?origin+' · 近形前 ':'找到 ')+visible.length+' 条'
  $('#note').textContent=pattern?'仅供比形，未作音义认定。清除条件可退出近形检索。':labels[active]
- $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
+ $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.updated?' updated':z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
  const jump=(m,s)=>'<button data-page="'+m+'" '+(m===page?'disabled':'')+'>'+s+'</button>'
  $('#pages').innerHTML=n<=1?'':jump(1,'首页')+jump(Math.max(1,page-1),'上页')+'<select aria-label="页次" id="page">'+Array.from({length:n},(_,i)=>'<option '+(i===page-1?'selected':'')+' value="'+(i+1)+'">'+(i+1)+' / '+n+'</option>').join('')+'</select>'+jump(Math.min(n,page+1),'下页')+jump(n,'末页')
  if($('#page'))$('#page').onchange=e=>move(+e.target.value)
@@ -268,7 +371,7 @@ function search(){pattern=null;render()}
 input.oninput=search;limit.onchange=stroke.onchange=render
 $('#lookup').onsubmit=e=>{e.preventDefault();search()}
 $('#reset').onclick=()=>{pattern=null;input.value='';limit.value='';choose('all')}
-$('#examples').innerHTML='试查 '+['百','诸男','ci.ur.én','K07.29','N231','E03C','大字Kane1','U+18C34'].map(t=>'<button>'+t+'</button>').join('')
+$('#examples').innerHTML='试查 '+['诸事','以诸号','RT26','K14.26','K07.13','N689','E03C','大字Kane1','U+18C34',...(sampleCodes.size?['旧码'+V.sample7.find(r=>r[5])[5]]:[])].map(t=>'<button>'+t+'</button>').join('')
 $('#examples').onclick=e=>{if(e.target.matches('button')){pattern=null;input.value=e.target.textContent;limit.value='';choose('all')}}
 $('#mark').innerHTML=['N1386','N1415','U+18C90','U+18C34'].map(id=>image(keys.get(id))).join('')
 const c=$('#draw'),cx=c.getContext('2d',{willReadFrequently:true}),lines=[]
