@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第四版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第五版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,24 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第五版 · 查字谱与四处悬字
+
+**[打开契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)**　按字形、拟音、释义和编号检索，也可手写找形。无需安装字体。试查 [萧志百形](https://mangooding.github.io/khitan-atlas/atlas/#K07.29)、[提案第231号](https://mangooding.github.io/khitan-atlas/atlas/#N231) 或 [小字 U+18C34](https://mangooding.github.io/khitan-atlas/atlas/#U+18C34)。
+
+|大字提案|魏安异形|萧志字位|小字相关编码|
+|---|---|---|---|
+|[2209 条](data/proposal.tsv)|1469 形及[刘王189条拟音](data/liuwang.tsv)|[501 位](data/khitan.tsv)|[477 码](data/small.tsv)|
+
+各栏有重叠。大字提案号和字体私用号各有适用范围。小字栏含五个暂归女真小字的字符及缺字、填充标记。[字谱凡例、来源与复算](data/fifth.md)
+
+[论文第30–36页](paper/xiao-xiaozhong.pdf#page=30) · [五校图文](https://mangooding.github.io/khitan-atlas/#fifth) · [32条对勘](https://mangooding.github.io/khitan-atlas/#proof5) · [45格复核](https://mangooding.github.io/khitan-atlas/#frames5) · [十八行连读](https://mangooding.github.io/khitan-atlas/#reading)
+
+吴英喆与 Janhunen 已指出，小字《耶律详稳墓志》两次写四个男孩，前两块次序相反。这给萧志两处长式按“诸男｜孩子”切分提供了对照。《耶律準墓志》排本的男后“此样”又两见于“诸事”之后。能否以它标复数，尚缺单复对举。[原字对照](data/codes5.tsv) · [準志检索](data/zhun5.tsv)
+
+準志第十九行把寺样、列样合注为“从”。萧志第五、六行可试读，第九、十六行缺同一组合。十一位平行句乙段的百形有木牍点记作旁证，不能借此把甲段也读作数目。移动分界的47种切法没有一种能仅凭刊图差异定位两处替换。[八处校记](data/cases5.tsv) · [移线试验](data/sweep5.tsv)
+
+K09.17、K09.18、K11.12、K16.16 的音义仍待证。45格中两对四格各有暂取界，另41格仍存疑。全文501位均有位置和分段，尚不能逐字通译。
 
 ## 第四版 · 子女名列与方位
 
@@ -19,7 +37,7 @@
 - [七处悬字](data/cases4.tsv)中，K06.06接下格可试读在北，K13.06、K14.15可以定位到名字内部。K09.17、K09.18、K11.12、K16.16仍未定。原待考43位均有四校记，其中仅6位列词义或功能候选，含旧说。
 - 十一位平行句在爱氏排本成立。逐一遮去相邻两位，刊图并未把第四、五位排为差异最大的一对。八位重文和后七位的整串都能在刊图双向检索居首，单取两形与第十六行对比则明显落后。[十种位置](data/masks4.tsv) · [双向复验](data/blind4.tsv)
 - [71框逐条复核](data/review4.tsv)，26处暂取，另45处保留疑问。两刊图可对看上下文，青色虚线标三处试切，原框不动。新增[42条对勘](data/witness4.tsv)，含按原页检索的《耶律準墓志》、据2025年论文转引的留隐太师与萧陈哥别胥两志，以及肯特刻石等。[增核书目](data/sources4.tsv)
-- [99段连读稿](data/reading4.tsv)覆盖501位，保留缺读。署名万彬的[论文](paper/xiao-xiaozhong.pdf#page=23)共29页，第四版新增第23–29页。各版统计按当时的口径保留，异说或改判请参看后出的校记。
+- [99段连读稿](data/reading4.tsv)覆盖501位，保留缺读。署名万彬的[论文](paper/xiao-xiaozhong.pdf#page=23)第四版共29页，新增第23–29页。各版统计按当时的口径保留，异说或改判请参看后出的校记。
 
 ## 第三版 · 跨行重文与五志互证
 
@@ -94,6 +112,6 @@ python scripts/third.py --a06 local/A06.pdf --y57 local/Y57.pdf
 
 ## 引用与许可
 
-万彬，2026，《〈萧孝忠墓志〉的分字与纪日考辨》，契丹文校录第一卷，v4.0.0。研究稿，未经同行评审。
+万彬，2026，《〈萧孝忠墓志〉的分字与纪日考辨》，契丹文校录第一卷，v5.0.0。研究稿，未经同行评审。
 
 代码采用 [MIT](LICENSE)。作者原创论文、注记、比形分组和坐标数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。古代文本、既刊释读、第三方图源和字体各依原有权利状态。程序生成的取形图仅作校勘引证，开放许可不延及所据第三方材料。仓库不分发整本扫描件、整版拓影或第三方字库。

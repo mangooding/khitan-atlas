@@ -105,7 +105,7 @@ def masks(mats):
     put('masks4.tsv','图源 首序 甲起 乙起 两位均值 从低到高',out)
 
 
-def zhun(path):
+def zhun_lines(path):
     # Count only the typeset edition's Private Use Area positions on pp. 244–249.
     # No font, original text stream, or code-to-glyph mapping is distributed.
     import pypdfium2 as pdf
@@ -130,6 +130,12 @@ def zhun(path):
                     lines[no]+=''.join(cs)
     assert len(lines)==36 and sum(map(len,lines.values()))==1394
     assert len(set(''.join(lines.values())))==408
+    return lines
+
+
+def zhun(path):
+    import re
+    lines=zhun_lines(path)
     out=[]
     keys=[('男女','男众后接孩子','E518 E846 E44D E0E4'),('男女','女众后接孩子','E5E9 E6FC E44D E0E4'),
           ('男女','佗样丙样','E44D E0E4'),('男女','佗样','E44D'),('男女','丙样','E0E4'),

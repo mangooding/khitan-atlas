@@ -1,0 +1,34 @@
+"""Generate offline browser indexes. Grid order must agree with atlas/app.js."""
+import base64, json
+import numpy as np
+from PIL import Image, ImageOps
+from build import read, A
+
+def dump(name,fields,extra=None):
+    obj={key:read(key+'.tsv') for key in fields.split()}
+    obj.update(extra or {})
+    (A/(name+'.js')).write_text('const '+name+'='+json.dumps(obj,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8',newline='\n')
+
+def features():
+    bits=[]
+    for name,n,cols,u in [('proposal',2209,40,80),('babel',1469,40,80),('third',501,32,96),('small',477,24,96)]:
+        im=Image.open(A/(name+'.png')).convert('L')
+        assert im.size==(u*cols,u*((n+cols-1)//cols))
+        for i in range(n):
+            x=i%cols*u;y=i//cols*u
+            tile=ImageOps.invert(im.crop((x,y,x+u,y+u)))
+            bbox=tile.point(lambda a:255 if a>120 else 0).getbbox()
+            assert bbox,(name,i)
+            tile=tile.crop(bbox)
+            tile.thumbnail((22,22),Image.Resampling.LANCZOS)
+            square=Image.new('L',(24,24))
+            square.paste(tile,((24-tile.width)//2,(24-tile.height)//2))
+            ar=np.asarray(square)
+            bit=ar>min(86,int(ar.max()*.55))
+            assert bit.any(),(name,i)
+            bits.append(bit)
+    return base64.b64encode(np.packbits(bits).tobytes()).decode('ascii')
+
+if __name__=='__main__':
+    dump('fifth','review5 cases5 witness5 sources5 reading5 edges5 codes5')
+    dump('largeData','proposal liuwang khitan reading5 cases5 codes5',{'bits':features()})

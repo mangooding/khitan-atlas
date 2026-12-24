@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==29 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==36 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -198,4 +198,44 @@ for r in four['zhun4']:
 assert [r[3] for r in four['zhun4'][:5]]==['1','1','2','2','9']
 assert [r[4] for r in four['zhun4'] if r[1]=='佗样丙样']==['Z04.07 Z06.24']
 assert all(k4 in ''.join(pdf.pages[n-1].extract_text().split()) for k4,n in [('诸男孩',23),('第三日',24),('在北',25),('0.346',26),('K16.01',27),('K13.07',28),('1394',29)])
-print('OK | 29 pages | H230 K501 | 99 segments | 43 cases | 71 frames | 42 comparisons | 22 Zhun queries')
+
+from edges5 import analyse
+from atlas import features
+def js5(name):
+    text=(A/(name+'.js')).read_text(encoding='utf8').strip()
+    return json.loads(text.split('=',1)[1].rstrip(';'))
+fifth=js5('fifth')
+for key,arr in fifth.items():assert read(key+'.tsv')==arr,key
+assert [r[0] for r in fifth['review5']]==[r[0] for r in four['review4']if r[1]!='暂取']
+assert len(fifth['review5'])==45 and len(fifth['edges5'])==558
+assert [[str(x) for x in r]for r in analyse()]==fifth['edges5']
+assert [r[0]for r in fifth['reading5']]==[r[0] for r in four['reading4']]
+assert len(fifth['cases5'])==8 and sum(r[1]=='原悬置'for r in fifth['cases5'])==4
+assert len(fifth['witness5'])==32
+for w in fifth['witness5']:
+    assert grouping(w[1]) and all(u.startswith('https://')for u in w[-1].split())
+s5=read('sweep5.tsv')
+assert len(s5)==49 and not any(row[3]=='1'for row in s5)
+for src,nn in [('Y57',30),('N25',17)]:
+    assert len([r for r in s5 if r[0]==src and r[1]!='旧框'])==nn
+assert [int(r[1])for r in read('zhun5.tsv')]==[27,16,1,0,0,2,4,3,0,1,2,2,2,1,1,1,1,0,0,1]
+assert len(read('probe5.tsv'))==72
+large=js5('largeData')
+assert large.pop('bits')==features()
+for key,arr in large.items():assert read(key+'.tsv')==arr,key
+pr=large['proposal']
+assert [int(r[0])for r in pr]==list(range(1,2210))
+assert len(set(r[1]for r in pr))==2209
+assert [sum(bool(r[j]) for r in pr)for j in (3,4,5)]==[2207,170,111]
+assert pr[230][4:]==['ʧau','百'] and pr[1575][4:]==['pe','借词 · 百']
+assert len(large['liuwang'])==189
+for r in large['liuwang']:assert all(0xe000<=int(j,16)<=0xe5bc for j in r[1].split())
+sm=read('small.tsv')
+assert len(sm)==477 and sm==js5('small')
+for r in fifth['codes5']:
+    assert ''.join(chr(int(c[2:],16))for c in r[1].split())==r[2]
+    for code,no in zip(r[1].split(),r[3].split(),strict=True):
+        assert ('N4725R-'+no.zfill(3)) in next(t[4]for t in sm if t[0]==code)
+for n,word in enumerate(['四个男孩','次妻','诸事','可以读','木牍','四十五格','构形回推'],29):
+    assert word in ''.join(pdf.pages[n].extract_text().split()),(n+1,word)
+print('OK | 36 pages | H230 K501 | 99 segments | 32 comparisons | 45 frames | 47 trial cuts | atlas 2209+1469+501+477')
