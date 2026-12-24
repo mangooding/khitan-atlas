@@ -51,7 +51,7 @@ data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].str
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
 pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==51 and '万彬' in pdf.metadata.title
+assert len(pdf.pages)==61 and '万彬' in pdf.metadata.title
 assert all(len(p.extract_text())>550 for p in pdf.pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
@@ -361,4 +361,78 @@ for r in seven['trace7']:
 assert len(positions)==35
 for j,w in enumerate(['以诸号','右下','蒲速斡','两个谷样','679','悬字','葬日','0.9482','三百三十四'],42):
     assert w in ''.join(pdf.pages[j].extract_text().split()),(j+1,w)
-print('OK | 51 pages | K501 H230 | 99 segments | 49 focus positions | 44 comparisons | 37 frames | 148 profiles | 4656 cards')
+from analysis8 import masks8,types
+from gaps8 import run as gaptest
+eight=js5('eighth')
+for field,rows in eight.items():
+    assert rows==read(field+'.tsv'),field
+assert [r[0]for r in eight['reading8']]==[r[0]for r in seven['reading7']]
+assert sum('未译'in r[2]for r in eight['reading8'])==6
+assert sum(r[2].count('□')for r in eight['reading8'])==11
+assert [r[0]for r in eight['cases8']]==[r[0]for r in seven['cases7']if r[0]!='K14.25-29']
+assert Counter(r[1]for r in eight['cases8'])=={'原悬置':4,'旧空框':11,'未译段':6}
+focus8={read('khitan.tsv')[i][0]for r in eight['cases8']for i in grouping(r[0])}
+assert len(focus8)==44
+assert [r[0]for r in eight['review8']]==[r[0]for r in seven['review7']if r[1]!='暂界']
+assert len(eight['review8'])==34 and len(eight['lanes8'])==168
+through=[]
+for k,basis,values,note in eight['review8']:
+    rows=[r for r in eight['lanes8']if r[0]==k]
+    assert len(rows)==4 and len(note)>=20
+    through.append(sum(r[6]=='0'for r in rows))
+    assert (basis=='暂界')==all(s=='0'for r in rows for s in r[6:10])
+for r in eight['lanes8']:
+    path=list(map(int,r[-1].split(',')))
+    assert len(path)==int(r[5]) and (min(path),max(path))==(int(r[10]),int(r[11]))
+    assert all(abs(x-y)<=1 for x,y in zip(path,path[1:]))
+assert Counter(through)=={4:4,3:7,2:6,1:8,0:9}
+assert {r[0]for r in eight['review8'] if r[1]=='暂界'}=={'K01.13','K01.14','K01.25'}
+assert len(eight['sources8'])==len(set(r[0]for r in eight['sources8']))==23
+for r in eight['sources8']:
+    assert len(r)==10 and re.fullmatch('[a-f0-9]{64}',r[-1]) and r[-2].startswith('https://')
+assert len(eight['witness8'])==len({r[0]for r in eight['witness8']})==58
+for r in eight['witness8']:
+    assert len(r)==7 and r[-1].startswith('http') and all(grouping(s)for s in r[1].split()),r[:2]
+assert len(eight['gloss8'])==len(set(r[0]for r in eight['gloss8']))==60
+assert all(r[0]in labels and len(r)==5 for r in eight['gloss8'])
+assert sum(bool(r[2])for r in eight['gloss8'])==44
+assert len(eight['small8'])==len({r[0]for r in eight['small8']})==56
+assert {r[0]for r in eight['small8']} <= {r[0]for r in sm}
+for col,total,count,fill in [(1,349,52,15),(2,167,36,34)]:
+    known={r[0]for r in sm if r[col+4]}|{r[0]for n in ['suppsmall','small7']for r in read(n+'.tsv')if r[col]}
+    newcodes={r[0]for r in eight['small8']if r[col]}
+    assert (len(known|newcodes),len(newcodes),len(newcodes-known))==(total,count,fill)
+assert Counter(r[2]for r in eight['family8'])=={'伸足':11,'直足':6,'点列':2}
+assert Counter(r[2]for r in eight['family8']if r[5]=='子')=={'伸足':7}
+assert types=={r[0]:r[2]for r in eight['family8']}
+for field,(_,records)in masks8().items():
+    assert read(field+'.tsv')==[list(map(str,r))for r in records]
+mm=read('masks8.tsv')
+assert len(mm)==798
+for scheme,nums in [('初编',(99,69,109,74)),('分足',(98,69,108,74)),('对排',(108,79,120,86))]:
+    vals=[]
+    for mode in ['同行','连读']:
+        t=[r for r in mm if r[:2]==[scheme,mode]and r[3]=='1']
+        vals.extend([len(t),sum(r[7]=='是'for r in t)])
+    assert tuple(vals)==nums
+for scheme,nums in [('初编',(2,0)),('对排',(12,10))]:
+    t=[r for r in mm if r[:2]==[scheme,'连读'] and r[3]=='1' and r[2]in focus8]
+    assert (len(t),sum(r[7]=='是'for r in t))==nums
+    assert all(len(r[5].split())==1 for r in t if r[7]=='是')
+assert read('gaps8.tsv')==[list(map(str,r))for r in gaptest()]
+zzz=read('zhun8.tsv')
+assert len(zzz)==246 and len(set(r[1]for r in zzz))==21
+assert Counter(r[3]for r in zzz if r[1]=='E79D')['E4B7']==9
+assert sum(r[1]=='E49C' and r[3]=='E600'for r in zzz)==1
+assert len(read('templates8.tsv'))==150 and len(read('pairs8.tsv'))==3810
+assert len(read('samples8.tsv'))==53 and len(read('refine8.tsv'))==12 and len(read('sweep8.tsv'))==10
+assert len(read('paper8.tsv'))==501 and read('paper8.tsv')[0][1]=='K11.20'
+for w in ('46','48','50'):
+    scores=[r for r in read('plates8.tsv')if r[5]==w]
+    assert len(scores)==9 and max(scores,key=lambda r:float(r[2]))[0]=='10'
+assert Counter(r[-1]for r in eight['verdicts8'])=={'同行':51,'异行':1,'异碑':1}
+assert len({r[5] for r in eight['verdicts8'] if r[5]in idx})==44
+assert [r[:2]for r in eight['verdicts8']]==[r[:2]for r in seven['trace7']]
+for i,word in enumerate(['0.9801','己巳','等州','指示词','号接封辞','伸足','直足川','补药','丁、寺','632'],51):
+    assert word in ''.join(pdf.pages[i].extract_text().split()),(i+1,word)
+print('OK | 61 pages | K501 H230 | 99 segments | 44 focus positions | 58 comparisons | 34 frames | 53 samples | 4656 cards')

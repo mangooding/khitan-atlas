@@ -46,3 +46,12 @@ dialog::backdrop{background:#13221fc2}body:has(dialog[open]){overflow:hidden}.di
 #card .comparison{border-top:1px solid var(--rule);margin:10px 0}
 #card .old{font-size:14px}
 #card .old summary{color:var(--red)}
+
+.tile.revised{position:relative}
+.tile.revised::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;background:#295e87}
+#card .new8 .supplement{border-left-color:#295e87;background:#ecf2f8}
+#card .new8 h3{color:#214c6d}
+#card .words8{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#card .words8>span{display:flex;flex-wrap:wrap;max-width:100%}
+#card .words8 .rel{margin:1px;padding:4px 2px;min-width:0;font-size:11px;white-space:nowrap}
+#card .words8 .g{width:36px;height:36px}
