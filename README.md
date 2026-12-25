@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第八版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第九版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,9 +10,31 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第九版 · 从九字重文看“以诸号”的范围
+
+[第62–70页](paper/xiao-xiaozhong.pdf#page=62)　[九校研究](https://mangooding.github.io/khitan-atlas/#ninth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[24条校记](data/errata9.tsv)　[复算方法](data/ninth.md)
+
+《耶律习涅墓志》第六行与第十八行各见“伏此伏此午己之牛乃”九形。两行分别转入上京留守、云内州节度使。刘氏先后两录在第十八行相差一组“伏此”。据拓影及后本校本书八校B20，午己之在18.16–18。萧志只合当中三形，暂读“以诸号”。[九字对排](https://mangooding.github.io/khitan-atlas/#ninth.suffix) · [对勘和原文](data/witness9.tsv)
+
+![第四行和第八行分界对读](assets/join9.svg)
+
+第四行半样下接右折。原框从笔画间穿过，合看两字后，宜从四横的第二、三横间试分。旧679的取样下缘在此带，撤回八校所疑多取一横的说法。左起为第四行阎刊、提案，第八行阎刊、提案。红虚线示原框，蓝线示试界。末图未通。[分笔实测](https://mangooding.github.io/khitan-atlas/#ninth.boundary)
+
+| 本次核查 | 所见 |
+|---|---|
+|[逐条校记](data/cases9.tsv)|4个悬置字位、11个空框与6段29位未译文均保留。病辞以前有无间字、间一字、间二字三式。|
+|[逐位遮字](data/ablate9.tsv)|前后各留一字。分形后有66位只恢复原形，按重文对排后78位，撤出对应段又回到66位。|
+|[川样与封辞](data/orientation9.tsv)|準志十一处同式，直足前字相同。按第三形撤行复验，七处可向异行查得词序。反序两例均在第三行。|
+|[31格逐格对照](https://mangooding.github.io/khitan-atlas/#frames9)|K14.01仅暂圈可见部分，余30格存疑。第四行共界另列。|
+|[旧表归属](data/verdicts9.tsv)|原注萧志55幅，异行、异碑各一。54幅实取自46位。旧2214两栏同图，仍须区分祺志两行原字。|
+|[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
+|[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
+
+以下保留各版原说和当时的统计。修订见[第九版校例](data/ninth.md)。
+
 ## 第八版 · 两幅字样都出自萧志第六行吗
 
-[八校研究](https://mangooding.github.io/khitan-atlas/#eighth)　[逐行校读](https://mangooding.github.io/khitan-atlas/#reading)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[论文第52–61页](paper/xiao-xiaozhong.pdf#page=52)　[校例和复算](data/eighth.md)
+[八校研究](https://mangooding.github.io/khitan-atlas/#eighth)　[逐行校读](https://mangooding.github.io/khitan-atlas/#reading8)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[论文第52–61页](paper/xiao-xiaozhong.pdf#page=52)　[校例和复算](data/eighth.md)
 
 N4631第四册第41页的旧1704、1705两幅字样，来源栏都指向萧志第六行。前一幅确在第十七位，后一幅的笔形、右下白斑与《耶律昌允墓志》第二十一行倒数第二位相合。建议校改旧1705的图源。[原表](https://www.unicode.org/wg2/docs/n4631%204of5.pdf#page=41) · [昌允志图版](https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf#page=10) · [在线对照](https://mangooding.github.io/khitan-atlas/#proof8.C14) · [九图搜索结果](data/plates8.tsv)
 
@@ -26,7 +48,7 @@ N4631第四册第41页的旧1704、1705两幅字样，来源栏都指向萧志�
 |[旧样图](data/verdicts8.tsv)|53幅逐项核对，51幅同行、1幅异行、1幅异碑。归到萧志的52幅共44处，与待考44位是两份不同名单。|
 |[大字音义](data/gloss8.tsv)与[小字校记](data/small8.md)|大字增订60项，其中44项附旧拟或比较音。小字增订56项，原缺读法补15项，原缺释义或用法补34项。读法和释义分别计数，保留异说。|
 
-以下保留历次推断。引用新读、字样来源及图框状态时请核对八校。
+以下保留历次推断。引用新读、字样来源及图框状态时请核对九校。
 
 ## 第七版 · “以诸号”的断读和蒲速里的人名位置
 
@@ -42,7 +64,7 @@ N4631第四册第41页的旧1704、1705两幅字样，来源栏都指向萧志�
 |[大字增订](data/gloss7.tsv)|本志20位、提案7项。[旧表53幅样图](data/trace7.tsv)回查原行，[1227项新旧样图线索](data/sample7.tsv)供比形。|
 |[小字增订](data/small7.tsv)|补校87项。477个原字中334项有读法，133项有释义或用法，含异说和疑读。|
 
-本版保留各次校记，旧说有改动处请以八校为准。字位、形号、提案条目和原字按各表分别统计。全志仍有缺读。
+本版保留各次校记，旧说有改动处请以九校为准。字位、形号、提案条目和原字按各表分别统计。全志仍有缺读。
 
 ## 第六版 · “诸事”以后的此样和同一行的两个数词
 

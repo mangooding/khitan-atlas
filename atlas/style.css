@@ -55,3 +55,6 @@ dialog::backdrop{background:#13221fc2}body:has(dialog[open]){overflow:hidden}.di
 #card .words8>span{display:flex;flex-wrap:wrap;max-width:100%}
 #card .words8 .rel{margin:1px;padding:4px 2px;min-width:0;font-size:11px;white-space:nowrap}
 #card .words8 .g{width:36px;height:36px}
+
+.tile.collated{position:relative}.tile.collated:after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:#92342a}
+#card{overflow-wrap:anywhere}

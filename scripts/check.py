@@ -3,7 +3,7 @@ import csv
 import json
 import re
 from PIL import Image
-from pypdf import PdfReader
+import pypdfium2 as pdfium
 from build import read, A, DATA, ROOT, COUNTS
 
 for f in DATA.glob('*.tsv'):
@@ -50,9 +50,16 @@ assert read('calendar.tsv')[-1][12:14]==['1090-01-28','1090-02-03']
 data=json.loads((A/'edition.js').read_text(encoding='utf-8').split('=',1)[1].strip().removesuffix(';'))
 assert all(data[t]==read(t+'.tsv') for t in data)
 assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claims','sources'}<=data.keys()
-pdf=PdfReader(ROOT/'paper'/'xiao-xiaozhong.pdf')
-assert len(pdf.pages)==61 and '万彬' in pdf.metadata.title
-assert all(len(p.extract_text())>550 for p in pdf.pages)
+# Read each page once and release its glyph resources before opening the next.
+pages=[]
+with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
+    assert len(pdf)==70 and '万彬' in pdf.get_metadata_value('Title')
+    for page in pdf:
+        layer=page.get_textpage()
+        pages.append(layer.get_text_bounded())
+        layer.close()
+        page.close()
+assert all(len(text)>550 for text in pages)
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
 from revisit import grouping, locations
@@ -98,7 +105,7 @@ for src in ['Y57','N25']:
     assert top=={'K06.13','K07.24','K10.12'}
 assert {r[0] for r in review['before045'] if r[2]!='G130' and r[2]!=r[5] and r[2]!=r[8]}=={'K08.10','K15.12'}
 assert [r[2:6] for r in read('regroup.tsv')]==[['25',n,'4','2'] for n in ['8','7','9','8']]
-assert '四种排法' in pdf.pages[12].extract_text().replace(' ','').replace('\n','')
+assert '四种排法' in ''.join(pages[12].split())
 
 # Third edition. Keep the previous edition's sets independent of new judgements.
 critical=json.loads((A/'critical.js').read_text(encoding='utf8').split('=',1)[1].strip().removesuffix(';'))
@@ -197,7 +204,7 @@ for r in four['zhun4']:
     assert int(r[3])==len(r[4].split())
 assert [r[3] for r in four['zhun4'][:5]]==['1','1','2','2','9']
 assert [r[4] for r in four['zhun4'] if r[1]=='佗样丙样']==['Z04.07 Z06.24']
-assert all(k4 in ''.join(pdf.pages[n-1].extract_text().split()) for k4,n in [('诸男孩',23),('第三日',24),('在北',25),('0.346',26),('K16.01',27),('K13.07',28),('1394',29)])
+assert all(k4 in ''.join(pages[n-1].split()) for k4,n in [('诸男孩',23),('第三日',24),('在北',25),('0.346',26),('K16.01',27),('K13.07',28),('1394',29)])
 
 from edges5 import analyse
 from atlas import features
@@ -237,7 +244,7 @@ for r in fifth['codes5']:
     for code,no in zip(r[1].split(),r[3].split(),strict=True):
         assert ('N4725R-'+no.zfill(3)) in next(t[4]for t in sm if t[0]==code)
 for n,word in enumerate(['四个男孩','次妻','诸事','可以读','木牍','四十五格','构形回推'],29):
-    assert word in ''.join(pdf.pages[n].extract_text().split()),(n+1,word)
+    assert word in ''.join(pages[n].split()),(n+1,word)
 from collections import Counter
 from seams6 import tests
 six=js5('sixth')
@@ -286,7 +293,7 @@ bitmap=read('print6.tsv')
 assert len(bitmap)==2209 and len({r[2]for r in bitmap})==2208
 assert bitmap[237][2]==bitmap[2068][2] and bitmap[237][3]!=bitmap[2068][3]
 for i,word in enumerate(['诸年','父','永清','十七日','E157','二十四列'],36):
-    assert word in ''.join(pdf.pages[i].extract_text().split()),i+1
+    assert word in ''.join(pages[i].split()),i+1
 from patterns7 import tests7
 seven=js5('seventh')
 for field,records in seven.items():
@@ -360,7 +367,7 @@ for r in seven['trace7']:
     if r[-1]=='取样相合':positions.add(r[5])
 assert len(positions)==35
 for j,w in enumerate(['以诸号','右下','蒲速斡','两个谷样','679','悬字','葬日','0.9482','三百三十四'],42):
-    assert w in ''.join(pdf.pages[j].extract_text().split()),(j+1,w)
+    assert w in ''.join(pages[j].split()),(j+1,w)
 from analysis8 import masks8,types
 from gaps8 import run as gaptest
 eight=js5('eighth')
@@ -434,5 +441,86 @@ assert Counter(r[-1]for r in eight['verdicts8'])=={'同行':51,'异行':1,'异�
 assert len({r[5] for r in eight['verdicts8'] if r[5]in idx})==44
 assert [r[:2]for r in eight['verdicts8']]==[r[:2]for r in seven['trace7']]
 for i,word in enumerate(['0.9801','己巳','等州','指示词','号接封辞','伸足','直足川','补药','丁、寺','632'],51):
-    assert word in ''.join(pdf.pages[i].extract_text().split()),(i+1,word)
-print('OK | 61 pages | K501 H230 | 99 segments | 44 focus positions | 58 comparisons | 34 frames | 53 samples | 4656 cards')
+    assert word in ''.join(pages[i].split()),(i+1,word)
+nine=js5('ninth')
+for key,arr in nine.items():
+    assert read(key+'.tsv')==arr,key
+assert [s[0]for s in nine['reading9']]==[s[0]for s in eight['reading8']]
+assert [i for s in nine['reading9']for i in grouping(s[0])]==list(range(501))
+assert sum('未译'in r[2]for r in nine['reading9'])==6
+assert sum(r[2].count('□')for r in nine['reading9'])==11
+assert [r[:2]for r in nine['cases9']]==[r[:2]for r in eight['cases8']]
+assert {read('khitan.tsv')[i][0]for r in nine['cases9']for i in grouping(r[0])}==focus8
+assert [r[0]for r in nine['review9']]==[r[0]for r in eight['review8']if r[1]!='暂界']
+assert [r[0]for r in nine['review9']if r[1]=='暂界']==['K14.01']
+assert len(nine['routes9'])==164
+assert Counter(len(r)for r in nine['routes9'])=={10:164}
+assert [k for k,*_ in nine['review9']if sum(r[0]==k and r[6]=='1111'for r in nine['routes9'])==4]==['K03.26','K14.01','K18.11']
+bars=read('bars9.tsv')
+assert len(bars)==180
+for col,values in [(9,[15,15,15,0]),(11,[15,12,15,0])]:
+    assert [sum(int(r[col])for r in bars if r[:2]==[k,b]and r[4]=='2')for k in ('K04.13','K08.01')for b in ('Y57','N25')]==values
+assert all(r[9]=='0'for r in bars if r[4]!='2')
+join=read('join9.tsv')
+assert len(join)==24
+assert [r[10:12]for r in join if r[8]=='76'and r[9]in ('89','105')]==[['4135','4137'],['629','633'],['3152','3154'],['—','—']]
+for r in join:
+    pts=[tuple(map(int,p.split(',')))for p in r[-1].split()]
+    assert all(abs(x-u)+abs(y-v)==1 for (x,y),(u,v) in zip(pts,pts[1:]))
+assert len(nine['sources9'])==20
+for r in nine['sources9']:
+    assert len(r)==10 and re.fullmatch('[a-f0-9]{64}',r[-1]) and r[-2].startswith('https://'),r[0]
+assert len(nine['witness9'])==len({r[0]for r in nine['witness9']})==56
+for r in nine['witness9']:
+    assert len(r)==7 and all(u.startswith('https://')for u in r[-1].split())and all(grouping(s)for s in r[1].split()),r[:2]
+assert len(nine['gloss9'])==len({r[0]for r in nine['gloss9']})==35
+assert all(r[0]in labels and len(r)==5 for r in nine['gloss9'])
+assert sum(bool(r[2])for r in nine['gloss9'])==18
+assert len(nine['small9'])==len({r[0]for r in nine['small9']})==91
+assert {r[0]for r in nine['small9']} <= {r[0]for r in sm}
+for col,total,fill in [(1,353,4),(2,213,46)]:
+    known={r[0]for r in sm if r[col+4]}|{r[0]for n in ['suppsmall','small7','small8']for r in read(n+'.tsv')if r[col]}
+    newcodes={r[0]for r in nine['small9']if r[col]}
+    assert (len(known|newcodes),len(newcodes),len(newcodes-known))==(total,79,fill)
+from ablate9 import mask,transfer
+mask9=read('ablate9.tsv')
+assert len(mask9)==8016 and mask9==[list(map(str,r))for r in mask()]
+for tag,singles,gaps,doubles in [('初号',66,390,22),('分形',66,391,22),('对排',78,379,26),('异足',74,381,26)]:
+    sub=[r for r in mask9 if r[0]==tag and r[2]==r[3]=='1']
+    assert sum(r[6]=='同形'for r in sub)==singles and sum(r[6]=='无例'for r in sub)==gaps
+    assert sum(r[8]=='同形'for r in sub)==66
+    assert sum(r[0]==tag and r[2]==r[3]=='2'and r[6]=='同形'for r in mask9)==doubles
+z9=read('zhun9.tsv')
+assert len(z9)==101
+assert sum(r[3]=='E3CF'for r in z9)==26
+assert Counter(r[4]for r in z9 if r[3]=='E4B7')=={'E3CF':11}
+assert sum(r[3]=='E79D'for r in z9)==18
+assert sum(r[3]=='E5E3'for r in z9)==19 and all(r[4]not in ['E3CF','E7B1']for r in z9 if r[3]=='E5E3')
+assert [r[0]for r in z9 if r[3:5]==['E3CF','E4F1']]==['Z11.26','Z12.23','Z25.03']
+assert read('orientation9.tsv')==transfer(z9)
+assert Counter(r[4]for r in transfer(z9))=={'前':7,'不判':4}
+reg9=read('register9.tsv')
+assert len(reg9)==2447 and len({r[0]for r in reg9})==2205 and sum(r[7]=='跨页'for r in reg9)==177
+assert len({tuple(r[:2])for r in reg9})==2447 and all(r[9]for r in reg9)
+assert len(nine['links9'])==1823 and len({r[0]for r in nine['links9']})==1816
+assert all('N'+r[0]in labels for r in nine['links9'])
+assert len(nine['tied9'])==57
+entries9=nine['links9']+nine['tied9']
+assert len({tuple(r[:2])for r in entries9})==1851
+assert len({r[0]for r in entries9})==1843
+assert len({r[0]for r in entries9}-{r[0]for r in read('sample7.tsv')})==616
+assert [r[4]for r in nine['tied9']if r[0]=='2188'and r[3]=='2214']==['1','2']
+errata=read('errata9.tsv')
+assert len(errata)==24 and sum(r[4]=='拟校'for r in errata)==10
+assert all(r[5]in {v[0]for v in nine['witness9']}for r in errata)
+assert len(read('survey9.tsv'))==2447 and len(read('peaks9.tsv'))==3021
+assert sum(float(r[7])>=.92 for r in read('peaks9.tsv'))==569
+assert Counter(r[-1]for r in nine['verdicts9'])=={'同行':53,'异行':1,'异碑':1}
+assert len({r[5] for r in nine['verdicts9'] if r[5]in idx})==46
+assert {r[0]for r in nine['verdicts9']}-{r[0]for r in eight['verdicts8']}=={'565','1089'}
+assert Counter(len(r[0].split())for r in read('twins9.tsv'))=={2:27,3:1}
+assert {r[0]for r in read('twins9.tsv')if r[3]=='2'}=={'2034.1 2035.1','2214.1 2214.2'}
+assert [max(float(r[6])for r in read('qi9.tsv')if r[0]==x)for x in ['845','812']]==[.96187,.70613]
+for i,word in enumerate(['九字','E4B7','诸城','4135','直足','8016','十一处','0.962','二十九位'],61):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 70 pages | K501 H230 | 99 segments | 44 focus positions | 56 comparisons | 31 frames | 55 samples | 4656 cards')

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>契丹大小字谱 · 万彬</title>
 <meta name="description" content="按字形、释义、拟音、提案号或 Unicode 查契丹大字和小字，核对萧孝忠墓志。">
-<link href="style.css?v=8" rel="stylesheet">
+<link href="style.css?v=9" rel="stylesheet">
 </head>
 <body>
-<header><a href="../">‹ 萧孝忠墓志</a><span>万彬　编校</span><a href="../paper/xiao-xiaozhong.pdf#page=52">论文 ↗</a></header>
+<header><a href="../">‹ 萧孝忠墓志</a><span>万彬　编校</span><a href="../paper/xiao-xiaozhong.pdf#page=62">论文 ↗</a></header>
 <main>
 <div class="mast"><div><p class="eyebrow">文字与碑刻　／　契丹</p><h1>契丹大小字谱</h1>
 <p>从一个字形入手，查它的读法、用例和出处。</p></div><div id="mark" aria-hidden="true"></div></div>
@@ -21,13 +21,14 @@
 <div><b>按轮廓找近形</b><p>在格中写一个字，笔画尽量舒展。可以先选字库，也可以跨库比形。笔迹只在本机处理。</p>
 <button id="undo">撤一笔</button> <button id="erase">重写</button> <button id="match" class="accent">比形</button>
 <p id="inkNote" role="status"></p></div></div>
-<div id="bar"><select id="limit" aria-label="按内容筛选"><option value="">全部条目</option><option value="reading">附拟音或读法</option><option value="sound">附拟音或转写</option><option value="meaning">附释义或旁注</option><option value="study">附萧志关联</option><option value="revised">八校增补与复核</option><option value="family">八校字形分型</option><option value="parallel">八校小字词例</option><option value="pending">八校图框存疑</option><option value="updated">七校增补与复核</option><option value="sampled">附旧样比形</option><option value="pending7">七校图框存疑</option><option value="added">仅看六校增补</option><option value="candidate">附候选音义</option><option value="paired">附提案与异形比对</option></select><select id="stroke" aria-label="按提案笔画或小字部次"></select><button id="reset">清除条件</button></div>
+<div id="bar"><select id="limit" aria-label="按内容筛选"><option value="">全部条目</option><option value="reading">附拟音或读法</option><option value="sound">附拟音或转写</option><option value="meaning">附释义或旁注</option><option value="study">附萧志关联</option><option value="collated">九校增补与复核</option><option value="picture">九校新旧表样图</option><option value="revised">八校增补与复核</option><option value="family">八校字形分型</option><option value="parallel">八校小字词例</option><option value="pending">九校图框存疑</option><option value="updated">七校增补与复核</option><option value="sampled">附旧样比形</option><option value="pending7">七校图框存疑</option><option value="added">仅看六校增补</option><option value="candidate">附候选音义</option><option value="paired">附提案与异形比对</option></select><select id="stroke" aria-label="按提案笔画或小字部次"></select><button id="reset">清除条件</button></div>
 </section>
 <div class="status"><b id="count" role="status"></b><span id="note"></span></div>
 <div id="grid"></div><div id="pages" aria-label="翻页"></div>
 <details id="guide"><summary>字谱凡例及数据下载</summary>
 <p>大字依<a href="https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf">2025年 N5319 初步提案</a>第17至124页排序。N 表示条次，FC 开头的是原表内码。两者均非正式大字 Unicode 编码。异形栏按<a href="https://www.babelstone.co.uk/Fonts/KhitanLarge.html">魏安字库</a>私用区排，E 号只在该字体中有效。字形检索不依赖本机字体。</p>
 <p>《萧孝忠墓志》按字位收录，同形重复计次。分段释文仅供定位。小字栏据 Unicode 18.0，含五个暂归女真小字的字符、缺字及填充标记。契丹小字按单个原字索引，多个原字的检索按输入顺序列出，未模拟合写。</p>
+<p>九校的红点标出音义、图框和专题校记。小字477项中，353项附读法，213项附释义或用法。1843个提案条目可按缩图比对查找旧序。同图重出的，每栏照列。<a href="../#ninth">九校正文</a>　<a href="../#frames9">复核图框</a>　<a href="../data/small9.tsv">小字增订表</a>　<a href="../data/links9.tsv">样图对照</a>　<a href="../data/tied9.tsv">重图对照</a></p>
 <p>八校增补用蓝色方点标出，可选“八校字形分型”查看原归号和新分型，或选“八校小字词例”核对字序。RT16、WR19、WR20 依次表示罗氏2016年、吴英喆与罗氏2019年和2020年的文章。七校增补用青绿色双线标出，六校补录以朱色短线标出。查旧样可输入“旧序”加编号，或“旧码”加旧输入码。旧样只供比形，音义以本条书证为准。RT26 是 Róna-Tas 的罗马字读法，上标数字区分同音项。可查各家所拟音值、单字功能及词例。小字“附拟音或读法”不计单有 WJ 检字转写的原字。“附拟音或转写”兼收这部分。候选音义可按“附候选音义”另查。旧样仅存比形关系的提案条目，可选“附旧样比形”。词例只释整词。大字提案与魏安异形可以双向查形，音义不随链接转录。刘、王表与 Kane 的对读属同一来源，查大字同条可输入 LW1 或大字Kane1。</p>
 <p><a href="../#eighth.cases">八校校记</a>　<a href="../#frames8">八校图框复核</a>　<a href="../#proof8">八校对勘</a>　<a href="../data/small8.tsv">八校小字表</a>　<a href="../data/family8.tsv">分型原表</a>　<a href="https://github.com/mangooding/khitan-atlas/blob/main/data/small8.md">八校小字校勘说明</a></p>
 <p><a href="../#seventh.cases">七校校记</a>　<a href="../#frames7">七校图框复核</a>　<a href="../#proof7">七校对勘</a>　<a href="../data/small7.tsv">七校小字表</a>　<a href="https://github.com/mangooding/khitan-atlas/blob/main/data/small7.md">小字原字表补校记</a></p>
@@ -36,5 +37,5 @@
 <p><a href="../data/proposal.tsv">提案索引</a>　<a href="../data/liuwang.tsv">刘王拟音索引</a>　<a href="../data/khitan.tsv">萧志字位</a>　<a href="../data/small.tsv">小字索引</a>　<a href="../data/codes5.tsv">小字词组</a>　<a href="https://github.com/mangooding/khitan-atlas/blob/main/data/fifth.md">来源、授权与方法</a></p></details>
 </main><footer>契丹文校录　·　第八版　　<a href="https://github.com/mangooding/khitan-atlas">GitHub ↗</a></footer>
 <dialog id="entry" aria-labelledby="entryTitle"><div class="dialogBar"><button id="prev">‹ 上一条</button><button id="next">下一条 ›</button><button id="close">关闭 ×</button></div><div id="card"></div></dialog>
-<script src="../assets/largeData.js"></script><script src="../assets/small.js"></script><script src="../assets/sixth.js"></script><script src="../assets/seventh.js?v=7"></script><script src="../assets/eighth.js?v=8"></script><script src="app.js?v=8"></script>
+<script src="../assets/largeData.js"></script><script src="../assets/small.js"></script><script src="../assets/sixth.js"></script><script src="../assets/seventh.js?v=7"></script><script src="../assets/eighth.js?v=8"></script><script src="../assets/ninth.js?v=9"></script><script src="app.js?v=9"></script>
 </body></html>
