@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十一版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十二版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,9 +10,29 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第十二版 · 仲志第十七行的异体短式
+
+[论文第90–99页](paper/xiao-xiaozhong.pdf#page=90)　[逐字对读](https://mangooding.github.io/khitan-atlas/#twelfth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[60条对勘](https://mangooding.github.io/khitan-atlas/#proof12)　[28框复核](https://mangooding.github.io/khitan-atlas/#frames12)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+《萧仲恭墓志》十七行第十一块在清格尔泰等《契丹小字研究》印201页作 **060-261-051-122**。按吴英喆、罗氏2019年所用异体归并，正合上校提出的 **061-261-051-122**。分号时只计060一例。抽去这块，两首形仍有四种共同接法。原拓、排本、原字索引和同碑上下文见[对勘P01–10](data/witness12.tsv)及[29式71例表](data/blocks12.tsv)。
+
+仲志旧释掩闭处在同一行第二十四、二十五块。《道宗哀册》徙殡用254，仲志此处用261。萧志第十一行的高样、直足川、人盖山脚有了比较对象，三形如何对应四个原字还没有定论。正文保留未译标记。
+
+|本次校读|结果|
+|---|---|
+|[疑字与段落](data/cases12.tsv)|复核4个悬置位、11个旧空格和6个未译段，共44位。禁用含待考位或疑框的供例，唯一能合推的15.24与底本不合|
+|[八篇原字检索](data/corpus12.tsv)|4169块中25块以261-051-122收尾。[逐篇遮尾](data/tail12.tsv)43次仅有一对互相独中|
+|[大字构件](data/inlays12.tsv)|《準》录文36枚嵌图字中33处截断相邻私码。辨清两种官号的口下示、日下示，撤回上一版倒序说|
+|[校记](data/errata12.tsv)|7条拟校、4条存异、3条自校和1条文本抽取校正|
+|[字谱](data/small12.md)|[大字31条](data/gloss12.tsv)，[小字50条](data/small12.tsv)。477项中361项有读音材料，351项有释义或用法。含旧拟、比读和有争议的补字|
+
+[材料、判据与复算命令](data/twelfth.md)　[本版书目及固定版号](data/sources12.tsv)　[全部遮字结果](data/score12.tsv)　[逐位检验](data/mask12.tsv)　[分界数据](data/edge12.tsv)
+
+以下按版本保留当时的判断和计数。短式和官号的判断以十二校为准。
+
 ## 第十一版 · 六碑十例与第十一行的动词
 
-[论文第80–89页](paper/xiao-xiaozhong.pdf#page=80)　[十一校研究](https://mangooding.github.io/khitan-atlas/#eleventh)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[54条对勘](https://mangooding.github.io/khitan-atlas/#proof11)　[查字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[试验与复算](data/eleventh.md)
+[论文第80–89页](paper/xiao-xiaozhong.pdf#page=80)　[十一校研究](https://mangooding.github.io/khitan-atlas/#eleventh)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading11)　[54条对勘](https://mangooding.github.io/khitan-atlas/#proof11)　[查字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[试验与复算](data/eleventh.md)
 
 《萧孝忠墓志》7.12–15的午、己、之、兄样，在《北大王墓志》17.27–30又见一处。合萧、祺、北、习涅、昌允、準六志的十例，前三形之后有五种接法。只有兄样跨碑再见。昌允两例从午以前两位起连续相同六形，末形的斜笔有别于兄样。[逐碑遮字表](data/hold11.tsv)
 
@@ -59,7 +79,7 @@
 |[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
 |[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
 
-以下保留各版原说和当时的统计。修订见[第十一版校例](data/eleventh.md)。
+以下保留各版原说和当时的统计。修订见[第十二版校例](data/twelfth.md)。
 
 ## 第八版 · 两幅字样都出自萧志第六行吗
 

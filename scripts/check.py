@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==89 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==99 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -634,4 +634,56 @@ assert len(xi['small11'])==84 and len(xi['gloss11'])==37
 assert len({r[2]for r in read('compare10.tsv')}|{r[0]for r in ten['add10']+ten['inner10']+xi['add11']})==2118
 for i,word in enumerate(['十例','撤去','官号','免职','短式','廿六','误补','木牍','亮点','印形'],79):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 89 pages | K501 H230 | 99 segments | 44 focus positions | 54 comparisons | 28 frames | 2118 links | 4656 cards')
+# XII. Check diplomatic readings separately from normalized search keys.
+xii=js5('twelfth')
+for key,arr in xii.items():
+    assert read(key+'.tsv')==arr,key
+for key,n in [('small',50),('gloss',31),('cases',21),('review',28),('reading',99),('witness',60),('sources',35)]:
+    rows=xii[key+'12']
+    assert len(rows)==len(set(r[0] for r in rows))==n,key
+assert [r[0] for r in xii['review12']]==[r[0]for r in xi['review11']]
+assert [i for r in xii['reading12']for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□')for r in xii['reading12'])==11
+assert sum('未译' in r[2] for r in xii['reading12'])==6
+assert {original11[i][0] for r in xii['cases12']for i in grouping(r[0])}==focus11
+for code,span,*rest in xii['witness12']:
+    assert grouping(span) and all(rest) and all(u.startswith('https://')or u.startswith('http://')for u in rest[-1].split()),code
+for k in [1,2]:
+    num={r[0]for r in read('small.tsv')if r[k+4]}
+    num.update(r[0] for f in ['suppsmall','small7','small8','small9','small10','small11','small12']for r in read(f+'.tsv')if r[k])
+    assert len(num)==[0,361,351][k]
+assert Counter(r[4]for r in read('errata12.tsv'))=={'拟校':7,'存异':4,'自校':3,'抽取校正':1}
+b=read('blocks12.tsv')
+assert len(b)==29 and [sum(int(r[2])for r in b if r[0]==x)for x in ['060','061']]==[13,58]
+assert all(len(r[3].split('、'))==int(r[2])for r in b)
+assert [r[:4] for r in b if r[1]=='261-051-122']==[['060','261-051-122','1','仲17-11']]
+a0,a1=({r[1]for r in b if r[0]==x and r[3]!='仲17-11'}for x in ('060','061'))
+assert a0&a1=={'140','341','033-205','254-051-122'}
+tot=[sum(int(r[j]) for r in read('corpus12.tsv'))for j in range(3,15)]
+assert tot==[145,4169,4042,0,17,25]+[0]*6
+h=read('hits12.tsv')
+assert len(h)==62 and sum(r[3].endswith('261-051-122')for r in h)==25
+assert [r[3]for r in h if r[:3]==['W0','12','10']]==['□-□-261-051-122']
+assert Counter(r[-1]for r in read('tail12.tsv'))=={'中':2,'并':4,'失':10,'无例':27}
+assert Counter(r[-1]for r in read('six12.tsv'))=={'并':3,'失':7}
+assert len(read('inlays12.tsv'))==37
+edges=[r for r in read('edge12.tsv')if r[0] in {u[0] for u in xii['review12']}]
+assert len(edges)==224
+assert Counter(r[0]for r in edges if r[-1]=='仅对角')=={'K13.07':1,'K16.16':2,'K18.04':1}
+for r in edges:
+    assert int(r[6])>=int(r[7]) and int(r[5])-int(r[6])==int(r[8]) and int(r[5])-int(r[7])==int(r[9])
+near=read('near12.tsv')
+for book,expected in [('N25',1),('Y57',6)]:
+    wins=[max([r for r in near if r[:4]==[book,crop,shift,'K15.24']],key=lambda r:float(r[5]))[4]for crop in ['0','6','12']for shift in ['0','5']]
+    assert wins.count('K06.25')==expected
+ms=read('mask12.tsv')
+for name,radius,group,*nums in read('score12.tsv'):
+    subset=[r for r in ms if r[:2]==[name,radius]and(group=='全部'or r[2] in focus11)]
+    assert [len(subset)]+[sum(r[-1]==u for r in subset)for u in ['中','并','失','无例']]==list(map(int,nums))
+assert [r[2]for r in ms if r[:2]==['萧禁框','1']and r[2]in focus11 and r[-1]!='无例']==['K15.24']
+assert [r[2]for r in ms if r[:2]==['萧禁框','2']and r[-1]=='中']==['K16.24']
+for k in ('Z10.12','Z16.06'):
+    assert [r[-2:]for r in ms if r[1:3]==['1',k]]==[['E2AE=Z03.16,Z09.32 E2DD=Z04.30,Z11.32','并'],['E2AE=Z03.16,Z09.32','中']]
+for i,word in enumerate(['仲志','七十一','徙殡','两个空格','遮尾','口下示','面样','写本','末样','34-3'],89):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 99 pages | K501 H230 | 99 segments | 44 focus positions | 60 comparisons | 28 frames | 2118 links | 4656 cards')

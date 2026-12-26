@@ -30,6 +30,7 @@ def features():
     return base64.b64encode(np.packbits(bits).tobytes()).decode('ascii')
 
 if __name__=='__main__':
+    dump('twelfth','cases12 review12 reading12 sources12 witness12 small12 gloss12')
     dump('eleventh','cases11 review11 reading11 sources11 witness11 small11 gloss11 add11')
     dump('tenth','cases10 review10 reading10 sources10 witness10 small10 gloss10 local10 fix10 add10 inner10')
     dump('ninth','cases9 review9 reading9 sources9 witness9 small9 gloss9 verdicts9 routes9 links9 tied9')

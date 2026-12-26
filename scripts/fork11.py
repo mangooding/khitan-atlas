@@ -7,7 +7,7 @@ from build import read,put
 from fourth import zhun_lines
 from third import verify
 
-def examine(lines,dist):
+def examine(lines,dist,blocked=frozenset()):
     # Donors always have neighbours on both sides. Keep all eligible targets.
     a=[(k,x) for line in lines for k,x in line]
     offsets={k:i for i,(k,x) in enumerate(a)}
@@ -21,7 +21,8 @@ def examine(lines,dist):
             l=tuple(t for _,t in s[:dist])
             r=tuple(t for _,t in s[-dist:])
             w=k,x,l,r,{j[:3] for j,_ in s}
-            left[l].append(w);right[r].append(w)
+            if not any(j in blocked for j,_ in s):
+                left[l].append(w);right[r].append(w)
             windows.append(w)
     out=[]
     for k,x,l,r,_ in windows:

@@ -7,7 +7,7 @@ const method11='<a href="https://github.com/mangooding/khitan-atlas/blob/main/da
 const gap11=(k)=>'<img class="plots11" width="640" height="216" style="width:100%;height:auto;aspect-ratio:640/216" src="assets/bridge11.svg#'+k+'" alt="'+k+' 双图试线">'
 function head11(){
  const rows=eleventh.cases11,groups=[...new Set(rows.map(r=>r[1]))]
- return '<h2>“以诸号”后面为什么会换字</h2><p>万彬　第十一版　·　<a href="paper/xiao-xiaozhong.pdf#page=80">论文第80页起</a>　<a href="atlas/index.html">契丹大小字谱</a>　'+method11+'</p>'+
+ return '<p>此为十一校原稿。短式已得异体旁证，官号倒序说已撤回。见 '+link('twelfth','十二校订正')+'。</p><h2>“以诸号”后面为什么会换字</h2><p>万彬　第十一版　·　<a href="paper/xiao-xiaozhong.pdf#page=80">论文第80页起</a>　<a href="atlas/index.html">契丹大小字谱</a>　'+method11+'</p>'+
  '<div class="newbar">'+link('reading','十八行连读')+link('frames11','逐格查试线')+link('proof11',eleventh.witness11.length+'条对勘')+link('eleventh.suffix','十一行动词')+link('eleventh.boundary','遮字与笔界')+link('eleventh.sources','勘误')+link('eleventh.cases','21项校记')+'</div>'+
  '<h3>六碑十例，只有兄样分见三碑</h3>'+strip(range('K07.10-16'))+
  '<p>萧志第七行与《北大王墓志》17.27–30相同到第四形。昌允两处却从午前两形一直相同到午后第三形，末形有交笔，另记尤样。　'+ref11('B01')+'　'+ref11('B02')+'</p>'+
@@ -34,7 +34,7 @@ function grid11(page){
  const f=page==='frames11',rows=f?eleventh.review11:eleventh.witness11
  const groups=f?[...new Set(['存疑',...rows.map(r=>r[1])])]:['大字','小字','祺','北','昌允','敌鲁','準','木牍','写本','换尾','封','川','印形','遮'].filter(w=>rows.some(r=>r.slice(1,6).join(' ').includes(w)))
  const intro=f?'<h2>十一校图框 · 28 格</h2><p>28格仍存疑。A 为原图灰度，B 为平滑。数字是上界和下界分别至少须经过的亮点数。蓝线能避开亮点，橙线不能，红点标出障碍。每图两半分别用相应界线的局部阈值显示。　<a href="data/bridge11.tsv">全部路径</a>　<a href="data/review11.tsv">逐格复核</a></p>':
- '<h2>十一校对勘 · '+rows.length+' 条</h2><p>点击位号回到萧志。　<a href="data/witness11.tsv">下载对勘表</a>　<a href="data/sources11.tsv">书目</a>　'+method11+'</p>'
+ '<h2>十一校对勘 · '+rows.length+' 条</h2><p>B04、B06、C13等已有订正，请参看<a href="#twelfth.sources">十二校</a>。　<a href="data/witness11.tsv">下载对勘表</a>　<a href="data/sources11.tsv">书目</a>　'+method11+'</p>'
  return intro+filter7(groups,f)+'<div id="results" class="gallery">'+rows.map(r=>{
   const basis=f?(open11.has(r[0])?'存疑 ':'')+r[1]:groups.filter(w=>r.slice(1,6).join(' ').includes(w)).join(' ')
   return '<div class="card" id="'+(f?'frame':'proof11')+r[0]+'" data-basis="'+basis+'">'+(f?frame11(r):'<b>'+anchors(r[1])+'</b>'+evidence(r))+'</div>'
