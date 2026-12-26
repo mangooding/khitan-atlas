@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==79 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==89 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -579,4 +579,59 @@ assert len(read('nested10.tsv'))==5 and min(float(r[-1])for r in read('nested10.
 assert len(read('errata10.tsv'))==15
 for i,word in enumerate(['兄样','335','E136','三点巾','9749','261','多罗里本','111','1040'],70):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 79 pages | K501 H230 | 99 segments | 44 focus positions | 45 comparisons | 30 frames | 2068 links | 4656 cards')
+
+# Eleventh edition. Predictions are against transcription labels only.
+xi=js5('eleventh')
+for key,arr in xi.items():
+    assert read(key+'.tsv')==arr,key
+assert [s[0]for s in xi['reading11']]==[s[0]for s in ten['reading10']]
+assert sum('未译'in r[2]for r in xi['reading11'])==6
+assert sum(r[2].count('□')for r in xi['reading11'])==11
+assert [r[:2]for r in xi['cases11']]==[r[:2]for r in ten['cases10']]
+assert len(xi['witness11'])==len(set(r[0]for r in xi['witness11']))==54
+assert all(len(r)==7 and r[-1].startswith('https://')for r in xi['witness11'])
+assert len(xi['sources11'])==24
+assert all(len(r)==10 and re.fullmatch('[a-f0-9]{64}',r[-1]) for r in xi['sources11'])
+assert {r[0]for r in xi['review11']}=={r[0]for r in ten['review10']if r[1]!='暂界'}
+paths=read('bridge11.tsv')
+assert len(paths)==len({tuple(r[:6])for r in paths})==512
+for r in paths:
+    path=[tuple(map(int,k.split(',')))for k in r[11].split()]
+    assert all(abs(a-c)+abs(b-d)==1 for (a,b),(c,d)in zip(path,path[1:]))
+    assert min(int(r[6]),int(r[7]))==int(r[8])
+    assert int(r[9])==len(r[10].split()) and set(r[10].split())<=set(r[11].split())
+zero={k:sum(r[9]=='0'for r in paths if r[0]==k and r[4:6]==['原图','32'])for k,*_ in xi['review11']}
+assert [k for k in zero if zero[k]==4]==['K13.14'] and Counter(zero.values())[3]==7
+from hold11 import examples,output
+assert [[str(k)for k in row]for row in output(examples)]==read('hold11.tsv')
+assert Counter(r[-1] for r in read('hold11.tsv'))=={'中':3,'失':7}
+ts=read('fork11.tsv')
+for name,dist,n,ok,tie,miss,none in [('分形连读','1',499,13,1,34,451),('分形连读','2',497,2,0,0,495),('準','1',1322,39,9,126,1148),('準','2',1250,4,0,3,1243)]:
+    selected=[r for r in ts if r[:2]==[name,dist]]
+    assert len(selected)==n
+    assert Counter(r[-1]for r in selected)==Counter({'中':ok,'并':tie,'失':miss,'无例':none})
+    for r in selected:
+        for pair in r[-2].split():
+            j,k=pair.split('=')[1].split(',')
+            assert len({j[:3],k[:3],r[2][:3]})==3
+original11=read('khitan.tsv')
+focus11={original11[i][0]for r in xi['cases11']for i in grouping(r[0])}
+assert len(focus11)==44 and [r[2] for r in ts if r[0]=='分形连读'and r[2]in focus11 and r[-1]!='无例']==['K02.06','K10.14','K12.14','K15.24']
+assert [r[2]for r in ts if r[:2]==['分形连读','2']and r[-1]=='中']==['K04.29','K16.24']
+labels=read('labels11.tsv')
+flags=read('flags11.tsv')
+assert len(labels)==5718 and sum(int(r[-2])for r in labels)==13155
+assert len(flags)==130 and len({r[0]for r in flags})==121
+assert all(10*int(r[8])>=9*int(r[9])and int(r[8])>=5 and labels[int(r[0])-1][3].split()[int(r[4])-1]==r[5] for r in flags)
+assert Counter(r[4]for r in read('errata11.tsv'))=={'拟校':23,'存异':6,'补录':1}
+for tabname,cols,counts in [('stems11',(4,5,6),(13,10,3)),('tails11',(2,3,4),(12,10,2))]:
+    u,m,t=cols
+    rr=[r for r in read(tabname+'.tsv')if r[m]=='261-051']
+    short,long=({r[u]for r in rr if r[t]==tail}for tail in ('122','189-123'))
+    assert (len(short),len(long),len(short&long))==counts
+    assert '061' not in short and 'E03C' not in short
+assert len(xi['small11'])==84 and len(xi['gloss11'])==37
+assert len({r[2]for r in read('compare10.tsv')}|{r[0]for r in ten['add10']+ten['inner10']+xi['add11']})==2118
+for i,word in enumerate(['十例','撤去','官号','免职','短式','廿六','误补','木牍','亮点','印形'],79):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 89 pages | K501 H230 | 99 segments | 44 focus positions | 54 comparisons | 28 frames | 2118 links | 4656 cards')
