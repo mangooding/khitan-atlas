@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==99 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==109 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -686,4 +686,41 @@ for k in ('Z10.12','Z16.06'):
     assert [r[-2:]for r in ms if r[1:3]==['1',k]]==[['E2AE=Z03.16,Z09.32 E2DD=Z04.30,Z11.32','并'],['E2AE=Z03.16,Z09.32','中']]
 for i,word in enumerate(['仲志','七十一','徙殡','两个空格','遮尾','口下示','面样','写本','末样','34-3'],89):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 99 pages | K501 H230 | 99 segments | 44 focus positions | 60 comparisons | 28 frames | 2118 links | 4656 cards')
+# Thirteenth edition. Verify the boundaries, attestations and the zero cases.
+xiii=js5('thirteenth')
+for name,n in [('small',10),('gloss',25),('cases',21),('review',28),('reading',99),('witness',38),('sources',26)]:
+    rows=xiii[name+'13']
+    assert read(name+'13.tsv')==rows and len(rows)==len({r[0] for r in rows})==n,name
+assert [r[0]for r in xiii['review13']]==[r[0]for r in xii['review12']]
+assert [i for r in xiii['reading13']for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□')for r in xiii['reading13'])==11
+assert sum('未译'in r[2] for r in xiii['reading13'])==6
+assert {original11[i][0]for r in xiii['cases13']for i in grouping(r[0])}==focus11
+for code,span,*rest in xiii['witness13']:
+    assert (span=='小字字表'or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://'))for u in rest[-1].split()),code
+for k in [1,2]:
+    num={r[0]for r in read('small.tsv')if r[k+4]}
+    num.update(r[0]for f in ['suppsmall',*('small'+str(j)for j in range(7,14))]for r in read(f+'.tsv')if r[k])
+    assert len(num)==[0,361,359][k]
+assert Counter(r[4]for r in read('errata13.tsv'))=={'拟校':24,'存异':1}
+assert all(r[5] in {w[0]for w in xiii['witness13']}for r in read('errata13.tsv'))
+fit=read('fit13.tsv')
+assert Counter(r[0]for r in fit)=={'不限':36,'撰首共用':12,'特邻换件':12,'首中并用':6,'再加承尾':2}
+assert {r[4]for r in fit if r[0]=='首中并用'}=={'308｜261｜051-122','308｜261｜051-290'}
+assert [int(r[4])for r in read('predict13.tsv')]==[0,0,1,0,1,0,5,0]
+ends=read('endings13.tsv')
+assert len(ends)==52 and sum(int(r[-1])>1 for r in ends)==7
+assert [r[0]for r in ends if r[-1]=='3']==['295-186-149']
+for mode,group,*nums in read('score13.tsv'):
+    rows=[r for r in read('strip13.tsv')if r[0]==mode and (group=='总'or r[1]in focus11)]
+    assert [len(rows)]+[sum(r[-1]==u for r in rows)for u in ['中','并','失','无例']]==list(map(int,nums))
+runs=[r for r in read('runs13.tsv')if r[0]=='禁疑']
+assert len(runs)==45 and [r[1]for r in runs if r[-1]!='无例']==['K08.15-16','K08.15-17','K06.01-03']
+assert all(r[-1] in ('无例','失') for r in runs)
+width=[int(r[7])for r in read('width13.tsv')if r[0]in {x[0]for x in xiii['review13']}]
+assert (len(width),width.count(0),width.count(1))==(224,135,41)
+assert all(x==0 or x%2 for x in width)
+for i,word in enumerate(['哪一格','特邻','房承祧','承尾','图古辞','迪烈','少写','驸马','合遮','暗路'],99):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 109 pages | K501 H230 | 99 segments | 44 focus positions | 38 comparisons | 28 frames | 2118 links | 4656 cards')

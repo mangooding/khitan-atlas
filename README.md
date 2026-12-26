@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十二版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十三版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,9 +10,19 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第十三版 · 三枚大字如何对应四枚小字原字
+
+[论文第100–109页](paper/xiao-xiaozhong.pdf#page=100)　[校例与复算](data/thirteenth.md)　[三种分法](https://mangooding.github.io/khitan-atlas/#thirteenth)　[大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[勘误与存异](data/errata13.tsv)
+
+第十一行“高、直足川、人盖山脚”试比 **060｜261｜051-122**。共首可从“朝”和人名查起，中件借特邻、官名的换字相校，末格再与“撰、使撰”比。吴英喆等已提出使撰末形的两种读法。本次将这条解释移到萧志，逐项考察成立的条件。若限用特邻原号080，三种分法都不能成立。疑似使留、使止类动词，保留异案及未译标记。
+
+[38条对勘](data/witness13.tsv)　[28框复核](https://mangooding.github.io/khitan-atlas/#frames13)　[21项待考](data/cases13.tsv)　[迪烈志同干三尾](data/endings13.tsv)　[小字短式](data/small13.md)
+
+逐位复核44个待考位置，另合遮连续二三字。六段未译文中得解的两窗，在同一位置推得不同的字。四位悬置、十一空框、六段未译仍留原标。小字477项，361项附读法，359项附释义、用途或位置。字谱以缩图呈现，点字可查原页。
+
 ## 第十二版 · 仲志第十七行的异体短式
 
-[论文第90–99页](paper/xiao-xiaozhong.pdf#page=90)　[逐字对读](https://mangooding.github.io/khitan-atlas/#twelfth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[60条对勘](https://mangooding.github.io/khitan-atlas/#proof12)　[28框复核](https://mangooding.github.io/khitan-atlas/#frames12)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+[论文第90–99页](paper/xiao-xiaozhong.pdf#page=90)　[逐字对读](https://mangooding.github.io/khitan-atlas/#twelfth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading12)　[60条对勘](https://mangooding.github.io/khitan-atlas/#proof12)　[28框复核](https://mangooding.github.io/khitan-atlas/#frames12)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
 
 《萧仲恭墓志》十七行第十一块在清格尔泰等《契丹小字研究》印201页作 **060-261-051-122**。按吴英喆、罗氏2019年所用异体归并，正合上校提出的 **061-261-051-122**。分号时只计060一例。抽去这块，两首形仍有四种共同接法。原拓、排本、原字索引和同碑上下文见[对勘P01–10](data/witness12.tsv)及[29式71例表](data/blocks12.tsv)。
 
@@ -79,7 +89,7 @@
 |[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
 |[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
 
-以下保留各版原说和当时的统计。修订见[第十二版校例](data/twelfth.md)。
+以下保留各版原说和当时的统计。修订见[第十三版校例](data/thirteenth.md)。
 
 ## 第八版 · 两幅字样都出自萧志第六行吗
 
