@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==70 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==79 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -523,4 +523,60 @@ assert {r[0]for r in read('twins9.tsv')if r[3]=='2'}=={'2034.1 2035.1','2214.1 2
 assert [max(float(r[6])for r in read('qi9.tsv')if r[0]==x)for x in ['845','812']]==[.96187,.70613]
 for i,word in enumerate(['九字','E4B7','诸城','4135','直足','8016','十一处','0.962','二十九位'],61):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 70 pages | K501 H230 | 99 segments | 44 focus positions | 56 comparisons | 31 frames | 55 samples | 4656 cards')
+ten=js5('tenth')
+for key,arr in ten.items():
+    assert read(key+'.tsv')==arr,key
+assert [s[0]for s in ten['reading10']]==[s[0]for s in nine['reading9']]
+assert [i for s in ten['reading10']for i in grouping(s[0])]==list(range(501))
+assert sum('未译'in r[2]for r in ten['reading10'])==6
+assert sum(r[2].count('□')for r in ten['reading10'])==11
+assert [r[:2]for r in ten['cases10']]==[r[:2]for r in nine['cases9']]
+assert next(r[3]for r in ten['cases10']if r[0]=='K11.14-18')=='G146 G117｜G147 G037 G046'
+assert next(r[2]for r in ten['reading10']if r[0]=='K11.14-18').startswith('〔方、土〕｜〔高、')
+assert [r[0]for r in ten['review10']]==[r[0]for r in nine['review9']if r[1]!='暂界']
+assert [r[0]for r in ten['review10']if r[1]=='暂界']==['K18.07','K18.08']
+assert len(ten['local10'])==240
+joint=read('joint10.tsv')
+assert len(joint)==720
+for r in joint:
+    pts=[tuple(map(int,p.split(',')))for p in r[-1].split()]
+    assert all(abs(x-u)+abs(y-v)==1 for (x,y),(u,v) in zip(pts,pts[1:]))
+    assert all(int(r[7])<=y<=int(r[8])for x,y in pts)
+    assert min(y for x,y in pts)==int(r[11])and max(y for x,y in pts)==int(r[12])
+    if r[3] in {v[0]for v in ten['review10']}:
+        other,=[t for t in joint if t[0]==r[3]and t[3]==r[0]and t[1]==r[1]and t[4:6]==r[4:6]]
+        assert other[7:10]==r[7:10],r[:4]
+for r in ten['local10']:
+    assert min(int(r[5]),int(r[6]))-int(r[7])==int(r[8])
+assert [r[0]for r in ten['review10']if min(int(v[-1])for v in ten['local10']if v[0]==r[0])>=0]==['K18.07','K18.08']
+assert len(ten['witness10'])==len({r[0]for r in ten['witness10']})==45
+for r in ten['witness10']:
+    assert len(r)==7 and r[-1] and all(u.startswith('https://')for u in r[-1].split())and all(grouping(s)for s in r[1].split()),r[:2]
+assert len(ten['sources10'])==24
+for r in ten['sources10']:
+    assert len(r)==10 and re.fullmatch('[a-f0-9]{64}',r[-1])and r[-2].startswith('https://'),r[0]
+assert len(ten['gloss10'])==len({r[0]for r in ten['gloss10']})==41
+assert all(r[0]in labels and len(r)==5 for r in ten['gloss10'])
+assert sum(bool(r[2])for r in ten['gloss10'])==23
+assert len(ten['small10'])==len({r[0]for r in ten['small10']})==81
+assert {r[0]for r in ten['small10']} <= {r[0]for r in sm}
+for col,total,fill,count in [(1,354,1,41),(2,273,60,60)]:
+    known={r[0]for r in sm if r[col+4]}|{r[0]for n in ['suppsmall','small7','small8','small9']for r in read(n+'.tsv')if r[col]}
+    newcodes={r[0]for r in ten['small10']if r[col]}
+    assert (len(known|newcodes),len(newcodes),len(newcodes-known))==(total,count,fill)
+rect=read('rect10.tsv')
+assert len(rect)==1 and rect[0][1:6]==['E11E','E4B7','E3CF','E136','E45B']
+trials=read('cloze10.tsv')
+for key,cut,n,yes,no in [('準','撤窗',1322,11,4),('準','撤行',1322,9,3),('分形连读','撤窗',499,0,3),('分形连读','撤行',499,0,2)]:
+    counts=Counter(r[-1]for r in trials if r[:2]==[key,cut])
+    assert sum(counts.values())==n and counts['独中']==yes and counts['异形']==no
+assert [int(r[2])for r in read('null10.tsv')if r[1]=='任一']==[9749,5625,5429]
+assert len(read('compare10.tsv'))==1880 and sum(r[-1]=='异'for r in read('compare10.tsv'))==50
+assert len(read('screen10.tsv'))==364 and len(ten['add10'])==221
+assert all(float(r[8])>=.92 and float(r[9])<.85 and float(r[10])>=.70 and float(r[11])<.85 for r in ten['add10'])
+assert len({r[2]for r in read('compare10.tsv')}|{r[0]for r in ten['add10']+ten['inner10']})==2068
+assert len(read('nested10.tsv'))==5 and min(float(r[-1])for r in read('nested10.tsv'))>.986
+assert len(read('errata10.tsv'))==15
+for i,word in enumerate(['兄样','335','E136','三点巾','9749','261','多罗里本','111','1040'],70):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 79 pages | K501 H230 | 99 segments | 44 focus positions | 45 comparisons | 30 frames | 2068 links | 4656 cards')

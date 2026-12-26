@@ -100,3 +100,6 @@ nav{column-gap:19px}nav a{font-size:15px;padding:6px 0}
 .check9{margin:6px 0 20px}
 .check9 summary{cursor:pointer;color:var(--teal);margin-bottom:8px}
 @media(max-width:690px){.parallel9>div{grid-template-columns:repeat(9,minmax(0,1fr))}.parallel9 b{grid-column:1/-1;font-size:13px;padding:3px 0}.parallel9 span{font-size:clamp(13px,4.5vw,18px);padding:4px 0}}
+
+.compare10 table{max-width:820px}.compare10 td:not(:first-child),.compare10 th:not(:first-child){text-align:center}.compare10 td:nth-child(n+2):nth-child(-n+4){background:#e7efe8}.compare10 td:last-child{color:#91422c}.compare10 .cell{display:inline-flex}
+@media(max-width:560px){.compare10 td,.compare10 th{padding:5px 3px}.compare10 .cell{max-width:34px}.compare10 td:first-child{max-width:105px}}

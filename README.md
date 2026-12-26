@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第九版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,9 +10,21 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第十版 · “以诸号”之后怎样断读
+
+[论文第71–79页](paper/xiao-xiaozhong.pdf#page=71)　[十校研究](https://mangooding.github.io/khitan-atlas/#tenth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[15条校记](data/errata10.tsv)　[证据与复算](data/tenth.md)
+
+萧志第七行第12至15位的四个形，在祺志第十五行第46至49位又见一次。把两处往前后比，前三形同写，第四形在祺志另两处换作坐样，在习涅志两处换作牛样。据此暂在“以诸号”三字后断开。“兄样”只记字形，不据它译出亲属。
+
+封辞能否据另外三个组合补出第四个？按分形后的萧志连读，499个可遮字位只得到三个预测，三次都与录形相左。準志撤去目标行后仍有九次命中，都集中在同一上字。两志的结果划出了这条方法能用的范围。
+
+- [44个待考字位](data/cases10.tsv)分属四个悬置位、十一处空框和六段未译文。新增两处试断，不补缺文。复查[30个图框](https://mangooding.github.io/khitan-atlas/#frames10)，第十八行第7、8位可暂圈，仍有28框存疑。
+- [45条对勘](https://mangooding.github.io/khitan-atlas/#proof10)列出处、行位和限度。七条拟校与项目订正分列。撤回七校给 N1040 的“节”音 se。
+- 大字补注41条，提案条目中可对看旧表样图的增至2068条。小字477条中，354条有读音，273条有义项或用法。本次分别填入1个、60个原空栏。
+
 ## 第九版 · 从九字重文看“以诸号”的范围
 
-[第62–70页](paper/xiao-xiaozhong.pdf#page=62)　[九校研究](https://mangooding.github.io/khitan-atlas/#ninth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[24条校记](data/errata9.tsv)　[复算方法](data/ninth.md)
+[第62–70页](paper/xiao-xiaozhong.pdf#page=62)　[九校研究](https://mangooding.github.io/khitan-atlas/#ninth)　[十八行连读](https://mangooding.github.io/khitan-atlas/#reading9)　[契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[24条校记](data/errata9.tsv)　[复算方法](data/ninth.md)
 
 《耶律习涅墓志》第六行与第十八行各见“伏此伏此午己之牛乃”九形。两行分别转入上京留守、云内州节度使。刘氏先后两录在第十八行相差一组“伏此”。据拓影及后本校本书八校B20，午己之在18.16–18。萧志只合当中三形，暂读“以诸号”。[九字对排](https://mangooding.github.io/khitan-atlas/#ninth.suffix) · [对勘和原文](data/witness9.tsv)
 
@@ -30,7 +42,7 @@
 |[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
 |[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
 
-以下保留各版原说和当时的统计。修订见[第九版校例](data/ninth.md)。
+以下保留各版原说和当时的统计。修订见[第十版校例](data/tenth.md)。
 
 ## 第八版 · 两幅字样都出自萧志第六行吗
 
@@ -48,7 +60,7 @@ N4631第四册第41页的旧1704、1705两幅字样，来源栏都指向萧志�
 |[旧样图](data/verdicts8.tsv)|53幅逐项核对，51幅同行、1幅异行、1幅异碑。归到萧志的52幅共44处，与待考44位是两份不同名单。|
 |[大字音义](data/gloss8.tsv)与[小字校记](data/small8.md)|大字增订60项，其中44项附旧拟或比较音。小字增订56项，原缺读法补15项，原缺释义或用法补34项。读法和释义分别计数，保留异说。|
 
-以下保留历次推断。引用新读、字样来源及图框状态时请核对九校。
+以下保留历次推断。引用新读、字样来源及图框状态时请核对十校。
 
 ## 第七版 · “以诸号”的断读和蒲速里的人名位置
 
@@ -64,7 +76,7 @@ N4631第四册第41页的旧1704、1705两幅字样，来源栏都指向萧志�
 |[大字增订](data/gloss7.tsv)|本志20位、提案7项。[旧表53幅样图](data/trace7.tsv)回查原行，[1227项新旧样图线索](data/sample7.tsv)供比形。|
 |[小字增订](data/small7.tsv)|补校87项。477个原字中334项有读法，133项有释义或用法，含异说和疑读。|
 
-本版保留各次校记，旧说有改动处请以九校为准。字位、形号、提案条目和原字按各表分别统计。全志仍有缺读。
+本版保留各次校记，旧说有改动处请以十校为准。字位、形号、提案条目和原字按各表分别统计。全志仍有缺读。
 
 ## 第六版 · “诸事”以后的此样和同一行的两个数词
 
