@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十六版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十七版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,18 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第十七版 · 萧家五房与两次纪日
+
+[六段串讲](https://mangooding.github.io/khitan-atlas/#seventeenth.boundary) · [家系](data/family17.tsv) · [年表](data/life17.tsv) · [证据与复算](data/seventeenth.md) · [论文第140–149页](paper/xiao-xiaozhong.pdf#page=140) · [契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+汉盖将卒事与葬讫分记。用《辽史》前月朔分别检验大康三年三月丙子和大安五年十二月辛酉，两次相距都是五十四日，日序却相差一。第十行若循局部顺叙，二年、三年系于大安较顺。后文有回叙，咸雍仍可备考。
+
+《迪烈》唐夫人婚配一节，参照《胡睹菫审密》两处婚句和西孤山志盖的药师奴，支持三块合名。未据此认作同一人。《详稳》志石、盖文与《迪烈》又可互校墓、启及纪日的格尾。第十一行 *bai-l-ha-ai* 是候读。使留、使止取得连用解释，尚需明确前文的受事和后文的主句。
+
+[43条对勘](data/witness17.tsv) · [10项校误与存异](data/errata17.tsv) · [501位连读](data/reading17.tsv) · [4处悬字、11个空框、6段未译](data/cases17.tsv) · [小字读法及覆盖口径](data/small17.md)
+
+28个存疑图框沿用十六校。以下各版保留当时的论证及旧说。
 
 ## 第十六版 · 许王志三处知院与萧志动词
 

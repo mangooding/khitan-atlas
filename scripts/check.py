@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==139 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==149 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -911,4 +911,42 @@ assert all(r[6]=='1'for r in read('test16.tsv')if r[1]=='等权' and r[2]=='K09.
 assert len({r[0]for r in read('runs16.tsv')})==35
 for i,word in enumerate(['敌鲁','知院','枢密','教与换尾','印牌司','宣懿','异号','异行比形','括线','木牍'],129):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 139 pages | 501 K, 230 H | 99 segments | 51 comparisons | 16 plate locations | 44 positions | 28 frames | 4656 cards')
+xvii=js5('seventeenth')
+for name,n in [('small',90),('gloss',72),('cases',21),('review',28),('reading',99),('witness',43),('sources',39),('family',10),('life',10),('orders',8)]:
+    rows=xvii[name+'17']
+    assert read(name+'17.tsv')==rows and len(rows)==n,name
+    if name!='orders':
+        assert len(set(r[0] for r in rows))==n,name
+assert xvii['review17']==xvi['review16']
+assert [i for r in xvii['reading17'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xvii['reading17'])==11
+assert sum('未译' in r[2] for r in xvii['reading17'])==6
+assert sum(len(grouping(r[0])) for r in xvii['cases17'])==44
+assert {original11[i][0] for r in xvii['cases17'] for i in grouping(r[0])}==focus11
+proof17={w[0] for w in xvii['witness17']}
+for code,span,*rest in xvii['witness17']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+for tab in ['cases17','family17','life17']:
+    for r in xvii[tab]:
+        assert set(r[-1].replace('、',' ').split())<=proof17,r[0]
+assert all(r[5] in proof17 for r in read('errata17.tsv'))
+assert len(read('errata17.tsv'))==10
+assert [r[3] for r in xvii['orders17']]==list('46253604')
+assert [r[4:7] for r in read('checkday17.tsv') if r[8:]==['1','1']]==[['29','26','54'],['30','25','54']]
+assert [int(r[2]) for r in read('interval17.tsv')]==[3605,12,59,71,4665,24]
+snips=read('locate17.tsv')
+assert len(snips)==28 and sum(r[1]=='月后四块内日形' for r in snips)==10
+assert [r[0] for r in snips if r[1]=='药候选']==['W1.31.24']
+assert [r[0] for r in snips if r[1]=='师奴候选']==['W1.31.25']
+assert [r[0] for r in snips if r[3]=='189-184-222' and r[4].startswith('251-084 222-261-372-262')]==['W1.27.36']
+inv=read('inventory17.tsv')
+assert len(inv)==477 and sum(r[3]=='有' for r in inv)==364
+assert sum(bool(r[4]) for r in inv)==470
+assert sum(r[1]=='契丹小字' and r[3]=='缺' for r in inv)==104
+assert sum(r[2]=='检形' for r in inv)==50
+assert xvii['ids17']['262']=='U+18C46'
+assert all(len(r)==10 and r[8].startswith('http') for r in xvii['sources17'])
+for i,word in enumerate(['驸马','乾宁军','石婆','壬午','逆序','药师奴','详稳','启墓','使留','串讲'],139):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 149 pages | 501 K, 230 H | 99 segments | 43 comparisons | 44 positions | 28 frames | 4656 cards')

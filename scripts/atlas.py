@@ -30,6 +30,9 @@ def features():
     return base64.b64encode(np.packbits(bits).tobytes()).decode('ascii')
 
 if __name__=='__main__':
+    fields17 = 'cases17 review17 reading17 sources17 witness17 small17 gloss17 family17 life17 orders17'
+    ids17 = {x.split('-')[1]: r[0] for r in read('small.tsv') for x in r[4].split(' · ') if x.startswith('WJ-')}
+    dump('seventeenth', fields17, {'ids17':ids17})
     dump('sixteenth','cases16 review16 reading16 sources16 witness16 small16 gloss16')
     dump('fifteenth','cases15 review15 reading15 sources15 witness15 small15 gloss15')
     dump('fourteenth','cases14 review14 reading14 sources14 witness14 small14 gloss14')

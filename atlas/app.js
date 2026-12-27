@@ -15,9 +15,10 @@ const smallNow=byId(V.small7),reviewNow=byId(V.review7)
 const canonical=s=>String(s).replace(/^N0+(\d+)$/,'N$1').replace(/^G(\d+)$/,(_,n)=>'G'+n.padStart(3,'0'))
 const instances=new Map(),currentGloss=new Map(),topics=new Map(),traces=new Map(),samples=new Map(),oldHeads=new Map()
 const sampleCodes=new Map(),sampleNos=new Map(),inputCode=v=>norm(v||'')
-const W={...eighth,reading8:sixteenth.reading16,verdicts8:ninth.verdicts9,cases8:sixteenth.cases16,review8:sixteenth.review16}
+const W={...eighth,reading8:seventeenth.reading17,verdicts8:ninth.verdicts9,cases8:seventeenth.cases17,review8:seventeenth.review17}
 const sNine=byId(ninth.small9),gNine=byId(ninth.gloss9),images9=new Map(),orig9=new Map()
 const twins9=new Set(ninth.tied9)
+const sSeventeen=byId(seventeenth.small17),gSeventeen=byId(seventeenth.gloss17)
 const sSixteen=byId(sixteenth.small16),gSixteen=byId(sixteenth.gloss16)
 const sFifteen=byId(fifteenth.small15),gFifteen=byId(fifteenth.gloss15)
 const sFourteen=byId(fourteenth.small14),gFourteen=byId(fourteenth.gloss14)
@@ -128,6 +129,9 @@ function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
  const s14=sFourteen.get(id),g14=gFourteen.get(id)
  const s15=sFifteen.get(id),g15=gFifteen.get(id)
  const s16=sSixteen.get(id),g16=gSixteen.get(id)
+ const s17=sSeventeen.get(id),g17=gSeventeen.get(id)
+ const seventeenthEdit=!!(s17||g17)
+ extra.push(...(s17?.slice(1,5)||[]),...(g17||[]))
  const sixteenthEdit=!!(s16||g16||t8.length||v8)
  extra.push(...(s16?.slice(1,5)||[]),...(g16||[]))
  const fifteenthEdit=!!(s15||g15||t8.length||v8)
@@ -205,10 +209,17 @@ function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
   sound=s16[1]||sound;meaning=s16[2]||meaning
   title=s16[2]||meaning||s16[1]||title
  }
- const candidate=[g16,g15,g14,g13,g12,g11,g10,g9,...n8,...gn,...notes].find(n=>n&&(n[1]||n[2]))
+ if(s17){
+  sound=s17[1]||sound;meaning=s17[2]||meaning
+  title=s17[2]||meaning||s17[1]||title
+ }
+ const candidate=[g17,g16,g15,g14,g13,g12,g11,g10,g9,...n8,...gn,...notes].find(n=>n&&(n[1]||n[2]))
  if(!sound&&!meaning&&candidate&&t!=='K')title='候选 · '+(candidate[1]||candidate[2])
- const item={t,i,id,r,title,sound,meaning,links,added,updated,revised,collated,tenthEdit,eleventhEdit,twelfthEdit,thirteenthEdit,fourteenthEdit,fifteenthEdit,sixteenthEdit,picture:i9.length>0,family:!!f8,parallel:comp8.has(id),
-  reading:t==='S'?!!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]):!!sound,sampled:!!(i9.length||sampleRows.length||trace.length||latestSamples8.has(id)),pending:!!(v8&&v8[1]!=='暂界'),pending7:!!(rev&&rev[1]!=='暂界'),candidate:!!candidate,paired:!!pair.length,
+ const item={t,i,id,r,title,sound,meaning,links,added,updated,revised,collated,tenthEdit,eleventhEdit,twelfthEdit,thirteenthEdit,fourteenthEdit,fifteenthEdit,sixteenthEdit,seventeenthEdit,
+  find17:!!s17?.[2]?.startsWith('检形·'),
+  wait17:t==='S'&&r[3]==='契丹小字'&&!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]),
+  picture:i9.length>0,family:!!f8,parallel:comp8.has(id),
+  reading:t==='S'?!!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]):!!sound,sampled:!!(i9.length||sampleRows.length||trace.length||latestSamples8.has(id)),pending:!!(v8&&v8[1]!=='暂界'),pending7:!!(rev&&rev[1]!=='暂界'),candidate:!!candidate,paired:!!pair.length,
   no:db.length,hay:norm([id,title,sound,meaning,...meta,...links,...extra].join('|'))}
  db.push(item);keys.set(id,item)
 }
@@ -284,12 +295,20 @@ function part8(seq,id){
   return '<span>'+block.split('-').map(n=>rel([wj8.get(Number(n))],id)).join('')+'</span>'
  }).join('')+'</div>'
 }
+function edition17(z){
+ const id=z.id,s=sSeventeen.get(id),g=gSeventeen.get(id)
+ let html=''
+ if(s)html+=panel('十七校 · 小字原字',field('读法',s[1])+field('释义、用法或检形',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small17.md','校勘说明')+'</p>')
+ if(g)html+=panel('十七校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof17.'+(g[3].split('十七校').pop().match(/[BEG]\d{2}/)||['E01'])[0],'查十七校原证')+'</p>')
+ if(seventeenth.review17.some(r=>r[0]===id))html+=panel('十六校图框沿用 · 最窄通路','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查最窄通路')+'</p>')
+ return html
+}
 function edition16(z){
  const id=z.id,s=sSixteen.get(id),g=gSixteen.get(id)
  let html=''
  if(s)html+=panel('十六校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small16.md','校勘说明')+'</p>')
  if(g)html+=panel('十六校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof16.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十六校原证')+'</p>')
- if(sixteenth.review16.some(r=>r[0]===id))html+=panel('十一校试线与十六校最窄通路','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查最窄通路')+'</p>')
+ if(!seventeenth.review17.some(r=>r[0]===id)&&sixteenth.review16.some(r=>r[0]===id))html+=panel('十一校试线与十六校最窄通路','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查最窄通路')+'</p>')
  return html
 }
 function edition15(z){
@@ -297,7 +316,7 @@ function edition15(z){
  let html=''
  if(s)html+=panel('十五校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small15.md','校勘说明')+'</p>')
  if(g)html+=panel('十五校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof15.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十五校原证')+'</p>')
- if(!sixteenth.review16.some(r=>r[0]===id)&&fifteenth.review15.some(r=>r[0]===id))html+=panel('十一校试线与十五校侧缘复核','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查侧缘复核')+'</p>')
+ if(!sixteenth.review16.some(r=>r[0]===id)&&fifteenth.review15.some(r=>r[0]===id))html+=panel('十一校试线与十五校侧缘复核','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查侧缘复核')+'</p>')
  return html
 }
 function edition14(z){
@@ -305,7 +324,7 @@ function edition14(z){
  let html=''
  if(s)html+=panel('十四校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small14.md','校勘说明')+'</p>')
  if(g)html+=panel('十四校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof14.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十四校原证')+'</p>')
- if(!fifteenth.review15.some(r=>r[0]===id)&&fourteenth.review14.some(r=>r[0]===id))html+=panel('十一校试线与十四校改判点','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查侧缘复核')+'</p>')
+ if(!fifteenth.review15.some(r=>r[0]===id)&&fourteenth.review14.some(r=>r[0]===id))html+=panel('十一校试线与十四校改判点','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查侧缘复核')+'</p>')
  return html
 }
 function edition13(z){
@@ -313,7 +332,7 @@ function edition13(z){
  let html=''
  if(s)html+=panel('十三校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small13.md','校勘说明')+'</p>')
  if(g)html+=panel('十三校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof13.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十三校原证')+'</p>')
- if(!fourteenth.review14.some(r=>r[0]===id)&&thirteenth.review13.some(r=>r[0]===id))html+=panel('十一校试线与十三校间隙','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查间隙宽度')+'</p>')
+ if(!fourteenth.review14.some(r=>r[0]===id)&&thirteenth.review13.some(r=>r[0]===id))html+=panel('十一校试线与十三校间隙','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查间隙宽度')+'</p>')
  return html
 }
 function edition12(z){
@@ -321,7 +340,7 @@ function edition12(z){
  let html=''
  if(s)html+=panel('十二校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small12.md','校勘说明')+'</p>')
  if(g)html+=panel('十二校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof12.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十二校原证')+'</p>')
- if(!thirteenth.review13.some(r=>r[0]===id)&&twelfth.review12.some(r=>r[0]===id))html+=panel('十一校试线与十二校余量','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查四邻和八邻余量')+'</p>')
+ if(!thirteenth.review13.some(r=>r[0]===id)&&twelfth.review12.some(r=>r[0]===id))html+=panel('十一校试线与十二校余量','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查四邻和八邻余量')+'</p>')
  return html
 }
 function edition11(z){
@@ -329,7 +348,7 @@ function edition11(z){
  let html=''
  if(s)html+=panel('十一校 · 小字原字',field('读法',s[1])+field('释义或用法',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+ext(esc(s[5]),'核对原页')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/small11.md','校勘说明')+'</p>')
  if(g)html+=panel('十一校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof11.'+(g[3].match(/[BPCS]\d{2}/)||['C01'])[0],'查十一校原证')+'</p>')
- if(!twelfth.review12.some(r=>r[0]===id)&&eleventh.review11.some(r=>r[0]===id))html+=panel('上界与下界','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames16.'+id,'查原图和平滑图的试线')+'</p>')
+ if(!twelfth.review12.some(r=>r[0]===id)&&eleventh.review11.some(r=>r[0]===id))html+=panel('上界与下界','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames17.'+id,'查原图和平滑图的试线')+'</p>')
  return html
 }
 function edition10(z){
@@ -389,14 +408,14 @@ function edition8(z){
    +field('阎刊右伸',f[6])+field('提案右伸',f[7])+field('辨形',f[8])+'<p class="muted">分型依爱氏排本。右伸按框宽百分比计，正值表示下部较上部右伸。两图分别量取，不能据单一数值归字。</p>'+(same.length>1?'<p>同分型各位</p>'+rel(same,id):'')
    +'<p>'+ext('../data/family8.tsv','分型原表')+'</p>')
   }
-  if(p)h+=panel('十六校 · '+esc(p[0])+'　'+esc(p[1]),field('整段试读',p[2])+field('书证',p[3])
+  if(p)h+=panel('十七校 · '+esc(p[0])+'　'+esc(p[1]),field('整段试读',p[2])+field('书证',p[3])
    +'<p class="muted">段义不逐字分配。'+ext('../#reading.'+Number(id.slice(1,3)),'本行连读')+'</p>')
   for(const r of issues8.get(id)||[]){
    const ids=positions(r[0])
-   h+=panel('十六校 · '+esc(r[1])+'　'+esc(r[0]),field('证据所及',r[2])+field('比形',r[3])+field('结论',r[4])+field('书证',r[5])
-   +(ids.length>1?rel(ids,id):'')+'<p>'+ext('../#sixteenth.cases','专题校记')+'</p>')
+   h+=panel('十七校 · '+esc(r[1])+'　'+esc(r[0]),field('证据所及',r[2])+field('比形',r[3])+field('结论',r[4])+field('书证',r[5])
+   +(ids.length>1?rel(ids,id):'')+'<p>'+ext('../#seventeenth.cases','专题校记')+'</p>')
   }
-  if(v)h+=panel('十六校 · 图框复核',field('判断',v[1])+field('字形观察',v[2])+field('结论',v[3])+'<p>'+ext('../#frames16.'+id,'查看复核记录')+'</p>')
+  if(v)h+=panel('十七校 · 图框复核',field('判断',v[1])+field('字形观察',v[2])+field('结论',v[3])+'<p>'+ext('../#frames17.'+id,'查看复核记录')+'</p>')
  }
  return h?'<section class="new8">'+h+'</section>':''
 }
@@ -448,9 +467,9 @@ function latest(z){
 function content(z){
  const {t,id,r,links}=z
  let h='<div class="titleRow">'+image(z)+'<div><small>'+source[t]+'</small><h2 id="entryTitle">'+id+'</h2><button data-copy="'+(t==='S'?r[1]:id)+'">'+(t==='S'?'复制原字':'复制编号')+'</button> <button data-copy="'+location.href.split('#')[0]+'#'+id+'">复制链接</button></div></div>'
- const next=edition16(z)+edition15(z)+edition14(z)+edition13(z)+edition12(z)+edition11(z)+edition10(z)+edition9(z)+edition8(z),earlier=latest(z)
+ const next=edition17(z)+edition16(z)+edition15(z)+edition14(z)+edition13(z)+edition12(z)+edition11(z)+edition10(z)+edition9(z)+edition8(z),earlier=latest(z)
  h+=next
- h+=next&&earlier&&t!=='N'?'<details class="old"><summary>七校记录（供对照，改订处以十六校为准）</summary>'+earlier+'</details>':earlier
+ h+=next&&earlier&&t!=='N'?'<details class="old"><summary>七校记录（供对照，改订处以十七校为准）</summary>'+earlier+'</details>':earlier
  if(t==='N'){
   h+=para('字表','第 '+r[0]+' 条　'+r[1]+'　'+(r[3]?r[3]+' 画':'未列笔画'))+para('提案拟音',r[4])+para('释义摘记',r[5])
   if(!r[4]&&!r[5])h+='<p>本条提案未列拟音和释义。</p>'
@@ -475,7 +494,7 @@ function content(z){
   const group=A.khitan.filter(x=>x[1]===r[1]).map(x=>x[0])
   if(group.length>1)h+='<h3>'+(families8.has(id)?'初编同组 · 分型见八校　':'同组比形　')+r[1]+'</h3>'+rel(group,id)
  }else{
-  if(smallNow.has(id)||entries8.has(id)||sNine.has(id)||sTen.has(id)||sEleven.has(id)||sTwelve.has(id)||sThirteen.has(id)||sFourteen.has(id)||sFifteen.has(id)||sSixteen.has(id))h+='<h3>底表著录</h3>'
+  if(smallNow.has(id)||entries8.has(id)||sNine.has(id)||sTen.has(id)||sEleven.has(id)||sTwelve.has(id)||sThirteen.has(id)||sFourteen.has(id)||sFifteen.has(id)||sSixteen.has(id)||sSeventeen.has(id))h+='<h3>底表著录</h3>'
   h+=para('类别',r[3]+'　Unicode '+r[2])+para('对照编号',r[4])+para('拟音',r[5])+para('释义',r[6])+para('说明',r[7].split('词例')[0])
   h+=supplement(id)
   for(const row of A.codes5.filter(t=>t[1].split(' ').includes(id)))h+='<h3>'+row[0]+'　'+row[6]+'</h3>'+rel(row[1].split(' '),id)
@@ -601,7 +620,7 @@ function paint(){
  const n=Math.ceil(visible.length/pageSize)
  $('#count').textContent=(pattern?origin+' · 近形前 ':'找到 ')+visible.length+' 条'
  $('#note').textContent=pattern?'仅供比形，未作音义认定。清除条件可退出近形检索。':labels[active]
- $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.sixteenthEdit?' collated':z.fifteenthEdit?' collated':z.fourteenthEdit?' collated':z.thirteenthEdit?' collated':z.twelfthEdit?' collated':z.eleventhEdit?' collated':z.tenthEdit?' collated':z.collated?' collated':z.revised?' revised':z.updated?' updated':z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
+ $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.seventeenthEdit?' collated':z.sixteenthEdit?' collated':z.fifteenthEdit?' collated':z.fourteenthEdit?' collated':z.thirteenthEdit?' collated':z.twelfthEdit?' collated':z.eleventhEdit?' collated':z.tenthEdit?' collated':z.collated?' collated':z.revised?' revised':z.updated?' updated':z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
  const jump=(m,s)=>'<button data-page="'+m+'" '+(m===page?'disabled':'')+'>'+s+'</button>'
  $('#pages').innerHTML=n<=1?'':jump(1,'首页')+jump(Math.max(1,page-1),'上页')+'<select aria-label="页次" id="page">'+Array.from({length:n},(_,i)=>'<option '+(i===page-1?'selected':'')+' value="'+(i+1)+'">'+(i+1)+' / '+n+'</option>').join('')+'</select>'+jump(Math.min(n,page+1),'下页')+jump(n,'末页')
  if($('#page'))$('#page').onchange=e=>move(+e.target.value)
