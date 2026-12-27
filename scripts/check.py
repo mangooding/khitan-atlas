@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==129 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==139 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -855,4 +855,60 @@ for g in grids:
         assert (u<=i)==across(g[:,i:]) and (v<=i)==across(g[:,:3-i])
 for i,word in enumerate(['敌鲁','许王','四格','同尾异首','重熙','印与礼','汉儿字','舟样','人旁伏样','写本'],119):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 129 pages | K501 H230 | 99 segments | 44 focus positions | 35 comparisons | 28 frames | 15 textual notes | 4656 cards')
+xvi=js5('sixteenth')
+for name,n in [('small',44),('gloss',48),('cases',21),('review',28),('reading',99),('witness',51),('sources',26)]:
+    rows=xvi[name+'16']
+    assert read(name+'16.tsv')==rows and len(rows)==len({r[0] for r in rows})==n,name
+assert [r[0] for r in xvi['review16']]==[r[0] for r in xv['review15']]
+assert [i for r in xvi['reading16'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xvi['reading16'])==11
+assert sum('未译' in r[2] for r in xvi['reading16'])==6
+assert sum(len(grouping(r[0])) for r in xvi['cases16'])==44
+assert {original11[i][0]for r in xvi['cases16']for i in grouping(r[0])}==focus11
+proof={w[0] for w in xvi['witness16']}
+for code,span,*rest in xvi['witness16']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert Counter(r[4]for r in read('errata16.tsv'))=={'拟校':10,'存异':1}
+assert all(r[5] in proof for r in read('errata16.tsv'))
+for k in [1,2]:
+    num={r[0] for r in read('small.tsv')if r[k+4]}
+    num.update(r[0] for f in ['suppsmall',*('small'+str(j) for j in range(7,17))]for r in read(f+'.tsv')if r[k] and not (f=='small8' and r[0]=='U+18B07'))
+    assert len(num)==[0,364,413][k]
+
+assert Counter(r[1] for r in xvi['cases16'])=={'原悬置':4,'旧空框':11,'未译段':6}
+
+assert '爱排半样' in next(r for r in xvi['reading16'] if r[0]=='K08.01-05')[2]
+assert len(read('coords16.tsv'))==16
+assert {r[0]for r in read('coords16.tsv')}<=proof
+assert all(len(r)==10 and r[8].startswith('http') for r in xvi['sources16'])
+from band16 import narrow
+for m in grids:
+    ok=[(i,j) for i in range(3)for j in range(i,3)if across(m[i:j+1])]
+    expected=[(i,j)for i,j in ok if j-i==min(b-a for a,b in ok)]
+    assert narrow(m)==expected
+bands=read('band16.tsv')
+assert [r[:5]for r in bands]==[r[:5]for r in read('cut14.tsv')]
+assert Counter(r[-1]for r in bands if r[0] in {z[0]for z in xvi['review16']})=={'曲':64,'直':25,'隔':135}
+look={r[0]:r[1:]for r in read('counts16.tsv')}
+hits=read('places16.tsv')
+assert len(hits)==46 and len(look)==63
+for label,numbers in look.items():
+    same=[r for r in hits if r[0]==label]
+    counts=[sum(r[5]==k and r[6]=='全号' for r in same)for k in ('整块','块内','跨块','跨列')]
+    assert counts+[sum(r[6]=='一残'for r in same)]==list(map(int,numbers))
+assert look['061-261-051-123']==look['061-261-051-189-122']==['0']*5
+assert look['261-051-098']==['0','3','1','0','0']
+results=read('result16.tsv')
+assert [r[2:]for r in results]==[['171','15','30','57','69'],['44','2','4','10','28'],['171','13','30','59','69'],['44','0','4','12','28']]
+redo=read('hold16.tsv')
+assert len(redo)==342
+assert {r[1]for r,s in zip(redo[:171],redo[171:])if r[1:]!=s[1:]}=={'W1.6.11','W3.20.1'}
+assert len(read('test16.tsv'))==162 and len(read('order16.tsv'))==360
+check=[r for r in read('recover16.tsv')if r[0]=='等权']
+assert (len(check),sum(int(r[5])==1 for r in check),sum(int(r[5])<=5 for r in check))==(381,63,137)
+assert all(r[6]=='1'for r in read('test16.tsv')if r[1]=='等权' and r[2]=='K09.17')
+assert len({r[0]for r in read('runs16.tsv')})==35
+for i,word in enumerate(['敌鲁','知院','枢密','教与换尾','印牌司','宣懿','异号','异行比形','括线','木牍'],129):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 139 pages | 501 K, 230 H | 99 segments | 51 comparisons | 16 plate locations | 44 positions | 28 frames | 4656 cards')

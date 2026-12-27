@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十五版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十六版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,18 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第十六版 · 许王志三处知院与萧志动词
+
+[论文第130–139页](paper/xiao-xiaozhong.pdf#page=130)　[三碑对读](https://mangooding.github.io/khitan-atlas/#sixteenth)　[51条对勘](https://mangooding.github.io/khitan-atlas/#proof16)　[28框双图](https://mangooding.github.io/khitan-atlas/#frames16)　[大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[校例与复算](data/sixteenth.md)
+
+《许王墓志》第十七行的六形，须连同上面的知字一起读。同碑第二十四、二十五行也都先写087，下一块先写226-251，行旁明注知院。第十七行据此试断为 **知院｜061-261-051-098**。词界可能落在字块内部。后四形能否独立成词，仍须另证。
+
+《萧敌鲁墓志》38.17拓影可见第二排右形189。胡志7.28的末四形合于预期，首排却是150-122。本次未见 **061-261-051-123** 或 **061-261-051-189-122** 的完整原刻。第十一行仍存 *bai-l-ha-ai* 及“使留、使止”之说。[图版定位](data/coords16.tsv) · [逐例检索](data/places16.tsv)
+
+宣懿册第十九行第一块，清氏排本和索引作123，电子录文作122。改用123，十四校撤去整篇后，44处中独得原尾者由2变为0。[分案复算](data/result16.tsv) · [校记](data/errata16.tsv) · [小字附记](data/small16.md)
+
+本版恢复爱新觉罗排本第四、八行的五形对读，初编异号照存。校本[99段](data/reading16.tsv)连续覆盖501位。[4个悬字、11个空框、6段未译](data/cases16.tsv)合计44位，仍未取得足以补译的旁证。下列各版保留原说。
 
 ## 第十五版 · 敌鲁志的短转写能否证明省写
 
@@ -109,7 +121,7 @@
 |[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
 |[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
 
-以下保留各版原说和当时的统计。修订见[第十五版校例](data/fifteenth.md)。
+以下保留各版原说和当时的统计。修订见[第十六版校例](data/sixteenth.md)。
 
 ## 第八版 · 两幅字样都出自萧志第六行吗
 
