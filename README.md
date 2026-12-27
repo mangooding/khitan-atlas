@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十八版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十九版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第十九版 · 从永福陵回读萧志的“四”
+
+[论文第160–169页](paper/xiao-xiaozhong.pdf#page=160) · [在线校本](https://mangooding.github.io/khitan-atlas/#nineteenth) · [40条对勘](data/witness19.tsv) · [断句与复算](data/nineteenth.md) · [原图联看](https://mangooding.github.io/khitan-atlas/#frames19) · [契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+“四”暂从基数查。若数有儿女的四房，要算苏哥。若按本段妻称末二形计，要换入郑家女夫人。首妻在第三行也换过写法，不能按形号把两人分为妻、妾。四项疑似卒事中又有一名白哥，未证即贤寿。[逐房核对](data/fours19.tsv)和[全碑妻称比形](data/titles19.tsv)列出各案的反例。
+
+《道宗》《宣懿》两册同记迁座永福陵，陵名后用词各异。《宣懿》在139-174起首的礼辞之前已有一块可讲葬。萧志第十二行先从第10至12位查动作，弟样下的一横另存共笔说。第十一行 *bai-l-ha-ai* 仍作使留、使止的比较式，未定受事。
+
+[21项校记](data/cases19.tsv)覆盖四悬、十一空框及六段未译。[28格复核](data/review19.tsv)保留原坐标。[七项校误与存异](data/errata19.tsv)包括撤回七校一条年号异码说。[大字125条](data/gloss19.tsv)、[小字36条](data/small19.tsv)含复核和异读。小字373补列罗氏拟读，尚有[103个普通小字字头](data/inventory19.tsv)缺读法。
 
 ## 第十八版 · “四”前后，哪一件事说完了
 
