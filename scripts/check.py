@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==109 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==119 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -723,4 +723,65 @@ assert (len(width),width.count(0),width.count(1))==(224,135,41)
 assert all(x==0 or x%2 for x in width)
 for i,word in enumerate(['哪一格','特邻','房承祧','承尾','图古辞','迪烈','少写','驸马','合遮','暗路'],99):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 109 pages | K501 H230 | 99 segments | 44 focus positions | 38 comparisons | 28 frames | 2118 links | 4656 cards')
+
+# Fourteenth edition. Verify position coverage, stem/ending split and donor exclusion.
+xiv=js5('fourteenth')
+for name,n in [('small',24),('gloss',30),('cases',21),('review',28),('reading',99),('witness',40),('sources',25)]:
+    rows=xiv[name+'14']
+    assert read(name+'14.tsv')==rows and len(rows)==len({r[0] for r in rows})==n,name
+assert [r[0] for r in xiv['review14']]==[r[0] for r in xiii['review13']]
+assert [i for r in xiv['reading14'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xiv['reading14'])==11
+assert sum('未译' in r[2] for r in xiv['reading14'])==6
+assert sum(len(grouping(r[0])) for r in xiv['cases14'])==44
+assert {original11[i][0]for r in xiv['cases14']for i in grouping(r[0])}==focus11
+proof={w[0] for w in xiv['witness14']}
+for code,span,*rest in xiv['witness14']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert Counter(r[4]for r in read('errata14.tsv'))=={'拟校':6,'存异':3}
+assert all(r[5] in proof for r in read('errata14.tsv'))
+for k in [1,2]:
+    num={r[0] for r in read('small.tsv')if r[k+4]}
+    num.update(r[0] for f in ['suppsmall',*('small'+str(j) for j in range(7,15))]for r in read(f+'.tsv')if r[k])
+    assert len(num)==[0,361,377][k]
+inv=[r for r in read('inventory14.tsv') if r[4]!='∅']
+assert (len(inv),len({r[3] for r in inv}))==(171,83)
+assert Counter(r[4]for r in inv if r[3]=='295-186-149')=={'122':3,'123':2,'098':2,'290':1,'189-122':1}
+assert not any(r[3] in ('060-261','061-261') for r in inv)
+ins=read('insert14.tsv')
+assert len(ins)==4 and [(r[2],r[5])for r in ins if r[3:5]==r[6:8]]==[('W1.28.9','W3.7.1')]
+hold=read('hold14.tsv')
+assert len(hold)==1964
+for edition,unit,ctx,k,stem,tail,cand,hit,donors in hold:
+    degree=1 if unit=='撤篇' else 2
+    assert all(t.split('=')[0].split('.')[:degree]!=k.split('.')[:degree] for t in donors.split())
+    assert hit==('无例' if cand=='—' else '失' if tail not in cand.split() else '中' if tail==cand else '并')
+for version,unit,ctx,group,*nums in read('result14.tsv'):
+    subset=[r for r in hold if r[:3]==[version,unit,ctx] and
+            (group=='全' or (r[4].split('-')[-1]=='261' if group=='紧接261之后' else r[4]=='295-186-149'))]
+    assert [len(subset)]+[sum(r[7]==u for r in subset)for u in ['中','并','失','无例']]==list(map(int,nums))
+for mode in ('原号','分形','禁疑','异足'):
+    subset=[r for r in read('recover14.tsv') if r[0]==mode]
+    assert len(subset)==44 and {r[1] for r in subset}==focus11
+    assert [(r[1],r[-1])for r in subset if r[-1]!='均缺']==([] if mode=='异足' else [('K08.16','仅后'),('K08.17','仅前')])
+    if mode=='禁疑':
+        assert {r[1]:r[5]for r in subset if r[5]!='—'}=={'K10.14':'G026','K15.16':'G026','K15.24':'G119'}
+checks=[r for r in read('pair14.tsv') if r[:2]==['禁疑','K11.14-18']]
+assert len(checks)==6 and all(r[6]=='0' for r in checks)
+cut=read('cut14.tsv')
+assert len(cut)==len({tuple(r[:3]+r[4:5]) for r in cut})==256
+assert all(len(set(r[9].split()))==abs(int(r[8])) and (int(r[7])>0)==(int(r[8])>0) for r in cut)
+values=[int(r[8])for r in cut if r[0]in {u[0]for u in xiv['review14']}]
+assert (len(values),sum(v>0 for v in values),values.count(1),values.count(-1))==(224,89,16,13)
+# Compare the pixel distances with an exhaustive search on every 3x3 pattern.
+from cut14 import margin, across, np
+grids=[np.array([bool(x>>j&1) for j in range(9)]).reshape(3,3) for x in range(512)]
+openings=[across(g) for g in grids]
+for x,grid in enumerate(grids):
+    score,cells=margin(grid)
+    expected=min((x^j).bit_count() for j,b in enumerate(openings) if b!=openings[x])
+    assert abs(score)==expected and (score>0)==openings[x]
+for i,word in enumerate(['使留止','驸马','授官语','月样','撤篇','十四例','寺样','重文','暗路','漏号'],109):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 119 pages | K501 H230 | 99 segments | 44 focus positions | 40 comparisons | 28 frames | 1964 holdouts | 4656 cards')

@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十三版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十四版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第十四版 · 第十一行能否读作 bai-l-ha-ai
+
+[论文第110–119页](paper/xiao-xiaozhong.pdf#page=110)　[三字与四形](https://mangooding.github.io/khitan-atlas/#fourteenth)　[逐框看图](https://mangooding.github.io/khitan-atlas/#frames14)　[字谱](https://mangooding.github.io/khitan-atlas/atlas/)　[对勘与复算](data/fourteenth.md)
+
+萧志十一行十六至十八位，依《萧仲恭墓志》暂拟 **060｜261｜051-122**。若把首形与061相通，从敌鲁志的长式到仲志仍须少写189、换123为122。八篇录文中能比出这两种变化，但未找到同一个词的中间写法。仲志短式后又有两块，第二块可与同碑“孝”前的代词互校。故 *bai-l-ha-ai* 存作试音，“使留止”存作词义假设，不径译“殡”或“解职”。
+
+迪烈志的授官语另有两处收098。连同盖内和别篇，共九例五种写法。迪烈、宣懿两处葬仪语相差一个189，随后两块同形。智先志可增一证，右下的月样仍有出入。[原书页次](data/sources14.tsv)及[拟校六条、存异三条](data/errata14.tsv)分列。
+
+[十八行校读](data/reading14.tsv)共501位。复查[四处悬字、十一空框和六段未译](data/cases14.tsv)及[二十八框](data/review14.tsv)，没有据孤例填空。字谱修订[大字三十处](data/gloss14.tsv)、[小字廿四条](data/small14.tsv)，其中十八条新得用例说明，五条补订旧音。
 
 ## 第十三版 · 三枚大字如何对应四枚小字原字
 
@@ -89,7 +99,7 @@
 |[大字音义](data/gloss9.tsv)与[小字校记](data/small9.md)|增订大字35项，18项含旧音或比音。小字补校91项，净补4项读法、46项释义或用法。477项中353项有读法，213项有义或用法，含异说。|
 |[旧表总目](data/register9.tsv)|五册2447幅样图。可从1843个提案条目查[单图](data/links9.tsv)与[重图](data/tied9.tsv)，比前版多616条。|
 
-以下保留各版原说和当时的统计。修订见[第十三版校例](data/thirteenth.md)。
+以下保留各版原说和当时的统计。修订见[第十四版校例](data/fourteenth.md)。
 
 ## 第八版 · 两幅字样都出自萧志第六行吗
 
