@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==119 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==129 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -784,4 +784,75 @@ for x,grid in enumerate(grids):
     assert abs(score)==expected and (score>0)==openings[x]
 for i,word in enumerate(['使留止','驸马','授官语','月样','撤篇','十四例','寺样','重文','暗路','漏号'],109):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 119 pages | K501 H230 | 99 segments | 44 focus positions | 40 comparisons | 28 frames | 1964 holdouts | 4656 cards')
+
+xv=js5('fifteenth')
+for name,n in [('small',22),('gloss',32),('cases',21),('review',28),('reading',99),('witness',35),('sources',28)]:
+    rows=xv[name+'15']
+    assert read(name+'15.tsv')==rows and len(rows)==len({r[0] for r in rows})==n,name
+assert [r[0] for r in xv['review15']]==[r[0] for r in xiv['review14']]
+assert [i for r in xv['reading15'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xv['reading15'])==11
+assert sum('未译' in r[2] for r in xv['reading15'])==6
+assert sum(len(grouping(r[0])) for r in xv['cases15'])==44
+assert {original11[i][0]for r in xv['cases15']for i in grouping(r[0])}==focus11
+proof={w[0] for w in xv['witness15']}
+for code,span,*rest in xv['witness15']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert Counter(r[4]for r in read('errata15.tsv'))=={'拟校':12,'存异':3}
+assert all(r[5] in proof for r in read('errata15.tsv'))
+for k in [1,2]:
+    num={r[0] for r in read('small.tsv')if r[k+4]}
+    num.update(r[0] for f in ['suppsmall',*('small'+str(j) for j in range(7,16))]for r in read(f+'.tsv')if r[k])
+    assert len(num)==[0,362,395][k]
+
+assert Counter(r[1] for r in xv['cases15'])=={'原悬置':4,'旧空框':11,'未译段':6}
+assert all(token in next(r for r in xv['reading15'] if r[0]=='K08.01-05')[2] for token in ('G118','G047'))
+grid15={(r[0],r[1]):r[2:] for r in read('grid15.tsv')}
+assert len(grid15)==54
+for first in ('060-261','061-261'):
+    for last in ('123','189-122'):
+        assert grid15[first,last]==['—']*3
+matrix=read('matrix15.tsv')
+assert Counter(r[0]for r in matrix)=={'号码':81,'录文':59}
+assert [r[:2]for r in matrix if r[3]=='齐']==[['号码','244-076']]
+assert 'W0.10.22' in grid15['244-076','189-122'][2]
+near=read('near15.tsv')
+assert len(read('dor15.tsv'))==18
+assert len(near)==76 and len({r[0]for r in near})==38 and all(r[3]=='异首' for r in near)
+joins=read('joins15.tsv')
+assert Counter(r[-1]for r in joins)=={'—':22,'前':1,'后':2,'前后':1}
+assert all(r[3]==r[7].replace('｜','-') and int(r[0])==len(r[3].split('-')) for r in joins)
+r=next(r for r in joins if r[-1]=='前后')
+assert (r[1],r[5],r[2],r[4])==('W1.15.10','W0.11.26','218','028-189-069')
+held=[r for r in read('offset15.tsv')if r[0]=='禁疑']
+assert Counter(r[-1]for r in held if r[2]=='待考')=={'无例':39,'失':5}
+assert {r[1]for r in held if r[2]=='待考'}==focus11
+control=[r for r in held if r[2]=='对照']
+assert Counter(r[-1]for r in control)=={'无例':253,'失':96,'中':57,'并':25}
+assert sum(r[-1]=='失' and len(r[7].split())==1 for r in control)==67
+doubt=focus11 | {r[0] for r in xv['review15']}
+assert len(doubt)==69
+indices={r[0]:i for i,r in enumerate(original11)}
+for flag,target,l,r,_,__,src,g,old in read('matches15.tsv'):
+    if flag!='禁疑':
+        continue
+    def window(k):
+        i=indices[k]
+        return {original11[j][0] for j in range(i-int(l),i+int(r)+1)}
+    assert not (window(src)&doubt)
+    assert not ({x[:3]for x in window(src)}&{x[:3]for x in window(target)})
+flank=read('flank15.tsv')
+assert len(flank)==len({tuple(r[:5])for r in flank})==256
+trial=[r for r in flank if r[0]in {z[0]for z in xv['review15']}]
+assert len({(*sorted((r[0],r[3])),r[1],r[4])for r in trial})==208
+assert Counter(r[-1] for r in trial)=={'全宽':83,'原通':6,'中阻':115,'左缘':14,'右缘':6}
+from flank15 import spans
+for g in grids:
+    a,u,v=spans(g,0)
+    assert (a<=1)==across(g[:,1:2]) and (a==0)==across(g)
+    for i in range(3):
+        assert (u<=i)==across(g[:,i:]) and (v<=i)==across(g[:,:3-i])
+for i,word in enumerate(['敌鲁','许王','四格','同尾异首','重熙','印与礼','汉儿字','舟样','人旁伏样','写本'],119):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 129 pages | K501 H230 | 99 segments | 44 focus positions | 35 comparisons | 28 frames | 15 textual notes | 4656 cards')
