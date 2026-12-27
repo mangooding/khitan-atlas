@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==149 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==159 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -949,4 +949,43 @@ assert xvii['ids17']['262']=='U+18C46'
 assert all(len(r)==10 and r[8].startswith('http') for r in xvii['sources17'])
 for i,word in enumerate(['驸马','乾宁军','石婆','壬午','逆序','药师奴','详稳','启墓','使留','串讲'],139):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 149 pages | 501 K, 230 H | 99 segments | 43 comparisons | 44 positions | 28 frames | 4656 cards')
+
+xviii=js5('eighteenth')
+for name,n in [('small',62),('gloss',111),('cases',21),('review',28),('reading',99),('witness',36),('sources',43),('houses',5),('syntax',41),('seats',10),('sums',6)]:
+    rows=xviii[name+'18']
+    assert read(name+'18.tsv')==rows and len(rows)==n,name
+    if name!='seats':
+        assert len(set(r[0] for r in rows))==n,name
+assert [r[0] for r in xviii['review18']]==[r[0] for r in xvii['review17']]
+assert all(s[2:]!=t[2:] for s,t in zip(xviii['review18'],xvii['review17']))
+assert [i for r in xviii['reading18'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xviii['reading18'])==11
+assert sum('未译' in r[2] for r in xviii['reading18'])==6
+assert sum(len(grouping(r[0])) for r in xviii['cases18'])==44
+assert {original11[i][0] for r in xviii['cases18'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xviii['gloss18']}
+proof18={w[0] for w in xviii['witness18']}
+for code,span,*rest in xviii['witness18']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof18 for r in xviii['cases18'])
+assert all(r[5] in proof18 for r in read('errata18.tsv'))
+assert len(read('errata18.tsv'))==8
+assert [r[-1] for r in xviii['sums18']]==list('541347')
+assert [r[-2] for r in xviii['seats18']]==list('0000010120')
+syntax18=xviii['syntax18']
+assert Counter(r[-1] for r in syntax18 if r[1]=='孩子们')=={'紧接数':8,'隔男复数候选接数':2,'其余':2}
+assert [r[0] for r in syntax18 if r[-1]=='接礼也']==['W1.28.9','W3.7.1']
+assert [r[0] for r in syntax18 if r[3]=='139-174-311-222']==['W1.37.39','W3.29.3']
+assert sum(r[1]=='139-174' for r in syntax18)==7
+assert sum(r[1]=='四' for r in syntax18)==9
+inv18=read('inventory18.tsv')
+assert len(inv18)==477 and sum(r[3]=='有' for r in inv18)==364
+assert sum(bool(r[4]) for r in inv18)==470
+assert sum(r[1]=='契丹小字' and r[3]=='缺' for r in inv18)==104
+assert sum(r[2]=='检形'for r in inv18)==50
+assert xviii['ids18']['280']=='U+18B98' and xviii['ids18']['290']=='U+18BA2'
+assert all(len(r)==10 and r[8].startswith('http') for r in xviii['sources18'])
+for i,word in enumerate(['时语','韩匡嗣','药师奴','基数','续婚','智先','乌卢本','三点巾','使留','谷样'],149):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 159 pages | 501 K, 230 H | 99 segments | 36 comparisons | 44 positions | 28 frames | 4656 cards')

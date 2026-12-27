@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十七版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第十八版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第十八版 · “四”前后，哪一件事说完了
+
+[论文第150–159页](paper/xiao-xiaozhong.pdf#page=150) · [第十二行](https://mangooding.github.io/khitan-atlas/#eighteenth) · [逐条证据](data/witness18.tsv) · [复算与断句](data/eighteenth.md) · [原图联看](https://mangooding.github.io/khitan-atlas/#frames18) · [契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+第十二行第十五位起，首妻、郑哥、郑哥的妻儿依次出现。名册以前的“四”，有三种算法都能凑齐。把“诸男孩”四形原样放回“四”前，四格却无一格同号。究竟是参加葬礼者、同葬者，还是另有所计，仍须找出被数的名物。
+
+《迪烈》和《宣懿》在“礼、也”以前所用的两种写法相差一形，后文又都出现 139-174-311-222。由此回读《智先》《萧敌鲁》及《胡睹堇》，主动作之后还可接礼名或另有余辞。先查第十二行第十至十四位，暂不把三点巾读作葬。第十一行 *bai-l-ha-ai* 仍属比较式。
+
+[21项校记](data/cases18.tsv)覆盖四处悬字、十一空框和六段未译。[28格复核](data/review18.tsv)改正“二”下邻的旧注。[八条校误与存异](data/errata18.tsv)区分刊本编号、异录和本项目勘误。更新[大字111条](data/gloss18.tsv)、[小字62条](data/small18.tsv)，含比形及核例。仍有[104个普通小字](data/inventory18.tsv)缺读法。
 
 ## 第十七版 · 萧家五房与两次纪日
 
