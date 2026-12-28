@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十一版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十二版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十二版 · 四前四格
+
+[论文第190–200页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=190) · [校本与拓影](https://mangooding.github.io/khitan-atlas/#twentysecond) · [34条对勘](https://mangooding.github.io/khitan-atlas/#proof22) · [28格复核](https://mangooding.github.io/khitan-atlas/#frames22) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [数据和复算](https://github.com/mangooding/khitan-atlas/blob/v22.0.0/data/twentysecond.md)
+
+第八行大妻名下的一段，到十二行移在“四”的前面。两处只有中间两个形号相同。撤去三道裁线，拿整段在别行找同长的拓影，阎刊和提案本都相互排在第一。遮住底下一截，这个次序仍然不变。用上面的笔画对齐，单看底下一截，却排到第47至184。两处可以对读，末字仍分列。
+
+《耶律準》母子之下连写二、墓。依前人译意，二可收束母子，墓字往下连志铭。《迪烈》同一行两处墓称随下文换尾。萧志“四”以前的四格，在八行可受大妻领属，尚找不到足以认作墓字的对应。十四与十五格之间先断，主句收尾优先查十三、十四格。十一行暂比 *bai-l-ha-ai*，试译“使留、使止”。《仲恭》原号060与061可合查，第二形261仍须与殡辞的254区别。
+
+本版校订大字128处、小字29条，保留4个悬置字位、11个空框、6段未译，合44个字位。图框存疑另计。全文的空处、假说及反证均可按位号回查。
 
 ## 第二十一版 · 女眷四，配偶三
 

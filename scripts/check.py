@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==189 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==200 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1103,4 +1103,70 @@ assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv21)==99
 assert [x[0] for x,y in zip(inv21,inv20) if x[3]!=y[3]]==['U+18C49','U+18C7A']
 for i,word in enumerate(['去世','嫁与','阿撒里','配偶三','胡睹','仲恭','依例','换序','次数','葬讫'],179):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 189 pages | 501 K, 230 H | 99 segments | 34 comparisons | 44 positions | 28 frames | 4656 cards')
+xxii=js5('twentysecond')
+for name,n in [('small',29),('gloss',128),('cases',21),('review',28),('reading',99),('witness',34),('sources',55),('stable',12),('rates',6),('whole',60),('grave',27),('record',9)]:
+    rows=xxii[name+'22']
+    assert read(name+'22.tsv')==rows and len(rows)==n,name
+    if name not in ('stable','rates','whole'):
+        assert len(set(r[0] for r in rows))==n,name
+assert [r[0] for r in xxii['review22']]==[r[0] for r in xxi['review21']]
+assert all(s[2:]!=t[2:] for s,t in zip(xxii['review22'],xxi['review21']))
+assert [i for r in xxii['reading22'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxii['reading22'])==11
+assert sum('未译' in r[2] for r in xxii['reading22'])==6
+assert sum(len(grouping(r[0])) for r in xxii['cases22'])==44
+assert {original11[i][0] for r in xxii['cases22'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxii['gloss22']}
+proof22={w[0] for w in xxii['witness22']}
+for code,span,*rest in xxii['witness22']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof22 for r in xxii['cases22'])
+assert all(set(re.findall(r'[ETVS][0-9]{2}',r[3]))<=proof22 for r in xxii['gloss22'])
+assert all(r[5] in proof22 for r in read('errata22.tsv'))
+assert len(read('errata22.tsv'))==8
+assert all(len(r)==10 and r[8].startswith('http') for r in xxii['sources22'])
+assert len(proof22)==34
+assert all(k in xxii['ids22'] for k in '133 018 052 334 361 317 245 251 084 205 140 020 161 262 060 261 051 122 076 339 219'.split())
+inv22=read('inventory22.tsv')
+assert len(inv22)==477 and sum(bool(r[4]) for r in inv22)==470
+assert sum(r[3]=='有' for r in inv22)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv22)==98
+assert [x[0] for x,y in zip(inv22,inv21) if x[3]!=y[3]]==['U+18B11']
+assert all(r[-2:]==['0','0'] for r in xxii['grave22'])
+assert sum(r[4]=='墓称候选' for r in xxii['record22'])==5
+assert sum(r[4]=='志曰候选' for r in xxii['record22'])==2
+assert [r[3:] for r in xxii['rates22'] if r[1]=='复核']==[['16','2','5','6'],['16','2','4','6']]
+from collections import Counter
+nearest22=read('nearest22.tsv')
+assert len(nearest22)==1002
+assert all(r[1][:3]!=r[3][:3] for r in nearest22)
+assert Counter(r[1] for r in nearest22)==Counter({k[0]:2 for k in original11})
+agreed22=read('agreed22.tsv')
+assert len(agreed22)==153 and sum(r[-1]=='1' for r in agreed22)==70
+direct22=read('direct22.tsv')
+assert len(direct22)==2682 and set(Counter((r[0],r[1]) for r in direct22).values())=={447}
+assert all(r[2][:3]!=r[3][:3] for r in direct22)
+pairs22=Counter((r[2],r[3]) for r in direct22 if r[5]=='1' and r[2]<r[3])
+assert len(pairs22)==145 and pairs22=={(a,b):int(n) for a,b,n in read('mutual22.tsv')}
+assert {k for k,c in pairs22.items() if c==6}=={tuple(r[:2]) for r in xxii['stable22']}
+assert [r[-1] for r in xxii['stable22'] if r[0]=='K08.15']==['0110']
+assert sum(r[-1]=='0000' for r in xxii['stable22'])==5
+assert sum(r[-1]=='1111' for r in xxii['stable22'])==3
+def ranks22(rows,width):
+    return [int(r[5]) for r in rows if r[1]==str(width) and set(r[2:4])=={'K08.15','K12.05'}]
+assert ranks22(xxii['whole22'],4)==[1]*4
+assert ranks22(xxii['whole22'],5)==[58,83,43,55]
+assert len(read('strips22.tsv'))==304
+assert ranks22(read('strips22.tsv'),4)==[45,27,93,56]
+mask22=read('mask22.tsv')
+assert len(mask22)==192 and len({tuple(r[:4]) for r in mask22})==192
+for ver in ('Y57','N25'):
+    assert {tuple(sorted(r[1:3])) for r in mask22 if r[0]==ver}=={k for k,c in pairs22.items() if c==6}
+target22=[r for r in mask22 if {r[1],r[2]}=={'K08.15','K12.05'}]
+assert len(target22)==16 and max(int(r[10]) for r in target22 if r[3]!='4')==14
+assert [r[10] for r in target22 if r[3]=='4']==['47','87','184','112']
+assert all(r[7]=='1' for r in target22 if r[3]=='4')
+for i,word in enumerate(['四格','提案本','末一截','悬字','审密','墓称','使撰','丑女哥','令公','殡','郑哥'],189):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 200 pages | 501 K, 230 H | 99 segments | 34 comparisons | 44 positions | 28 frames | 4656 cards')
