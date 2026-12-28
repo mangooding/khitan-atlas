@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第十九版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十版 · 四与一之间
+
+[论文第170–179页](paper/xiao-xiaozhong.pdf#page=170) · [在线校本](https://mangooding.github.io/khitan-atlas/#twentieth) · [38条原页对勘](data/witness20.tsv) · [字形对照与复算](data/twentieth.md) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+《耶律智先墓志》十三行的“女眷四”和“一”之间，还有一块未附汉注的字。按本碑温睦、别胥、阿撒里等处的写法，试编 **139-174-311-222**。罗氏收同形的婚、葬两解。此处下见胡睹夫人及儿子阿撒里，疑泛叙婚配。初妻也在所列之中，不能用这条证据把萧志五房换算成“四次续娶”。编号据赵、包手摹本，待原拓复核。
+
+回到萧志，第十二行从第十五位重提首妻较合[前后重文](data/match20.tsv)。暂以葬事接时日，另存第四位附近转入婚配总叙之说。哪一格写葬、四指谁、第十一行能否读作停柩，均待考。[逐项校读](data/cases20.tsv)仍保留4个悬位、11个旧空框与6段未译，合44位。[291次遮字](data/mask20.tsv)中，单一异号多于单一同号。[28处图框](https://mangooding.github.io/khitan-atlas/#frames20)逐格对读。
+
+[订正十九校E22](data/errata20.tsv)。韩敌烈太保志与南院迪烈志须分开查。另补静江军中江的后位比音。查字谱本校复核[大字128条](data/gloss20.tsv)及[小字24条](data/small20.tsv)，[普通小字缺读101头](data/inventory20.tsv)。旧449与405仅补有争议的拟读。
 
 ## 第十九版 · 从永福陵回读萧志的“四”
 
