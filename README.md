@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十二版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十三版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十三版 · 从哪里开始数
+
+第十二行第九格是“四”。先试在它以前停一下，到第十四格断句。第十五格起又写大妻和郑哥。四所计的名物先在第十至十二格内找，仍保留四向上总计的读法。
+
+《耶律迪烈墓志》二十七行最容易误读。由“九”读到“启”，十三块内有妻称领属、有墓、有动作。再向上读两块，便见“八月九日”。这个数属于日期。《智先》二十二行可连读到启后的一块，配偶之墓前后没有独立数词。《萧敌鲁》两处墓穴称前五形同，末形分别作149和304。萧志八、十二行也以末形相差最远，暂留换尾一说。
+
+论文第201–211页。41条对勘，9条校误与存异。复核大字140处、小字58项。四处悬字、十一旧空框、六段未译保留，28幅存疑图框逐格列出两印本三种裁法的结果。
+
+[校本与原字对读](https://mangooding.github.io/khitan-atlas/#twentythird) · [论文](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=201) · [查字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [证据、限制与复算](https://github.com/mangooding/khitan-atlas/blob/main/data/twentythird.md)
 
 ## 第二十二版 · 四前四格
 
