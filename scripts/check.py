@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==179 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==189 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1065,4 +1065,42 @@ assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv20)==101
 assert [x[0] for x,y in zip(inv20,inv19) if x[3]!=y[3]]==['U+18BB9','U+18CCB']
 for i,word in enumerate(['女眷','别胥','阿撒里','详稳','太保','初号','续婚','舟样','静江军','使留'],169):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 179 pages | 501 K, 230 H | 99 segments | 38 comparisons | 44 positions | 28 frames | 4656 cards')
+xxi=js5('twentyfirst')
+for name,n in [('small',28),('gloss',132),('cases',21),('review',28),('reading',99),('witness',34),('sources',53),('reverse',11),('heights',49),('pairs',1),('parallel',0),('hits',21)]:
+    rows=xxi[name+'21']
+    assert read(name+'21.tsv')==rows and len(rows)==n,name
+    if name not in ('reverse','hits'):
+        assert len(set(r[0] for r in rows))==n,name
+assert [r[0] for r in xxi['review21']]==[r[0] for r in xx['review20']]
+assert all(s[2:]!=t[2:] for s,t in zip(xxi['review21'],xx['review20']))
+assert [i for r in xxi['reading21'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxi['reading21'])==11
+assert sum('未译' in r[2] for r in xxi['reading21'])==6
+assert sum(len(grouping(r[0])) for r in xxi['cases21'])==44
+assert {original11[i][0] for r in xxi['cases21'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxi['gloss21']}
+proof21={w[0] for w in xxi['witness21']}
+for code,span,*rest in xxi['witness21']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof21 for r in xxi['cases21'])
+assert all(set(re.findall(r'[EBV][0-9]{2}',r[3]))<=proof21 for r in xxi['gloss21'])
+assert all(r[5] in proof21 for r in read('errata21.tsv'))
+assert len(read('errata21.tsv'))==8
+assert all(len(r)==10 and r[8].startswith('http') for r in xxi['sources21'])
+assert [v[:4] for v in xxi['pairs21']]==[['W0.36','3','9','29']]
+assert len([v for v in xxi['reverse21'] if v[0]=='同行'])==2
+assert [r[3:6] for r in xxi['reverse21'] if r[0]=='同行'][1]==['K08.16','K12.06','K12.15']
+assert not [r for r in xxi['reverse21'] if r[1]!='2']
+assert {r[0] for r in xxi['review21']}<={r[0] for r in xxi['heights21']}
+assert [r[1:] for r in xxi['heights21'] if r[0]=='K12.03']==[['111','75','1.48']]
+assert all(k in xxi['ids21'] for k in ['020','161','262','060','051','261','122','426'])
+assert [r[:3] for r in xxi['hits21'] if r[0]=='020-161-262']==[['020-161-262','W0.36','33']]
+inv21=read('inventory21.tsv')
+assert len(inv21)==477 and sum(bool(r[4])for r in inv21)==470
+assert sum(r[3]=='有'for r in inv21)==369
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv21)==99
+assert [x[0] for x,y in zip(inv21,inv20) if x[3]!=y[3]]==['U+18C49','U+18C7A']
+for i,word in enumerate(['去世','嫁与','阿撒里','配偶三','胡睹','仲恭','依例','换序','次数','葬讫'],179):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 189 pages | 501 K, 230 H | 99 segments | 34 comparisons | 44 positions | 28 frames | 4656 cards')

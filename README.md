@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十一版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -10,7 +10,19 @@
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
 
+## 第二十一版 · 女眷四，配偶三
+
+[论文第180–189页](paper/xiao-xiaozhong.pdf#page=180) · [在线校本](https://mangooding.github.io/khitan-atlas/#twentyfirst) · [34条对勘](data/witness21.tsv) · [复算与勘误](data/twentyfirst.md) · [字谱](https://mangooding.github.io/khitan-atlas/atlas/)
+
+**更正上版两处判断。**《耶律智先墓志》“女眷四”后一块已有“去世”旧注。十四行另列“配偶三”，接“大”及人名。名单可试按一加三分组。胡睹首列未必是初婚，撤回据妻儿姓名试译“娶有”的意见。三人是否在世仍无定论。
+
+萧志八行与十二行之间，有首妻名段和另一对字的[换序](data/reverse21.tsv)。另一次相似的换序恰落在两件事之间，故不能据此独断词界。第十一行参校仲志，动词以前可另断“依例而行”，仍缺停柩的直接证据。第十二行从第十五格重提首妻，四以前的四格暂向处所求解。
+
+[4处悬位、11空框、6段未译](data/cases21.tsv)共44位。[28处图框](data/review21.tsv)与释义疑问有重叠，不相加。字谱更新大字132项、小字28头。小字新增两条有保留的转写，详见[字表](data/small21.tsv)。
+
 ## 第二十版 · 四与一之间
+
+> 本节为旧版记录。以下“泛叙婚配”和初婚说已撤，改订见二十一校B01–B10。
 
 [论文第170–179页](paper/xiao-xiaozhong.pdf#page=170) · [在线校本](https://mangooding.github.io/khitan-atlas/#twentieth) · [38条原页对勘](data/witness20.tsv) · [字形对照与复算](data/twentieth.md) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/)
 
