@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十五版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十六版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十六版 · “四”以下，一横应当归谁
+
+《耶律祺墓志铭》第三十二行，“二”和“四”后各有三形，刘凤翥释作女眷。《萧孝忠墓志》九行、十五行可见相近的三形，第十二行“四”下却不合。祺志同一行另有一字，正文释女，摹本旁注子。依所指乙林兔，叙事取女，字义两存。
+
+在萧志十二行，移动第十至十二格间的两条界，305种安排中有15种让两刊都把“方土”排第一，却没有一种同时为下一格留下合乎六个参照的高度。第十三格另有稳定近形，第十四格未随之相应。第十一行暂比 bai-l-ha-ai，仍未确定殡义。四所计的名物及主句谓语待考。
+
+[论文第232–241页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=232) · [原拓分界试验](https://mangooding.github.io/khitan-atlas/#twentysixth.suffix) · [在线大小字谱](https://mangooding.github.io/khitan-atlas/atlas/#K12.13)
+
+[校记、证据与复算](data/twentysixth.md) · [41条对勘](data/witness26.tsv) · [14项校记](data/errata26.tsv) · [28框复核](data/review26.tsv)
 
 ## 第二十五版 · 四人之中有几女
 

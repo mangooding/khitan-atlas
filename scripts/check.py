@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==231 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==241 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1297,7 +1297,7 @@ for edition in ['N25','Y57']:
     assert sum(r[2]!=r[-1] for r in samples)==3
     assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
 assert 'E17' in ''.join(pages[213].split())
-assert all(str(i+1)+'/231' in ''.join(s.split()) for i,s in enumerate(pages))
+assert all(str(i+1)+'/241' in ''.join(s.split()) for i,s in enumerate(pages))
 for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
     assert word in ''.join(pages[i].split()),(i+1,word)
 xxv=js5('twentyfifth')
@@ -1373,4 +1373,67 @@ assert [r[0]for r in read('limits25.tsv')if r[-1]=='失']==['W1.24.28','W1.25.29
 assert [r[4]for r in read('books25.tsv')if r[2]=='男女孩四']==['2','0','0']
 for i,word in enumerate(['宗教','王芝','分计','十六处','冬女','介与川','大妻','谓语','仁懿','迪烈'],221):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 231 pages | 501 K, 230 H | 99 segments | 55 comparisons | 44 positions | 28 frames | 4656 cards')
+xxvi=js5('twentysixth')
+for name,n in [('small',45),('gloss',135),('cases',21),('review',28),('reading',99),
+               ('witness',41),('sources',69),('cuts',620)]:
+    rows=xxvi[name+'26']
+    assert read(name+'26.tsv') == rows and len(rows) == n,name
+    assert len({tuple(r[:5] if name=='cuts' else r[:1]) for r in rows}) == n
+assert [r[:2] for r in xxvi['review26']]==[r[:2] for r in xxv['review25']]
+assert all(r[2]!=t[2] for r,t in zip(xxvi['review26'],xxv['review25']))
+assert all(r[4]!=t[4] for r,t in zip(xxvi['cases26'],xxv['cases25']))
+assert [i for r in xxvi['reading26'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxvi['reading26'])==11
+assert sum('未译' in r[2] for r in xxvi['reading26'])==6
+assert {original11[i][0] for r in xxvi['cases26'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxvi['gloss26']}
+proof26={w[0] for w in xxvi['witness26']}
+for code,span,*rest in xxvi['witness26']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof26 for r in xxvi['cases26'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof26 for r in xxvi['gloss26'])
+assert all(r[5] in proof26 for r in read('errata26.tsv'))
+assert len(read('errata26.tsv'))==14
+assert all(len(r)==10 and r[8].startswith('http') for r in xxvi['sources26'])
+assert all(k in xxvi['ids26'] for k in '218 288 144 222 254 122 021 247 311 151 290 368 060 061 261 051 323 085 081 135 166 373'.split())
+inv26=read('inventory26.tsv')
+assert len(inv26)==477 and sum(bool(r[4]) for r in inv26)==470
+assert sum(r[3]=='有' for r in inv26)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv26)==98
+assert all(u[3]==v[3] for u,v in zip(inv25,inv26))
+assert all(t[2] and t[3] and t[4] and t[5].startswith('http') for t in xxvi['small26'])
+assert sum(bool(t[1])for t in xxvi['small26'])==20
+def in_both(k, field):
+    b=read('bridge26.tsv')
+    return set.intersection(*[{int(r[2]) for r in b if r[0]==v and r[1]==k and int(r[2]) and r[field]=='0'}
+                             for v in ['Y57','N25']])
+assert in_both('K12.11',6)==set(range(42,47))
+assert in_both('K12.13',6)==set(range(34,40))
+assert not any(in_both(k,12) for k in ('K12.11','K12.13'))
+assert len(read('bridge26.tsv'))==1612
+h26={r[2] for r in read('transfer24.tsv') if r[0]=='K12.11' and r[22]=='1'}
+assert h26==set(map(str,range(59,78)))
+win26=set.intersection(*[{(a[1],a[3]) for a in xxvi['cuts26'] if a[0]==ver and a[3]!='0' and a[7]=='1'}
+                         for ver in ['Y57','N25']])
+assert len(win26)==15 and not any(p in h26 for k,p in win26)
+assert all(a[7]=='1' for a in xxvi['cuts26'] if a[1]==a[3]=='0')
+tail26=[r for r in read('tail26.tsv') if 34<=int(r[1])<=39]
+assert len(tail26)==12 and {r[3] for r in tail26}=={'K11.08'}
+assert [min(int(r[8]) for r in tail26 if r[0]==v) for v in ('Y57','N25')]==[61,96]
+st26=read('stability26.tsv')
+assert len(st26)==138
+assert {r[0]for r in st26} == focus11|{t[0] for t in xxvi['review26']}
+assert all(r[0][:3]!=r[3][:3] and len(r[12].split())==int(r[2]) for r in st26)
+assert len([r for r in read('joint26.tsv') if r[0]=='W'])==8
+assert len(read('patterns26.tsv'))==80
+pairs26=read('exchange26.tsv')
+assert [sum(r[0]==v for r in pairs26) for v in ('W','R61','S71','S72')]==[0,7,8,5]
+for src,pos,a,na,la,b,nb,lb in pairs26:
+    z=a.split('-')
+    assert z[int(pos)-1]=='254'
+    z[int(pos)-1]='261'
+    assert '-'.join(z)==b and len(la.split())==int(na) and len(lb.split())==int(nb)
+for i,word in enumerate(['一横','余高','白笔','乃与巾','两条认字','女眷','二人之女','礼仪','漏号','两处停顿'],231):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 241 pages | 501 K, 230 H | 99 segments | 41 comparisons | 44 positions | 28 frames | 4656 cards')
