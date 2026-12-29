@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十六版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十七版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十七版 · 妻称、数词与葬辞
+
+萧志第十二行，第十五格从“大妻”起读，所据是四处亲称的首尾。暂把中形遮去，依爱氏排本检索，三行两处、八行一处仍能找到。称谓以前的字却各不相同。第十三、十四格可试作前句收尾，也须留意领属语下接的读法。“四”前后均缺女眷三形，不能直译为四位妻子或四名女儿。
+
+《萧仲恭墓志》十七、四十二行，两处疑似动词以下都见掩闭，只有后一段另见到墓和四项纪时。第十一行试比 bai-l-ha-ai，义候选为使留、使止。《胡睹菫审密墓志铭》五处“孝、和”连用，前词三种尾式与后词两种末形相配。单凭同尾还不能将254、261互读。
+
+[论文第242–252页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=242) · [五处逐例揭读](https://mangooding.github.io/khitan-atlas/#twentyseventh.suffix) · [在线大小字谱](https://mangooding.github.io/khitan-atlas/atlas/#K12.14)
+
+[校记与复算](data/twentyseventh.md) · [49条对勘](data/witness27.tsv) · [13项校记](data/errata27.tsv) · [28框复核](data/review27.tsv) · [六段未译及疑字](data/cases27.tsv)
 
 ## 第二十六版 · “四”以下，一横应当归谁
 

@@ -95,7 +95,7 @@ def audit(ver, img, boxes):
 
 
 
-def crossing(ver,img,boxes):
+def crossing(ver,img,boxes,positions=None,only_original=False):
     from collections import deque
     def bridge(region, level, diag=False):
         on = region >= level
@@ -115,13 +115,13 @@ def crossing(ver,img,boxes):
                         seen[i,j] = True
                         todo.append((i,j))
         return 0
-    for k in ['K12.10','K12.11','K12.12','K12.13','K12.14','K11.14',
+    for k in positions if positions is not None else ['K12.10','K12.11','K12.12','K12.13','K12.14','K11.14',
               'K09.14','K02.09','K10.13','K10.14','K08.04','K04.16','K06.14']:
         i = index(k)
         l,t,r,h = boxes[i]
         b = boxes[i+1][3]
         a = np.asarray(img.crop((l+round((r-l)*.2),t,r-round((r-l)*.2),b)))
-        for j in [0]+list(range(25,86)):
+        for j in ([0] if only_original else [0]+list(range(25,86))):
             y = round((b-t)*j/100) if j else h-t
             half = round((b-t)*.06)
             sensitivity = []
