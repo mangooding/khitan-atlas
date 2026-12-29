@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十四版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十五版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十五版 · 四人之中有几女
+
+《耶律宗教墓志》二子二女的合数，阎万章1993年已经据同墓汉志指出，刘凤翥等1995年摹本明注“孩子”。本校补明旧读出处，核对后来的节引。《故耶律氏铭石》另有孩子四，三男一女连排。《萧令公墓志》则两次写孩子，男女分计。
+
+《萧孝忠墓志》盖文儿女四指第三房。契文第十二行十五起先叙大妻之子郑哥，不能将“四”直接当作这份名单的合数。两本遮字检验支持在十四以下另起。所计名物和前句谓语仍待考。第十一行与两篇哀册纪年前的动作可比，第二原字254、261须分开。
+
+论文增至231页。复核四悬字、十一旧空框、六段未译及二十八个疑框。新增55条对勘，列出12项校记。大小字谱分别补证207处、51项。第十二行仍存数收上、数领下两读。
+
+[七组遮字试读](https://mangooding.github.io/khitan-atlas/#twentyfifth.suffix) · [论文第222–231页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=222) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [证据、勘误与复算](data/twentyfifth.md)
 
 ## 第二十四版 · 四以下还有几个字
 
