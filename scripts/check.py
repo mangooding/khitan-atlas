@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==211 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==221 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1234,4 +1234,70 @@ assert all(k in xxiii['ids23'] for k in re.findall(r'\d{3}',short23[1][1][-1]))
 assert '一百一十三处' in ''.join(pages[204].split())
 for i,word in enumerate(['从哪里','墓之','天庆','故配偶','氏名','三女','太尉','三男','乃样','长式','郑哥'],200):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 211 pages | 501 K, 230 H | 99 segments | 41 comparisons | 44 positions | 28 frames | 4656 cards')
+xxiv=js5('twentyfourth')
+for name,n in [('small',50),('gloss',164),('cases',21),('review',28),('reading',99),('witness',44),('sources',61),('both',145),('child',12),('halves',168),('transfer',610)]:
+    rows=xxiv[name+'24']
+    assert read(name+'24.tsv')==rows and len(rows)==n,name
+    assert len({tuple(r[:3] if name in ('halves','transfer') else r[:1]) for r in rows})==n,name
+assert [r[0] for r in xxiv['review24']]==[r[0] for r in xxiii['review23']]
+assert all(s[2:]!=t[2:] for s,t in zip(xxiv['review24'],xxiii['review23']))
+assert [i for r in xxiv['reading24'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxiv['reading24'])==11
+assert sum('未译' in r[2] for r in xxiv['reading24'])==6
+assert sum(len(grouping(r[0])) for r in xxiv['cases24'])==44
+assert {original11[i][0] for r in xxiv['cases24'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxiv['gloss24']}
+proof24={w[0] for w in xxiv['witness24']}
+for code,span,*rest in xxiv['witness24']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof24 for r in xxiv['cases24'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof24 for r in xxiv['gloss24'])
+assert all(r[5] in proof24 for r in read('errata24.tsv'))
+assert len(read('errata24.tsv'))==11
+assert all(len(r)==10 and r[8].startswith('http') for r in xxiv['sources24'])
+assert len(proof24)==44
+assert all(k in xxiv['ids24'] for k in '122 254 021 247 311 151 290 368 068 334 167 133 186'.split())
+inv24=read('inventory24.tsv')
+assert len(inv24)==477 and sum(bool(r[4]) for r in inv24)==470
+assert sum(r[3]=='有' for r in inv24)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv24)==98
+assert [r[3:] for r in inv24 if r[0]=='U+18B46']==[['缺','木样，音缺']]
+assert all(u[3]==v[3] for u,v in zip(inv23,inv24))
+assert all(len(r)==6 and r[-1].startswith('http') for r in xxiv['small24'])
+assert sum(r[4]=='拟校' for r in read('errata24.tsv'))==6
+joint24=read('joint24.tsv')
+assert len(joint24)==3206 and len({(r[0],r[1],r[3],r[7]) for r in joint24})==3206
+assert all(len(r)==16 and r[1][:3]!=r[9][:3] for r in joint24)
+assert all(r[0][:3]!=r[3][:3] for r in xxiv['halves24'])
+assert Counter(r[0] for r in xxiv['halves24'])==Counter({r[0]:6 for r in xxiv['review24']})
+assert (ROOT/'assets'/'joint24.svg').read_text(encoding='utf8')==xxiv['plate24']
+assert xxiv['plate24'].count('<image ')==6
+pair24=[r for r in xxiv['transfer24'] if r[0]=='K12.11']
+assert [int(r[2])for r in pair24]==list(range(25,86))
+assert [r[2]for r in pair24 if int(r[-2])<=10]==['70','71','83']
+assert [r[2]for r in pair24 if int(r[-2])<=10 and r[-1]=='1']==['70','71']
+assert pair24[46][3:9]==['3949','K09.14','9','K08.05','7','45']
+assert pair24[46][12:18]==['537','K09.14','1','K08.05','3','23']
+assert all(r[4]=='K06.26' and r[6]=='K12.13' and r[13]=='K06.26' and r[15]=='K12.13'
+           for r in xxiv['transfer24'] if r[0]=='K10.13' and r[2]=='63')
+assert len([r for r in xxiv['transfer24'] if r[0]=='K10.13' and r[2]=='63' and r[-2]=='1'])==1
+two24=[r[9]for r in joint24 if r[1]=='K12.11' and r[7]=='下' and r[3]in ('3948','3949','536','537')]
+assert Counter(two24)=={'K11.24':3,'K10.06':1}
+assert Counter(r[0][:2]for r in xxiv['child24'])=={'W0':5,'W1':7}
+assert sum(x[-1]!='—' for x in xxiv['child24'])==10
+assert sum(x[-1]!='—' and x[4]=='122-254' for x in xxiv['child24'])==2
+assert {r[3]for r in xxiv['both24']if r[-2]=='1'}=={r[4]for r in xxiv['both24']if r[-1]=='1'}==set('052-112-162 068-334 081 122 122-254 131-236 162-361 250-097 334-345-162-018'.split())
+controls24=read('two24.tsv')
+assert len(controls24)==24
+for edition in ['N25','Y57']:
+    samples=[r for r in controls24 if r[0]==edition and r[3]=='原框']
+    assert Counter(r[2] for r in samples)=={'G060':6,'G135':3}
+    assert all(r[1][:3]!=r[4][:3] and r[1][:3]!=r[6][:3] for r in samples)
+    assert sum(r[2]!=r[-1] for r in samples)==3
+    assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
+assert 'E17' in ''.join(pages[213].split())
+assert all(str(i+1)+'/221' in ''.join(s.split()) for i,s in enumerate(pages))
+for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 221 pages | 501 K, 230 H | 99 segments | 44 comparisons | 44 positions | 28 frames | 4656 cards')

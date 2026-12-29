@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十三版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十四版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十四版 · 四以下还有几个字
+
+《萧孝忠墓志》第十二行的“四”与“大妻”之间有五格。把第十一、十二格合看，移动一条分界，前格占70%或71%时，两种印本都能兼顾上下近形和下格高度。若不限定初号，下格在两本又都最像“二”。把六个右折样与三个有旁注的二互查，两本各有三个位置落到另一组。现在还不能据此增加一个数词。
+
+《宗教》第二十行的“四”前须多读一个男称。下文依次列二子、二女，宜从男女合数。《许王》十六、二十三行把“四”和“字”换了次序，末形254保留。详见原字索引和逐项校记。
+
+论文增至221页。本版复核四处悬字、十一空框、六段未译及二十八处图框，保留各处疑问。新增44条对勘，整理11条校记，其中6条拟校。大字谱补证164处，小字谱补证50项。
+
+[移动试线](https://mangooding.github.io/khitan-atlas/#twentyfourth.suffix) · [论文第212–221页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=212) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [证据与复算](https://github.com/mangooding/khitan-atlas/blob/main/data/twentyfourth.md)
 
 ## 第二十三版 · 从哪里开始数
 
