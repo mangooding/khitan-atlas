@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==276 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==289 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1297,7 +1297,7 @@ for edition in ['N25','Y57']:
     assert sum(r[2]!=r[-1] for r in samples)==3
     assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
 assert 'E17' in ''.join(pages[213].split())
-assert all(str(i+1)+'/276' in ''.join(s.split()) for i,s in enumerate(pages))
+assert all(str(i+1)+'/289' in ''.join(s.split()) for i,s in enumerate(pages))
 for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
     assert word in ''.join(pages[i].split()),(i+1,word)
 xxv=js5('twentyfifth')
@@ -1650,4 +1650,85 @@ rite29=[r for r in read('window29.tsv') if r[3]=='218']
 assert len(rite29)==18 and [r[0] for r in rite29 if r[4]=='283-080-372-152']==['W1.28.10','W3.7.2']
 for i,word in enumerate(['迎柩','十一月','过栏','智先','因病','崩','移','二十三处','招讨','四人','九后','九合'],264):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 276 pages | 501 K, 230 H | 99 segments | 58 comparisons | 19 examples | 44 positions | 28 frames | 4656 cards')
+xxx=js5('thirtieth')
+for name,n in [('small',48),('gloss',149),('cases',21),('review',28),('reading',99),
+               ('witness',54),('sources',81),('roles',22)]:
+    rows=xxx[name+'30']
+    assert read(name+'30.tsv') == rows and len(rows) == n,name
+    assert len({tuple(r if name=='roles' else r[:1]) for r in rows}) == n
+assert [r[:2] for r in xxx['review30']]==[r[:2] for r in xxix['review29']]
+assert all(r[2]!=t[2] for r,t in zip(xxx['review30'],xxix['review29']))
+assert all(r[4]!=t[4] for r,t in zip(xxx['cases30'],xxix['cases29']))
+assert [i for r in xxx['reading30'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxx['reading30'])==11
+assert sum('未译' in r[2] for r in xxx['reading30'])==6
+assert {original11[i][0] for r in xxx['cases30'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxx['gloss30']}
+proof30={w[0] for w in xxx['witness30']}
+for code,span,*rest in xxx['witness30']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof30 for r in xxx['cases30'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof30 for r in xxx['gloss30'])
+assert all(r[5] in proof30 for r in read('errata30.tsv'))
+assert len(read('errata30.tsv'))==20
+assert all(len(r)==10 and r[8].startswith('http') for r in xxx['sources30'])
+assert all(k in xxx['ids30'] for k in '186 149 051 189 290 244 257 080 341 247 349 361 061 261 122'.split())
+inv30=read('inventory30.tsv')
+assert len(inv30)==477 and sum(bool(r[4]) for r in inv30)==470
+assert sum(r[3]=='有' for r in inv30)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv30)==98
+assert all(u[3]==v[3] for u,v in zip(inv29,inv30))
+assert all(t[2] and t[3] and t[4] and t[5].startswith('http') for t in xxx['small30'])
+assert sum(bool(t[1])for t in xxx['small30'])==47
+assert {r[0]for r in xxx['sources30']} >= {x.split(':')[0] for r in xxx['witness30'] for x in r[5].split('，')}
+assert all(len(r)==9 and all(r) and set(r[-1].split())<=proof30 for r in xxx['roles30'])
+assert [len(read(n+'30.tsv')) for n in ('retrieve','portion','local','held','shape','count','order','decree','lost','infer','span','dates')]==[3006,12,1002,1002,304,101,73,58,23,40,15,8]
+loc30={(r[0],r[1]):r for r in read('local30.tsv')}
+assert len(loc30)==1002
+sus30={r[0]for r in xxx['review30']}
+for way,first,inside in [('阎找提',495,28),('提找阎',492,25)]:
+    hits={k for (k,w),r in loc30.items() if w==way and r[4]=='1'}
+    assert len(hits)==first and len(hits & sus30)==inside
+assert {k:loc30[k,'提找阎'][4] for k in sus30-hits}=={'K05.27':'32','K10.15':'4','K17.01':'2'}
+for k,dx in [('K18.09',2),('K18.10',3),('K18.11',2),('K18.13',3)]:
+    assert int(loc30[k,'阎找提'][2])==dx and int(loc30[k,'提找阎'][2])==-dx
+assert [r[6:8]for r in read('held30.tsv') if r[:2]==['K18.13','去疑']]==[['32','236']]
+scores30={(r[0],r[1],r[2],r[3]):float(r[6]) for r in read('shape30.tsv')}
+for ed in ('Y57','N25'):
+    for mode in ('定宽','方格'):
+        assert scores30[ed,mode,'K12.12','二'] < scores30[ed,mode,'K12.12','三']
+        assert scores30[ed,mode,'K12.09','四'] > scores30[ed,mode,'K12.09','三']
+# Self-recognition of known forms is weak. Never infer a reading from the comparison alone.
+assert sum(scores30[ed,m,k,'二']>scores30[ed,m,k,'三'] for ed in ('Y57','N25')
+           for m in ('定宽','方格') for k in ('K10.06','K11.24','K17.11'))==2
+orient30=read('orient30.tsv')
+axis30=read('axis30.tsv')
+assert len(orient30)==3006 and len(axis30)==6
+assert len({tuple(r[:3]) for r in orient30})==3006
+for ed,rad,na,nb,won,n,low,e11,e12,n_above in axis30:
+    rows=[r for r in orient30 if r[:2]==[ed,rad]]
+    a=[float(r[4]) for r in rows if r[3]=='二']
+    b=[float(r[4]) for r in rows if r[3] in ('三','四','弟样')]
+    assert len(rows)==501 and len(a)==int(na)==3 and len(b)==int(nb)==13
+    assert len(a)*len(b)==int(n)==39 and min(a)==float(low)
+    assert sum((i>j)+0.5*(i==j) for i in a for j in b)==float(won)
+    assert [float(r[4]) for r in rows if r[3]=='待验']==[float(e11),float(e12)]
+    assert max(float(e11),float(e12))<min(a)
+    assert sum(float(r[4])>=min(a) for r in rows)==int(n_above)
+assert [float(r[4])for r in axis30]==[26,28,28,25,27,29]
+blank30=[r for r in read('infer30.tsv') if r[0]=='南院']
+assert len(blank30)==17
+assert {r[1] for r in blank30 if r[5]=='0'}=={'W1.16.23','W1.24.9','W1.27.46'}
+assert all(r[-1]==r[2]=='283-257' and r[1] not in r[6].split() for r in blank30 if r[5]!='0')
+spans30={r[0]:r[3].split()for r in read('span30.tsv')}
+assert spans30['Z11.25'][:3]==spans30['Z25.2'][:3]==['E299','E3CF','E4F1']
+assert spans30['Z23.8'][:7]==spans30['Z36.3'][:7]
+assert spans30['W0.28.15'][1:3]==spans30['W1.33.17'][:2]
+days30=read('dates30.tsv')
+assert [r[:1]+r[3:7]for r in days30 if r[4]!=r[5]]==[['弘用释文','14','庚申','庚戌','24']]
+assert int(days30[-1][3])-int(days30[-2][3])==6
+assert [r[1]for r in xxx['small30']if r[0]==xxx['ids30']['182']]==['']
+for i,word in enumerate(['迎柩','义信','庚戌','同穴','亲称','残块','仁懿','使撰','郭三','令公','女称','九后','石缘'],276):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 289 pages | 501 K, 230 H | 99 segments | 54 comparisons | 22 examples | 44 positions | 28 frames | 4656 cards')

@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十九版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,18 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三十版 · 奉命迎柩的人，在契文哪一句
+
+[论文第277–289页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=277) · [22 组句例](https://mangooding.github.io/khitan-atlas/#thirtieth.suffix) · [两处纪日](assets/days30.png) · [校误与存异](data/errata30.tsv) · [材料与复算](data/thirtieth.md)
+
+宋魏国妃的汉志记药哥、德恭奉命迎柩。契志的第四位兄弟义信可与德恭相校，但接在他身上的是官衔。写到合葬的地方，在此前三行。永清公主志的两面又都能找到李权，汉文明载敕祭发引，契文写至开墓，尚不能指认开墓者。谁受命、谁动手，须分句核对。
+
+《耶律弘用墓志》释文的“四月十四庚申”拟补为“二十四庚申”。据同文附摹、杨杰释读及两史所记丁酉朔，十四应为庚戌。永清志二十、廿六的干支却都通，不能照此例改日。
+
+- **十一行**　仲志短式首形060，殡例第二形254。假定060与061同音，仍须解释261与254。大字三格试比 *bai-l-ha-ai*，使留、使止两解备考。
+- **十二行**　重读《韩高十》发现“四”下还有“长”，上版据节引论句终，证据不足。改核第九、十、十四格三种停顿。暂以十五格起“大妻”，未定“四”所数。[逐项查证](https://mangooding.github.io/khitan-atlas/#thirtieth.sources)
+- **校本与字谱**　逐项复核[四处悬字、十一空框、六段未译](data/cases30.tsv)及[二十八疑框](https://mangooding.github.io/khitan-atlas/#frames30)。两刊平移互查，25 格双向首位，3 格单向首位。补校[大字 149 位](data/gloss30.tsv)、[小字 48 项](data/small30.tsv)。[在线字谱](https://mangooding.github.io/khitan-atlas/atlas/index.html)保留各版异说。
 
 ## 第二十九版 · 谁迎柩，谁受葬
 
