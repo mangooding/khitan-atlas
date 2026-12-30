@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十七版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十八版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十八版 · “孝、和”换尾与“四”下句读
+
+《胡睹菫审密墓志铭》有五处“孝、和”联用。上词末为311-222，下词末必为361吗？《南院迪烈》八行接341，二十行才接361。另查同一位女子在两方墓志中的出嫁记载，也有不同收尾。能判别“谁”的是《弘用》中夫妻各自的生年和婚事。回头看两处病故，病字不变，故字才分用两种形式。
+
+《永宁郡公主墓志铭》二十五行的两串五形，横排见[论文第260页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=260)。与萧志第十二行相校，最像的排法偏偏夺了“大妻”的首字。暂将十三、十四格并列在上段之末。“四”所计何物、主句在哪里收束，两问未决。第十一行三格试比 bai-l-ha-ai，若作使留、使止而连下文，还缺所留为何的明证。
+
+[九例遮字](https://mangooding.github.io/khitan-atlas/#twentyeighth.suffix) · [28框复核](https://mangooding.github.io/khitan-atlas/#frames28) · [60条对勘](data/witness28.tsv) · [14项拟校与存异](data/errata28.tsv) · [字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [数据、来源和复算](data/twentyeighth.md)
+
+论文共264页，本校见253–264页。逐条复核4处悬置、11个旧空框、6段未译。字谱更新120个大字字位和77个小字号。小字仍有98号缺拟音。
 
 ## 第二十七版 · 妻称、数词与葬辞
 
