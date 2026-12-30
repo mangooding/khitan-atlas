@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十八版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第二十九版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第二十九版 · 谁迎柩，谁受葬
+
+乾统十年十一月八日，皇太叔和鲁斡与宋魏国妃同葬。两篇契文从“八日”的日字往下数八块，都到“闭”。夫册随即说礼，妃志中间却多两块。把妃志栏脚的“礼”连到下一印栏，恰有四块可以同《宣懿皇后哀册》五行末至六行初对读。末形有异，见[论文第267页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=267)。
+
+汉志里，耶律药哥、妃弟德恭二人同受命，同迎柩。合葬的也是两个人，却换成了和鲁斡夫妇。回读萧志十一行，三格试比 *bai-l-ha-ai*，可否解作使留、使止，仍取决于能否查明所留何物。十二行第九格“四”也可能收束上文。《高氏》的“孩子、四”提供了一种断句，所数何物须在萧志本身辨认。
+
+[19组句例](https://mangooding.github.io/khitan-atlas/#twentyninth.suffix) · [逐项校记](data/cases29.tsv) · [28框对照](https://mangooding.github.io/khitan-atlas/#frames29) · [58条对勘](data/witness29.tsv) · [18项校误与存异](data/errata29.tsv) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [出处与复算](data/twentyninth.md)
+
+论文共276页，二十九校见265–276页。4处悬字、11个旧空框及6段未译各有复核意见。字谱增订159个大字字位、70个小字号，98个小字号仍缺拟音。
 
 ## 第二十八版 · “孝、和”换尾与“四”下句读
 

@@ -15,9 +15,10 @@ const smallNow=byId(V.small7),reviewNow=byId(V.review7)
 const canonical=s=>String(s).replace(/^N0+(\d+)$/,'N$1').replace(/^G(\d+)$/,(_,n)=>'G'+n.padStart(3,'0'))
 const instances=new Map(),currentGloss=new Map(),topics=new Map(),traces=new Map(),samples=new Map(),oldHeads=new Map()
 const sampleCodes=new Map(),sampleNos=new Map(),inputCode=v=>norm(v||'')
-const W={...eighth,reading8:twentyeighth.reading28,verdicts8:ninth.verdicts9,cases8:twentyeighth.cases28,review8:twentyeighth.review28}
+const W={...eighth,reading8:twentyninth.reading29,verdicts8:ninth.verdicts9,cases8:twentyninth.cases29,review8:twentyninth.review29}
 const sNine=byId(ninth.small9),gNine=byId(ninth.gloss9),images9=new Map(),orig9=new Map()
 const twins9=new Set(ninth.tied9)
+const sTwentynine=byId(twentyninth.small29),gTwentynine=byId(twentyninth.gloss29)
 const sTwentyeight=byId(twentyeighth.small28),gTwentyeight=byId(twentyeighth.gloss28)
 const sTwentyseven=byId(twentyseventh.small27),gTwentyseven=byId(twentyseventh.gloss27)
 const sTwentysix=byId(twentysixth.small26),gTwentysix=byId(twentysixth.gloss26)
@@ -140,6 +141,21 @@ function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
  const s14=sFourteen.get(id),g14=gFourteen.get(id)
  const s15=sFifteen.get(id),g15=gFifteen.get(id)
  const s16=sSixteen.get(id),g16=gSixteen.get(id)
+ const s29=sTwentynine.get(id),g29=gTwentynine.get(id)
+ const twentyninthEdit=!!(s29||g29)
+ extra.push(...(s29?.slice(1,5)||[]),...(g29||[]))
+
+
+
+
+
+
+
+
+
+
+
+
  const s28=sTwentyeight.get(id),g28=gTwentyeight.get(id)
  const twentyeighthEdit=!!(s28||g28)
  extra.push(...(s28?.slice(1,5)||[]),...(g28||[]))
@@ -433,13 +449,29 @@ function add(t,i,id,r,title,sound,meaning,meta=[],links=[]){
 
 
 
- const candidate=[g28,g27,g26,g25,g24,g23,g22,g21,g20,g19,g18,g17,g16,g15,g14,g13,g12,g11,g10,g9,...n8,...gn,...notes].find(n=>n&&(n[1]||n[2]))
+ if(s29){
+  sound=s29[1]||sound;meaning=meaning||s29[2]
+  title=meaning||s29[2]||s29[1]||title
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+ const candidate=[g29,g28,g27,g26,g25,g24,g23,g22,g21,g20,g19,g18,g17,g16,g15,g14,g13,g12,g11,g10,g9,...n8,...gn,...notes].find(n=>n&&(n[1]||n[2]))
  if(!sound&&!meaning&&candidate&&t!=='K')title='候选 · '+(candidate[1]||candidate[2])
- const item={t,i,id,r,title,sound,meaning,links,added,updated,revised,collated,tenthEdit,eleventhEdit,twelfthEdit,thirteenthEdit,fourteenthEdit,fifteenthEdit,sixteenthEdit,seventeenthEdit,eighteenthEdit,nineteenthEdit,twentiethEdit,twentyfirstEdit,twentysecondEdit,twentythirdEdit,twentyfourthEdit,twentyfifthEdit,twentysixthEdit,twentyseventhEdit,twentyeighthEdit,
+ const item={t,i,id,r,title,sound,meaning,links,added,updated,revised,collated,tenthEdit,eleventhEdit,twelfthEdit,thirteenthEdit,fourteenthEdit,fifteenthEdit,sixteenthEdit,seventeenthEdit,eighteenthEdit,nineteenthEdit,twentiethEdit,twentyfirstEdit,twentysecondEdit,twentythirdEdit,twentyfourthEdit,twentyfifthEdit,twentysixthEdit,twentyseventhEdit,twentyeighthEdit,twentyninthEdit,
   find17:!!s17?.[2]?.startsWith('检形·'),
-  wait17:t==='S'&&r[3]==='契丹小字'&&!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]||s18?.[1]||s19?.[1]||s20?.[1]||s21?.[1]||s22?.[1]||s23?.[1]||s24?.[1]||s25?.[1]||s26?.[1]||s27?.[1]||s28?.[1]),
+  wait17:t==='S'&&r[3]==='契丹小字'&&!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]||s18?.[1]||s19?.[1]||s20?.[1]||s21?.[1]||s22?.[1]||s23?.[1]||s24?.[1]||s25?.[1]||s26?.[1]||s27?.[1]||s28?.[1]||s29?.[1]),
   picture:i9.length>0,family:!!f8,parallel:comp8.has(id),
-  reading:t==='S'?!!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]||s18?.[1]||s19?.[1]||s20?.[1]||s21?.[1]||s22?.[1]||s23?.[1]||s24?.[1]||s25?.[1]||s26?.[1]||s27?.[1]||s28?.[1]):!!sound,sampled:!!(i9.length||sampleRows.length||trace.length||latestSamples8.has(id)),pending:!!(v8&&v8[1]!=='暂界'),pending7:!!(rev&&rev[1]!=='暂界'),candidate:!!candidate,paired:!!pair.length,
+  reading:t==='S'?!!(r[5]||s?.[1]||sn?.[1]||s8?.[1]||s9?.[1]||s10?.[1]||s11?.[1]||s12?.[1]||s13?.[1]||s14?.[1]||s15?.[1]||s16?.[1]||s17?.[1]||s18?.[1]||s19?.[1]||s20?.[1]||s21?.[1]||s22?.[1]||s23?.[1]||s24?.[1]||s25?.[1]||s26?.[1]||s27?.[1]||s28?.[1]||s29?.[1]):!!sound,sampled:!!(i9.length||sampleRows.length||trace.length||latestSamples8.has(id)),pending:!!(v8&&v8[1]!=='暂界'),pending7:!!(rev&&rev[1]!=='暂界'),candidate:!!candidate,paired:!!pair.length,
   no:db.length,hay:norm([id,title,sound,meaning,...meta,...links,...extra].join('|'))}
  db.push(item);keys.set(id,item)
 }
@@ -515,13 +547,34 @@ function part8(seq,id){
   return '<span>'+block.split('-').map(n=>rel([wj8.get(Number(n))],id)).join('')+'</span>'
  }).join('')+'</div>'
 }
+function edition29(z){
+ const id=z.id,s=sTwentynine.get(id),g=gTwentynine.get(id)
+ let html=''
+ if(s)html+=panel('二十九校 · 小字原字',field('读法',s[1])+field('释义、用法或检形',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+s[5].split(/\s+/).map((u,i)=>ext(esc(u),'原页'+(i+1))).join('　')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/twentyninth.md','校勘说明')+'</p>')
+ if(g)html+=panel('二十九校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof29.'+(g[3].split('二十九校').pop().match(/[EHVS]\d{2}/)||['E01'])[0],'查二十九校原证')+'</p>')
+ if(twentyninth.review29.some(r=>r[0]===id))html+=panel('二十九校逐格对读 · 原分界线','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames29.'+id,'查逐字复核')+'</p>')
+ if(['K12.10','K12.11','K12.12','K12.13','K12.14'].includes(id))html+=panel('四与大妻',ext('../#twentyninth.sources','查四的三种断法')+'　'+ext('../data/blind29.tsv','两刊遮界互校'))
+ return html
+}
+
+
+
+
+
+
+
+
+
+
+
+
 function edition28(z){
  const id=z.id,s=sTwentyeight.get(id),g=gTwentyeight.get(id)
  let html=''
  if(s)html+=panel('二十八校 · 小字原字',field('读法',s[1])+field('释义、用法或检形',s[2])+field('校记',s[3])+field('出处',s[4])+'<p>'+s[5].split(/\s+/).map((u,i)=>ext(esc(u),'原页'+(i+1))).join('　')+'　'+ext('https://github.com/mangooding/khitan-atlas/blob/main/data/twentyeighth.md','校勘说明')+'</p>')
  if(g)html+=panel('二十八校 · '+esc(id),field('释义或位置',g[1])+field('比音',g[2])+field('依据',g[3])+field('限度',g[4])+'<p>'+ext('../#proof28.'+(g[3].split('二十八校').pop().match(/[EHVS]\d{2}/)||['E01'])[0],'查二十八校原证')+'</p>')
- if(twentyeighth.review28.some(r=>r[0]===id))html+=panel('二十八校逐格对读 · 原分界线','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames28.'+id,'查逐字复核')+'</p>')
- if(['K12.10','K12.11','K12.12','K12.13','K12.14'].includes(id))html+=panel('四与大妻',ext('../#twentyeighth.sources','查五形与大妻的分界')+'　'+ext('../data/edges28.tsv','两刊逐界互校'))
+ if(!twentyninth.review29.some(r=>r[0]===id)&&twentyeighth.review28.some(r=>r[0]===id))html+=panel('二十八校逐格对读 · 原分界线','<img width="100%" style="aspect-ratio:640/216" alt="两版分界图" src="../assets/bridge11.svg#'+id+'"><p>'+ext('../#frames28.'+id,'查逐字复核')+'</p>')
+ if(['K12.10','K12.11','K12.12','K12.13','K12.14'].includes(id))html+=panel('四与大妻',ext('../#twentyeighth.sources','查四的三种断法')+'　'+ext('../data/edges28.tsv','两刊遮界互校'))
  return html
 }
 
@@ -844,9 +897,9 @@ function latest(z){
 function content(z){
  const {t,id,r,links}=z
  let h='<div class="titleRow">'+image(z)+'<div><small>'+source[t]+'</small><h2 id="entryTitle">'+id+'</h2><button data-copy="'+(t==='S'?r[1]:id)+'">'+(t==='S'?'复制原字':'复制编号')+'</button> <button data-copy="'+location.href.split('#')[0]+'#'+id+'">复制链接</button></div></div>'
- const next=edition28(z)+edition27(z)+edition26(z)+edition25(z)+edition24(z)+edition23(z)+edition22(z)+edition21(z)+edition20(z)+edition19(z)+edition18(z)+edition17(z)+edition16(z)+edition15(z)+edition14(z)+edition13(z)+edition12(z)+edition11(z)+edition10(z)+edition9(z)+edition8(z),earlier=latest(z)
+ const next=edition29(z)+edition28(z)+edition27(z)+edition26(z)+edition25(z)+edition24(z)+edition23(z)+edition22(z)+edition21(z)+edition20(z)+edition19(z)+edition18(z)+edition17(z)+edition16(z)+edition15(z)+edition14(z)+edition13(z)+edition12(z)+edition11(z)+edition10(z)+edition9(z)+edition8(z),earlier=latest(z)
  h+=next
- h+=next&&earlier&&t!=='N'?'<details class="old"><summary>七校记录（供对照，改订处以二十八校为准）</summary>'+earlier+'</details>':earlier
+ h+=next&&earlier&&t!=='N'?'<details class="old"><summary>七校记录（供对照，改订处以二十九校为准）</summary>'+earlier+'</details>':earlier
  if(t==='N'){
   h+=para('字表','第 '+r[0]+' 条　'+r[1]+'　'+(r[3]?r[3]+' 画':'未列笔画'))+para('提案拟音',r[4])+para('释义摘记',r[5])
   if(!r[4]&&!r[5])h+='<p>本条提案未列拟音和释义。</p>'
@@ -871,7 +924,7 @@ function content(z){
   const group=A.khitan.filter(x=>x[1]===r[1]).map(x=>x[0])
   if(group.length>1)h+='<h3>'+(families8.has(id)?'初编同组 · 分型见八校　':'同组比形　')+r[1]+'</h3>'+rel(group,id)
  }else{
-  if(smallNow.has(id)||entries8.has(id)||sNine.has(id)||sTen.has(id)||sEleven.has(id)||sTwelve.has(id)||sThirteen.has(id)||sFourteen.has(id)||sFifteen.has(id)||sSixteen.has(id)||sSeventeen.has(id)||sEighteen.has(id)||sNineteen.has(id)||sTwenty.has(id)||sTwentyone.has(id)||sTwentytwo.has(id)||sTwentythree.has(id)||sTwentyfour.has(id)||sTwentyfive.has(id)||sTwentysix.has(id)||sTwentyseven.has(id)||sTwentyeight.has(id))h+='<h3>底表著录</h3>'
+  if(smallNow.has(id)||entries8.has(id)||sNine.has(id)||sTen.has(id)||sEleven.has(id)||sTwelve.has(id)||sThirteen.has(id)||sFourteen.has(id)||sFifteen.has(id)||sSixteen.has(id)||sSeventeen.has(id)||sEighteen.has(id)||sNineteen.has(id)||sTwenty.has(id)||sTwentyone.has(id)||sTwentytwo.has(id)||sTwentythree.has(id)||sTwentyfour.has(id)||sTwentyfive.has(id)||sTwentysix.has(id)||sTwentyseven.has(id)||sTwentyeight.has(id)||sTwentynine.has(id))h+='<h3>底表著录</h3>'
   h+=para('类别',r[3]+'　Unicode '+r[2])+para('对照编号',r[4])+para('拟音',r[5])+para('释义',r[6])+para('说明',r[7].split('词例')[0])
   h+=supplement(id)
   for(const row of A.codes5.filter(t=>t[1].split(' ').includes(id)))h+='<h3>'+row[0]+'　'+row[6]+'</h3>'+rel(row[1].split(' '),id)
@@ -997,7 +1050,7 @@ function paint(){
  const n=Math.ceil(visible.length/pageSize)
  $('#count').textContent=(pattern?origin+' · 近形前 ':'找到 ')+visible.length+' 条'
  $('#note').textContent=pattern?'仅供比形，未作音义认定。清除条件可退出近形检索。':labels[active]
- $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.twentyeighthEdit?' collated':z.twentyseventhEdit?' collated':z.twentysixthEdit?' collated':z.twentyfifthEdit?' collated':z.twentyfourthEdit?' collated':z.twentythirdEdit?' collated':z.twentysecondEdit?' collated':z.twentyfirstEdit?' collated':z.twentiethEdit?' collated':z.nineteenthEdit?' collated':z.eighteenthEdit?' collated':z.seventeenthEdit?' collated':z.sixteenthEdit?' collated':z.fifteenthEdit?' collated':z.fourteenthEdit?' collated':z.thirteenthEdit?' collated':z.twelfthEdit?' collated':z.eleventhEdit?' collated':z.tenthEdit?' collated':z.collated?' collated':z.revised?' revised':z.updated?' updated':z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
+ $('#grid').innerHTML=visible.slice((page-1)*pageSize,page*pageSize).map(z=>'<button class="tile'+(z.twentyninthEdit?' collated':z.twentyeighthEdit?' collated':z.twentyseventhEdit?' collated':z.twentysixthEdit?' collated':z.twentyfifthEdit?' collated':z.twentyfourthEdit?' collated':z.twentythirdEdit?' collated':z.twentysecondEdit?' collated':z.twentyfirstEdit?' collated':z.twentiethEdit?' collated':z.nineteenthEdit?' collated':z.eighteenthEdit?' collated':z.seventeenthEdit?' collated':z.sixteenthEdit?' collated':z.fifteenthEdit?' collated':z.fourteenthEdit?' collated':z.thirteenthEdit?' collated':z.twelfthEdit?' collated':z.eleventhEdit?' collated':z.tenthEdit?' collated':z.collated?' collated':z.revised?' revised':z.updated?' updated':z.added?' added':'')+'" data-to="'+z.id+'">'+image(z)+'<b>'+z.id+'</b><span>'+esc(z.title)+'</span></button>').join('')||'<p style="grid-column:1/-1">当前条件下没有结果。可清除筛选、换用别号或手写找形。</p>'
  const jump=(m,s)=>'<button data-page="'+m+'" '+(m===page?'disabled':'')+'>'+s+'</button>'
  $('#pages').innerHTML=n<=1?'':jump(1,'首页')+jump(Math.max(1,page-1),'上页')+'<select aria-label="页次" id="page">'+Array.from({length:n},(_,i)=>'<option '+(i===page-1?'selected':'')+' value="'+(i+1)+'">'+(i+1)+' / '+n+'</option>').join('')+'</select>'+jump(Math.min(n,page+1),'下页')+jump(n,'末页')
  if($('#page'))$('#page').onchange=e=>move(+e.target.value)
