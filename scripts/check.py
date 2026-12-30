@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==289 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==302 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1297,7 +1297,7 @@ for edition in ['N25','Y57']:
     assert sum(r[2]!=r[-1] for r in samples)==3
     assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
 assert 'E17' in ''.join(pages[213].split())
-assert all(str(i+1)+'/289' in ''.join(s.split()) for i,s in enumerate(pages))
+assert all(str(i+1)+'/302' in ''.join(s.split()) for i,s in enumerate(pages))
 for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
     assert word in ''.join(pages[i].split()),(i+1,word)
 xxv=js5('twentyfifth')
@@ -1731,4 +1731,77 @@ assert int(days30[-1][3])-int(days30[-2][3])==6
 assert [r[1]for r in xxx['small30']if r[0]==xxx['ids30']['182']]==['']
 for i,word in enumerate(['迎柩','义信','庚戌','同穴','亲称','残块','仁懿','使撰','郭三','令公','女称','九后','石缘'],276):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 289 pages | 501 K, 230 H | 99 segments | 54 comparisons | 22 examples | 44 positions | 28 frames | 4656 cards')
+
+xxxi=js5('thirtyfirst')
+for name,n in [('small',74),('gloss',152),('cases',21),('review',28),('reading',99),
+               ('witness',61),('sources',86),('roles',19)]:
+    rows=xxxi[name+'31']
+    assert read(name+'31.tsv') == rows and len(rows) == n,name
+    assert len({tuple(r if name=='roles' else r[:1]) for r in rows}) == n
+assert [r[:2] for r in xxxi['review31']]==[r[:2] for r in xxx['review30']]
+assert all(r[2]!=t[2] for r,t in zip(xxxi['review31'],xxx['review30']))
+assert all(r[4]!=t[4] for r,t in zip(xxxi['cases31'],xxx['cases30']))
+assert [i for r in xxxi['reading31'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxxi['reading31'])==11
+assert sum('未译' in r[2] for r in xxxi['reading31'])==6
+assert {original11[i][0] for r in xxxi['cases31'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxxi['gloss31']}
+proof31={w[0] for w in xxxi['witness31']}
+for code,span,*rest in xxxi['witness31']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof31 for r in xxxi['cases31'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof31 for r in xxxi['gloss31'])
+assert all(r[5] in proof31 for r in read('errata31.tsv'))
+assert len(read('errata31.tsv'))==17
+assert all(len(r)==10 and r[8].startswith('http') for r in xxxi['sources31'])
+assert all(k in xxxi['ids31'] for k in '186 149 051 189 290 244 257 080 341 247 349 361 061 261 122'.split())
+inv31=read('inventory31.tsv')
+assert len(inv31)==477 and sum(bool(r[4]) for r in inv31)==470
+assert sum(r[3]=='有' for r in inv31)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv31)==98
+assert all(u[3]==v[3] for u,v in zip(inv30,inv31))
+assert all(t[2] and t[3] and t[4] and t[5].startswith('http') for t in xxxi['small31'])
+assert sum(bool(t[1])for t in xxxi['small31'])==66
+assert {r[0]for r in xxxi['sources31']} >= {x.split(':')[0] for r in xxxi['witness31'] for x in r[5].split('，')}
+assert all(len(r)==9 and all(r) and set(r[-1].split())<=proof31 for r in xxxi['roles31'])
+check31 = {'mask':2862,'pair':361,'part':720,'ends':136,'children':12,'second':44,
+           'scribe':35,'actions':56,'twins':27,'cycles':4,'lunations':21,'elapsed':5}
+for name,n in check31.items():
+    assert len(read(name+'31.tsv'))==n,name
+for way,top,marked in [('阎找提',491,24),('提找阎',488,25)]:
+    pool={r[1]:r for r in read('mask31.tsv') if r[0]==way and r[4]!='上下'}
+    pool.update({r[1]:r for r in read('mask31.tsv') if r[0]==way and r[4]=='上下'})
+    assert len(pool)==501
+    ok={k for k,r in pool.items() if r[6]=='1'}
+    assert len(ok)==top and len(ok & {r[0] for r in xxxi['review31']})==marked
+    assert focus11-ok=={'K08.01'}
+assert [r[2] for r in read('ends31.tsv') if r[6]!='1']==['K16.27']
+parts31=read('part31.tsv')
+assert [int(r[-1]) for r in parts31 if r[0]=='中央' and r[2]=='K12.13' and r[3]=='K09.17']==[2,3]
+assert [int(r[-1]) for r in parts31 if r[0]=='外沿' and r[2]=='K12.13' and r[3]=='K09.17']==[47,13]
+assert [r[2] for r in read('twins31.tsv')[:11] if r[7]=='0']==['3','5','8','10']
+ord31=[r for r in read('second31.tsv') if r[2]!='无']
+assert len(ord31)==10 and [(r[1],r[5][-3:])for r in ord31 if r[4]!='—']==[
+    ('135','341'),('135','341'),('134','361'),('166','361'),('167','341')]
+assert [r[0]for r in read('second31.tsv') if r[7]=='异']==['W2.9.4']
+verbs31=[r[3]for r in read('actions31.tsv')]
+stem31=[x[:-4]for x in verbs31 if x.endswith('-261-051-122')]
+assert len(stem31)==24 and len(set(stem31))==18
+assert {x for x in stem31 if x+'-290'in verbs31}=={'011-261-051'}
+assert not {'060-261-051-122','061-261-051-122'} & set(verbs31)
+assert [r[3]for r in read('scribe31.tsv')if r[0]=='W1.2.17']==['W1.3.1']
+assert [r[4:7]for r in read('cycles31.tsv')if r[-2]=='1']==[['乙丑','甲申','庚寅']]
+assert sum(r[2]=='乙丑' for r in read('lunations31.tsv'))==15
+assert [r[:2]for r in read('elapsed31.tsv') if r[2]=='甲申']==[['118','124']]
+tails31=read('tails31.tsv')
+assert len(tails31)==45 and sum(r[5]=='122' for r in tails31)==25
+assert [(r[0],r[1],r[6]) for r in tails31 if r[4]=='—' and r[5]=='122']==[('W1.7.22','029-041','W1.23.18')]
+ends_by_prefix31={}
+for r in tails31:
+    ends_by_prefix31.setdefault(r[4],set()).add(r[5])
+assert {p for p,s in ends_by_prefix31.items() if '122' in s and len(s)>1 and p!='—'}=={'011','355','029-041','028-041','161-262','326'}
+assert ends_by_prefix31['326']=={'122','290-205','069-361','189-290'}
+for i,word in enumerate(['甲戌','乙丑','同穴','壬申','张袭庆','耶律固','图古辞','仲志','杨节','夫人','室鲁','太师','八行首'],289):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 302 pages | 501 K, 230 H | 99 segments | 61 comparisons | 19 examples | 44 positions | 28 frames | 4656 cards')

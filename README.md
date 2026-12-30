@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十一版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,18 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三十一版 · 四字以下，怎样分出大妻
+
+[论文第290–302页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=290) · [19组句例](https://mangooding.github.io/khitan-atlas/#thirtyfirst.suffix) · [四下五格](assets/pair31.png) · [校误与存异](data/errata31.tsv) · [材料与复算](data/thirtyfirst.md)
+
+第十二行第九格仍读四，疑向前计数，尚不能定为四子、四妻或四墓。第十五格起读大妻，接之子郑哥。第十三、十四格暂随上段，未证为一个谓语。将这五格试配《萧敌鲁墓志》的长、名字及太师，本碑三处太师的字形都不支持补入。
+
+《永清公主墓志》两次以将军、郡主、二人之引出下文，所接分别是孩子、墓。六月廿甲申与廿六庚寅俱合乙亥年六月朔。三十一行另注甲戌，不能与廿日申支兼取。两天是否分行启墓与合葬，仍须核全文及原拓。
+
+第十一行三格试比 *bai-l-ha-ai*。八种录文中，六种前段在261-051以后各见两种以上收尾。撰、殡和使止须分别求证。另录南院志两列十一块，七处全同，嫁辞末形有别，下一排行的尾形不变。
+
+[本版校读](data/reading31.tsv) · [待考21项](data/cases31.tsv) · [复核28框](data/review31.tsv) · [契丹大小字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [六组换尾](data/tails31.tsv) · [三十一校对勘](data/witness31.tsv)
 
 ## 第三十版 · 奉命迎柩的人，在契文哪一句
 
