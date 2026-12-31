@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十一版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十二版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,16 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三十二版 · “二人之”后面接什么
+
+[论文第303–313页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=303) · [19组句例](https://mangooding.github.io/khitan-atlas/#thirtysecond.suffix) · [逐条对勘](data/witness32.tsv) · [28格并图](assets/frames32.png) · [校误与存异](data/errata32.tsv) · [证据与复算](data/thirtysecond.md)
+
+《耶律迪烈墓志》七行末写到第二，下一行首才是子。十一行末从相同两块读起，跨行却接孩子、二。一个数词指父母二人，另一个数词才是所生孩子的数目。同碑三十行的两块名衔重见于三十六行，后接的动词也改了。详见[逐块对照](data/reuse32.tsv)。
+
+《故耶律氏铭石》三子一女之数可校十九行首的四，不能用来证明十八行另一个合写就是“四之”。副部署志第四行的相应处另有人名解。《萧孝忠墓志》十二行暂于十四格后分段，下入大妻。四疑回计，名物未定。纪日前三格试比 bai-l-ha-ai，尚缺所使之人与所留之物的明证。
+
+[查字谱](https://mangooding.github.io/khitan-atlas/atlas/) 本次复核大字147位、小字66条。四处原悬位、十一空框、六段未译及二十八处疑框分别列出，彼此有交叠。
 
 ## 第三十一版 · 四字以下，怎样分出大妻
 
