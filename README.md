@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十二版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十三版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,14 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三十三版 · 敕下的奉与四前的重文
+
+[论文第314–326页](https://mangooding.github.io/khitan-atlas/paper/xiao-xiaozhong.pdf#page=314) · [动词配价与格尾](data/valency33.tsv) · [预测与揭验](data/outcome33.tsv) · [二十八格并图](assets/cuts33.png) · [字谱](https://mangooding.github.io/khitan-atlas/atlas/) · [证据与复算](data/thirtythird.md)
+
+《耶律迪烈墓志》十一行两次出现相同的敕命语，二十二行又见一次。按后两处回补第一处，敕下应有奉。卢、周的附摹及凯恩的转写皆有此块。所补限于[特定电子版本](https://wikisource.org/w/index.php?oldid=987346)，[新旧块号并列](data/dilie33.tsv)。十六行奉下的残形仍缺。
+
+萧志八行十五至十八与十二行五至八在爱氏排本中相合。逐一遮去，每格都可从另一行找到。四格全遮，余下的文字不能导出这四格。十一行十七与这两组中的川样相近，与原注子者疏远。详见[十九处川样](data/forks33.tsv)、[四前四格](https://mangooding.github.io/khitan-atlas/#thirtythird.sources)及[六段校记](data/cases33.tsv)。保留四个悬位、十一个空框、六段未译。
 
 ## 第三十二版 · “二人之”后面接什么
 

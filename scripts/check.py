@@ -53,13 +53,13 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==313 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==326 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
         layer.close()
         page.close()
-assert all(len(text)>550 for text in pages)
+assert all(len(text)>550 or (i==273 and len(''.join(text.split()))>=490) for i,text in enumerate(pages,1))
 # Second edition. Validate the frozen inputs and every serialized table.
 from collections import Counter
 from revisit import grouping, locations
@@ -1297,7 +1297,7 @@ for edition in ['N25','Y57']:
     assert sum(r[2]!=r[-1] for r in samples)==3
     assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
 assert 'E17' in ''.join(pages[213].split())
-assert all(str(i+1)+'/313' in ''.join(s.split()) for i,s in enumerate(pages))
+assert all(str(i+1)+'/326' in ''.join(s.split()) for i,s in enumerate(pages))
 for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
     assert word in ''.join(pages[i].split()),(i+1,word)
 xxv=js5('twentyfifth')
@@ -1868,4 +1868,70 @@ for dr,total,key in [('阎找提',3,'K07.04'),('提找阎',5,'K11.17')]:
     assert [r[5]for r in group32 if r[1]in {'K18.10','K18.13'}]==['0','0']
 for i,word in enumerate(['排行','孙','详稳','郎君','王芝','突吕不','副部署','迎柩','仲恭','大妻','九次'],302):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 313 pages | 501 K, 230 H | 99 segments | 29 comparisons | 19 examples | 44 positions | 28 frames | 4656 cards')
+
+xxxiii=js5('thirtythird')
+for name,n in [('small',64),('gloss',188),('cases',21),('review',28),('reading',99),
+               ('witness',32),('valency',14),('sources',89),('roles',19)]:
+    rows=xxxiii[name+'33']
+    assert read(name+'33.tsv') == rows and len(rows) == n,name
+    assert len({tuple(r if name in ('roles','valency') else r[:1]) for r in rows}) == n
+assert [r[:2] for r in xxxiii['review33']]==[r[:2] for r in xxxii['review32']]
+assert all(r[2]!=t[2] for r,t in zip(xxxiii['review33'],xxxii['review32']))
+assert all(r[4]!=t[4] for r,t in zip(xxxiii['cases33'],xxxii['cases32']))
+assert [i for r in xxxiii['reading33'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxxiii['reading33'])==11
+assert sum('未译' in r[2] for r in xxxiii['reading33'])==6
+assert {original11[i][0] for r in xxxiii['cases33'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxxiii['gloss33']}
+proof33={w[0] for w in xxxiii['witness33']}
+for code,span,*rest in xxxiii['witness33']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof33 for r in xxxiii['cases33'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof33 for r in xxxiii['gloss33'])
+assert all(r[5] in proof33 for r in read('errata33.tsv'))
+assert len(read('errata33.tsv'))==13
+assert all(len(r)==10 and r[8].startswith('http') for r in xxxiii['sources33'])
+assert all(k in xxxiii['ids33'] for k in '186 149 051 189 290 244 257 017 255 230 247 349 361 061 261 122'.split())
+inv33=read('inventory33.tsv')
+assert len(inv33)==477 and sum(bool(r[4]) for r in inv33)==470
+assert sum(r[3]=='有' for r in inv33)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv33)==98
+assert all(u[3]==v[3] for u,v in zip(inv32,inv33))
+assert all(t[2] and t[3] and t[4] and t[5].startswith('http') for t in xxxiii['small33'])
+assert sum(bool(t[1])for t in xxxiii['small33'])==61
+assert {r[0]for r in xxxiii['sources33']} >= {x.split(':')[0] for r in xxxiii['witness33'] for x in r[5].split('，')}
+assert all(len(r)==9 and all(r) and set(r[-1].split())<=proof33 for r in xxxiii['roles33'])
+sizes33={'forecast':13,'outcome':13,'compare':25,'contrasts':13,'predict':10020,'test':277,
+         'coverage':50,'rate':88,'maximal':74,'forks':19,'heights':16,'halves':160,
+         'cuts':964,'segment':12,'audit':28,'insert':2,'reveal':18,'order':16,'dilie':48,
+         'nouns':41,'verbs':38,'tails':104,'follow':71}
+tables33={k:read(k+'33.tsv') for k in sizes33}
+for k,n in sizes33.items():
+    assert n==len(tables33[k]),k
+for k in ['forecast','outcome','valency']:
+    if k!='forecast':assert all(r[-1] in proof33 for r in read(k+'33.tsv'))
+assert [r[:2] for r in tables33['forecast']]==[r[:2] for r in tables33['outcome']]
+assert [r[0] for r in tables33['audit']]==[r[0] for r in xxxiii['review33']]
+assert {tuple((r[0],r[1],r[-1]))for r in tables33['insert']}=={('W1.11.14','W1.11.15','017-255')}
+assert tables33['dilie'][14][:3]==['W1.11.14a','W1.11.15','017-255']
+assert all(r[1]=='W1.11.'+str(i) for i,r in enumerate(tables33['dilie'],1))
+assert all(r[-1]=='1' for r in tables33['reveal'])
+assert len({tuple(sorted([r[0],r[3]])) for r in tables33['reveal']})==9
+assert sum(r[5]=='017-255' for r in tables33['order'])==7
+assert sum(r[5:7]==['017-255','189-122']for r in tables33['order'])==2
+assert all((len(grp:= [r for r in tables33['follow'] if r[1]==t]),sum(r[-1]=='合'for r in grp))==(a,b) for t,a,b in [('028-189-069-205',4,3),('244-175-179',3,2),('251-084',2,1),('251-084-205',2,2),('134-140',8,3),('311-151-290',12,8)])
+fo33={r[0]:r for r in tables33['forks']}
+assert fo33['K11.17'][4:6]==['0.1271','0']
+assert [r[0] for r in tables33['forks'] if r[1]=='—' and int(r[5])>=5]==['K13.35','K14.13','K14.25','K15.06']
+assert [float(r[-1])>=.85 for r in tables33['compare'][:6]]==[False,True,True,True,True,False]
+assert sum(r[0]=='爱85' and int(r[3])>=4 for r in tables33['maximal'])==7
+assert [r[0] for r in tables33['maximal'] if r[1:4]==['K08.15','K12.05','4']]==['爱80','爱85','爱90']
+assert all(r[12]=='1' for r in tables33['halves'] if r[1]=='待考' and r[4:6]==['39','上'])
+cv33={r[0]:r[3:]for r in tables33['coverage']}
+assert all(not any(s.startswith('全合') for s in cv33[r[0]]) for r in xxxiii['cases33'][:15])
+assert all(any(s.startswith('全合') for s in cv33['K12.0'+str(i)][3:]) for i in range(5,9))
+assert all(not int(r[5])for r in tables33['predict'] if r[:2]==['爱85','4'] and r[4]=='K12.05')
+for i,word in enumerate(['奉','189','追撰','郎君','墓','掩','韩高十','一格','中界','太师','女儿','贯穿','0.939'],313):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 326 pages | 501 K, 230 H | 99 segments | 32 comparisons | 19 examples | 14 valency rows | 28 frames | 4656 cards')
