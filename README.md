@@ -1,6 +1,6 @@
 # 契丹文校录 · 萧孝忠墓志
 
-**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十三版
+**万彬**　|　辽大安五年　|　锦西西孤山　|　第三十四版
 
 [逐字校本](https://mangooding.github.io/khitan-atlas/) · [论文 PDF](paper/xiao-xiaozhong.pdf) · [汉契对勘](https://mangooding.github.io/khitan-atlas/#cases) · [版本异同](https://mangooding.github.io/khitan-atlas/#diff) · [文献及图版](data/sources.tsv)
 
@@ -9,6 +9,14 @@
 ![六组分字对读，组内左为阎刊，右为N5319](assets/boundaries.png)
 
 从左到右为 K05.20、K06.13、K07.24、K10.12、K09.04、K10.21 的上下文。每组两图均为拓影的笔画取样。前两组见山下的附形，中间两组见日下的附形。后两组分别查年下横画、白样形的下界。[原图坐标](data/witnesses.tsv)
+
+## 第三十四版 · 石婆名前的两个谷样字
+
+十五行十六至十八，原注“□之子”。药师奴名下写闭底、开脚、仁样，石婆名前改末字为伸足形。照前者“药师奴之｜妻”试读，后者可以断为“〔苏哥〕之｜女儿石婆”。这要把原注的“之”前移一格。《耶律準墓志》分别给出前两字与后两字的例子，三字连写还缺外证。试补列在校记，旁注原框未改。
+
+十九处川样字中，四处未定形与七处旧注子同组。十二行第七格却和十一行第十七格同属直足一组。汉盖的“四女”“第三房四人”“四房有出”都合数，不能单凭人数补词。十三、十四格暂归上文，十五格另起大妻。十一行使留说保留疑问。
+
+[论文第327–339页](paper/xiao-xiaozhong.pdf#page=327) · [校勘与复算](data/thirtyfourth.md) · [逐格读图](https://mangooding.github.io/khitan-atlas/#frames34.K13.35) · [石婆名前](https://mangooding.github.io/khitan-atlas/#K15.16) · [《玦志》词号表](data/register34.tsv) · [八项校误与存异](data/errata34.tsv) · [大小字谱](https://mangooding.github.io/khitan-atlas/atlas/#K15.16)
 
 ## 第三十三版 · 敕下的奉与四前的重文
 

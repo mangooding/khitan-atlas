@@ -53,7 +53,7 @@ assert {'khitan','cover_cells','cases','a06','errata','visual','calendar','claim
 # Read each page once and release its glyph resources before opening the next.
 pages=[]
 with pdfium.PdfDocument(str(ROOT/'paper'/'xiao-xiaozhong.pdf'))as pdf:
-    assert len(pdf)==326 and '万彬' in pdf.get_metadata_value('Title')
+    assert len(pdf)==339 and '万彬' in pdf.get_metadata_value('Title')
     for page in pdf:
         layer=page.get_textpage()
         pages.append(layer.get_text_bounded())
@@ -1297,7 +1297,7 @@ for edition in ['N25','Y57']:
     assert sum(r[2]!=r[-1] for r in samples)==3
     assert [r[-1] for r in samples if r[1]=='K08.05']==['G135']
 assert 'E17' in ''.join(pages[213].split())
-assert all(str(i+1)+'/326' in ''.join(s.split()) for i,s in enumerate(pages))
+assert all(str(i+1)+'/339' in ''.join(s.split()) for i,s in enumerate(pages))
 for i,word in enumerate(['五格','七成一','右折','乃样','四女','男称','功臣','日於','动词','郑哥'],211):
     assert word in ''.join(pages[i].split()),(i+1,word)
 xxv=js5('twentyfifth')
@@ -1934,4 +1934,85 @@ assert all(any(s.startswith('全合') for s in cv33['K12.0'+str(i)][3:]) for i i
 assert all(not int(r[5])for r in tables33['predict'] if r[:2]==['爱85','4'] and r[4]=='K12.05')
 for i,word in enumerate(['奉','189','追撰','郎君','墓','掩','韩高十','一格','中界','太师','女儿','贯穿','0.939'],313):
     assert word in ''.join(pages[i].split()),(i+1,word)
-print('OK | 326 pages | 501 K, 230 H | 99 segments | 32 comparisons | 19 examples | 14 valency rows | 28 frames | 4656 cards')
+
+xxxiv=js5('thirtyfourth')
+for name,n in [('small',70),('gloss',225),('cases',21),('review',28),('reading',99),
+               ('witness',51),('valency',18),('sources',90),('roles',24)]:
+    rows=xxxiv[name+'34']
+    assert read(name+'34.tsv') == rows and len(rows) == n,name
+    assert len({tuple(r if name in ('roles','valency') else r[:1]) for r in rows}) == n
+assert [r[:2] for r in xxxiv['review34']]==[r[:2] for r in xxxiii['review33']]
+assert all(r[2]!=t[2] for r,t in zip(xxxiv['review34'],xxxiii['review33']))
+assert all(r[4]!=t[4] for r,t in zip(xxxiv['cases34'],xxxiii['cases33']))
+assert [i for r in xxxiv['reading34'] for i in grouping(r[0])]==list(range(501))
+assert sum(r[2].count('□') for r in xxxiv['reading34'])==11
+assert sum('未译' in r[2] for r in xxxiv['reading34'])==6
+assert {original11[i][0] for r in xxxiv['cases34'] for i in grouping(r[0])}==focus11
+assert focus11 <= {r[0] for r in xxxiv['gloss34']}
+proof34={w[0] for w in xxxiv['witness34']}
+for code,span,*rest in xxxiv['witness34']:
+    assert (span=='小字字表' or grouping(span)) and all(rest),code
+    assert all(u.startswith(('https://','http://')) for u in rest[-1].split()),code
+assert all(set(r[-1].split('、'))<=proof34 for r in xxxiv['cases34'])
+assert all(set(re.findall(r'[EHVS][0-9]{2}',r[3]))<=proof34 for r in xxxiv['gloss34'])
+assert all(r[5] in proof34 for r in read('errata34.tsv'))
+assert len(read('errata34.tsv'))==8
+assert all(len(r)==10 and r[8].startswith('http') for r in xxxiv['sources34'])
+assert all(k in xxxiv['ids34'] for k in '186 149 051 189 290 244 257 017 255 230 247 349 361 061 261 122'.split())
+inv34=read('inventory34.tsv')
+assert len(inv34)==477 and sum(bool(r[4]) for r in inv34)==470
+assert sum(r[3]=='有' for r in inv34)==370
+assert sum(r[3]=='缺' and r[1]=='契丹小字' for r in inv34)==98
+assert all(u[3]==v[3] for u,v in zip(inv33,inv34))
+assert all(t[2] and t[3] and t[4] and t[5].startswith('http') for t in xxxiv['small34'])
+assert sum(bool(t[1])for t in xxxiv['small34'])==67
+assert {r[0]for r in xxxiv['sources34']} >= {x.split(':')[0] for r in xxxiv['witness34'] for x in r[5].split('，')}
+assert all(len(r)==9 and all(r) and set(r[-1].split())<=proof34 for r in xxxiv['roles34'])
+sizes34={'forecast':13,'outcome':13,'chambers':37,'hold':228,'shape':228,'seams':336,
+         'ranks':1476,'gaps':405,'runs':18,'pairs':168,'strings':9,'register':30,'zindex':107,'after':117}
+tables34={name:read(name+'34.tsv') for name in sizes34}
+for name,n in sizes34.items():
+    assert len(tables34[name])==n and len({len(r) for r in tables34[name]})==1,name
+assert [r[:2] for r in tables34['forecast']]==[r[:2] for r in tables34['outcome']]
+assert all(r[-1] in proof34 for r in tables34['outcome']+xxxiv['valency34'])
+assert '□〔试补之〕' in dict((r[0],r[2])for r in xxxiv['reading34'])['K15.12-18']
+assert all(r[2]==s[2] for r,s in zip(xxxiii['reading33'],xxxiv['reading34'])
+           if r[0] not in {'K11.14-18','K12.04-09','K13.34-36','K14.12-13','K15.06-11','K15.12-18'})
+for k,hits,whole in [('K13.35',5,2),('K14.13',6,4),('K14.25',6,4),('K15.06',6,4),('K11.17',1,2),('K12.07',2,3)]:
+    assert sum(r[-1]=='子' for r in tables34['shape'] if r[1]==k and r[3]=='右')==hits
+    assert sum(r[-1]=='子' for r in tables34['hold'] if r[1]==k and r[3]=='全')==whole
+assert {r[0]for r in tables34['chambers'] if r[6]=='开脚' and r[8]=='G037'}=={'K15.17'}
+assert sum(r[6]=='闭底' for r in tables34['chambers'])==22
+assert sum(r[6]=='开脚' for r in tables34['chambers'])==11
+assert [int(r[1]) for r in tables34['strings']]==[0,0,0,1,2,2,3,9,1]
+assert [r[2] for r in tables34['ranks'] if r[1]=='K15.16']==['E5B0']*3
+assert [r[2] for r in tables34['ranks'] if r[1]=='K15.17']==['E5F9']*3
+for size in ('16','24','32'):
+    group34=[r for r in tables34['pairs'] if r[:2]==[size,'川']]
+    assert {r[2]for r in group34 if r[7]=='E7B1'}=={r[0]for r in tables33['forks'] if r[1]=='子' or int(r[5])>0}
+    assert sum(r[7]=='E3CF'for r in group34)==8
+    assert {r[2]for r in group34 if r[5]!=r[7]}==({'K02.26','K14.13','K15.06'} if size=='24' else set())
+edges34=tables34['seams']
+accepted34=[r for r in edges34 if r[24]=='两格左右皆升']
+assert all((min(map(float,r[14:20]))>0)==(r in accepted34) for r in edges34)
+assert len({tuple(r[:2]) for r in edges34})==42
+assert len(accepted34)==31 and len({tuple(r[:2])for r in accepted34})==16
+assert len({k for r in accepted34 for k in r[:2]}&{r[0]for r in xxxiv['review34']})==13
+assert [r[5]for r in accepted34 if r[0]=='K13.35']==['-3','-2','-1']
+proposals34=[r for r in tables34['gaps'] if float(r[6])>=.5]
+assert len(proposals34)==27 and max(float(r[8]) for r in proposals34)==.3423
+following34=tables34['after']
+assert len({r[2]for r in following34})==13
+assert sum(len(r[3].split())for r in following34 if r[:2]==['32','K11.18'])==26
+for size in ('16','24','32'):
+    opts34=[r for r in following34 if r[:2]==[size,'K11.18']]
+    assert [next(r[2]for r in opts34 if r[i]=='1') for i in (-4,-3,-2,-1)]==['E4E3','E4F1','E4E3','E4F1']
+    assert [r[-3]for r in following34 if r[0]==size and r[1]!='K11.18' and r[2]=='E4F1']==['8','8']
+idx34={r[0]:r for r in tables34['register']}
+assert {r[7]for r in idx34.values() if r[2]=='1099'}=={'544','1772','486','1833'}
+assert [idx34['JU38-'+str(i)][2] for i in range(27,30)]==['1542','1099','1833']
+assert idx34['JU8-45'][7]==idx34['JU38-47'][7]=='385'
+assert {r[0] for r in idx34.values() if r[2]=='2097'}=={'JU36-46','JU38-47','HU26-12'}
+for i,word in enumerate(['石婆','开脚','口底','右足','1315','何乃','夫人','2097','E7B1','四房','乃样','179','使留'],326):
+    assert word in ''.join(pages[i].split()),(i+1,word)
+print('OK | 339 pages | 501 K, 230 H | 99 segments | 51 comparisons | 24 examples | 18 valency rows | 28 frames | 4656 cards')
